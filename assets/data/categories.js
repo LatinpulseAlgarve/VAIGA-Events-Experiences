@@ -77,18 +77,5 @@ window.VAIGA_CATEGORIES = [
     imageAlt: "Latin Wave live music: a singer with a microphone and a red fan on a stage with purple lights",
     bg: "linear-gradient(140deg,#E5338C 0%,#12C2B4 100%)",
     icon: "M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h3v2H8v-2h3v-3.1A7 7 0 0 1 5 11Z"
-  },
-  {
-    id: "house-vdj",
-    name: "VAIGA House VDJ",
-    styles: ["Vinyl", "Soul", "Rhythm"],
-    short: "Home of Vinyl DJ Mario: soul, rhythm and forgotten gems, all played on vinyl for the dancefloor.",
-    long: "VAIGA House VDJ is the home of Vinyl DJ Mario: one DJ, many worlds, all on vinyl. Soul, rhythm and forgotten gems from every corner of the world, picked by hand and played for the dancefloor. Click his photo to visit vdjmario.com.",
-    // concept photo (Vinyl DJ Mario at the turntable); clicking it opens his website
-    image: "assets/img/house-vdj.jpg",
-    imageAlt: "Vinyl DJ Mario at the turntable, placing the needle on a record",
-    link: { url: "https://vdjmario.com", label: "Visit vdjmario.com" },
-    bg: "linear-gradient(140deg,#12C2B4 0%,#7B4DFF 100%)",
-    icon: "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"
   }
 ];
