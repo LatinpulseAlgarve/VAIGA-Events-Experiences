@@ -261,6 +261,7 @@ window.VAIGA_TRANSLATIONS = {
   "Date": ["Data", "Fecha", "Datum"],
   "Time": ["Hora", "Hora", "Tijd"],
   "Location": ["Local", "Lugar", "Locatie"],
+  "Location to be announced": ["Local a anunciar", "Lugar por confirmar", "Locatie volgt"],
   "Price": ["Preço", "Precio", "Prijs"],
   "Status": ["Estado", "Estado", "Status"],
   "Open in maps": ["Abrir no mapa", "Abrir en el mapa", "Openen in kaarten"],

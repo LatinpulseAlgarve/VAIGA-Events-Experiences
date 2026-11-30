@@ -16,17 +16,21 @@
   }
   function link(e) { return "event.html?e=" + encodeURIComponent(e.id) + (V.preview ? "&preview=1" : ""); }
   function media(e, cat) {
-    if (e.image) return '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async" width="800" height="600">';
+    if (e.image) return '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async" width="' + (e.flyer ? '640" height="640' : '800" height="600') + '">';
     return '<div class="ph" style="--ph-bg:' + (cat ? cat.bg : "var(--celebrate)") + '"><span>' + (e.placeholder ? "[Event photo]" : "Photo coming soon") + "</span></div>";
   }
-  function card(e) {
+  /* one line in the agenda: date, name and location, picture */
+  function row(e) {
     var d = parseDate(e.date), cat = V.cat(e.category);
-    var badge = d ? "<b>" + d.getDate() + "</b><small>" + d.toLocaleDateString(window.VAIGA_LOCALE || "en-GB", { month: "short" }).replace(".", "") + "</small>" : "<b>–</b><small>[Date]</small>";
-    var where = [e.venue, e.city].filter(Boolean).join(" · ");
-    return '<a class="card event reveal" href="' + link(e) + '"><div class="media">' + media(e, cat) + '<div class="date">' + badge + '</div></div><div class="body">' +
-      (cat ? '<span class="tag">' + esc(cat.name) + "</span>" : "") + "<h3>" + esc(e.title) + "</h3>" +
-      (where ? '<div class="where">' + esc(where) + "</div>" : "") +
-      (e.status ? '<div class="where"><b>' + esc(STATUS[e.status] || "") + "</b></div>" : "") + '<span class="go arrow" style="margin-top:auto;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase">Details </span></div></a>';
+    var part = function (o) { return d.toLocaleDateString(window.VAIGA_LOCALE || "en-GB", o).replace(".", ""); };
+    var badge = d ? "<b>" + d.getDate() + "</b><small>" + part({ month: "short" }) + "</small><span>" + d.getFullYear() + "</span>" : "<b>–</b><small>[Date]</small>";
+    var where = [e.venue, e.city].filter(Boolean).join(" · ") || "Location to be announced";
+    var pic = e.imageSmall ? '<img src="' + esc(e.imageSmall) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async" width="320" height="320">' : media(e, cat);
+    return '<li><a class="card event agenda-row reveal" href="' + link(e) + '"><div class="date">' + badge + '</div><div class="body">' +
+      (cat ? '<span class="tag">' + esc(cat.name) + "</span>" : "") + "<h2>" + esc(e.title) + "</h2>" +
+      '<div class="where">' + esc(where) + "</div>" +
+      (e.status ? '<div class="where"><b>' + esc(STATUS[e.status] || "") + "</b></div>" : "") +
+      '<span class="go arrow">Details </span></div><div class="thumb">' + pic + "</div></a></li>";
   }
   /* "new dates are coming soon" (decision 2026-11-18): no e-mail and no "Get in touch" button; social media row under
      the text; on the homepage (list with data-limit) the "See upcoming events" button under the social row; the separate
@@ -48,7 +52,7 @@
     function draw() {
       var list = upcoming().filter(function (e) { return !sel.length || sel.indexOf(e.category) >= 0; });
       if (limit) list = list.slice(0, limit);
-      box.innerHTML = list.length ? '<div class="grid g3">' + list.map(card).join("") + "</div>" : empty(sel.length === 1 ? V.cat(sel[0]).name : "", !!limit);
+      box.innerHTML = list.length ? '<ol class="agenda">' + list.map(row).join("") + "</ol>" : empty(sel.length === 1 ? V.cat(sel[0]).name : "", !!limit);
       if (!list.length) fillSocial(box);
       V.reveal();
     }
@@ -124,17 +128,17 @@
   else if (ev.status === "cancelled") ticket = '<p class="msg err">This event has been cancelled.</p>';
   else if (ev.status === "sold-out") ticket = '<a class="btn" aria-disabled="true">Sold out</a>';
   else if (ev.ticketUrl) ticket = '<a class="btn gold arrow" href="' + esc(ev.ticketUrl) + '" target="_blank" rel="noopener">Get tickets </a>';
-  else ticket = '<a class="btn" aria-disabled="true">Tickets coming soon</a>';
+  else ticket = ev.status === "coming-soon" ? '<a class="btn" aria-disabled="true">Tickets coming soon</a>' : "";   // nothing known = no ticket button
 
   detail.innerHTML =
-    '<div><div class="frame wide" style="margin-bottom:28px">' + media(ev, cat) + "</div>" +
-    '<h2 style="font-size:var(--fs-h3)">About this event</h2><p class="desc lead">' + esc(ev.description || "") + "</p>" +
+    '<div><div class="frame wide' + (ev.flyer ? " flyer" : "") + '" style="margin-bottom:28px">' + media(ev, cat) + "</div>" +
+    (ev.description ? '<h2 style="font-size:var(--fs-h3)">About this event</h2><p class="desc lead">' + esc(ev.description) + "</p>" : "") +
     (ev.lineup && ev.lineup.length ? '<h2 style="font-size:var(--fs-h3);margin-top:28px">Line-up</h2><div class="stat-line">' + ev.lineup.map(function (l) { return '<span class="tag">' + esc(l) + "</span>"; }).join("") + "</div>" : "") +
     (ev.gallery && ev.gallery.length ? '<div class="gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy">'; }).join("") + "</div>" : "") + "</div>" +
     '<aside class="sticky-box"><div class="card"><ul class="facts">' +
     '<li><span class="i" aria-hidden="true">📅</span><div><b>Date</b>' + longDate(d) + "</div></li>" +
     (time ? '<li><span class="i" aria-hidden="true">🕘</span><div><b>Time</b>' + time + "</div></li>" : "") +
-    '<li><span class="i" aria-hidden="true">📍</span><div><b>Location</b>' + (place ? esc(place) : '<span class="placeholder-note">[Venue]</span>') + (dest ? '<br><a class="chip" style="display:inline-block;text-decoration:none;margin-top:8px" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">🚗 Navigate</a>' : "") + "</div></li>" +
+    '<li><span class="i" aria-hidden="true">📍</span><div><b>Location</b>' + (place ? esc(place) : ev.placeholder ? '<span class="placeholder-note">[Venue]</span>' : "<span>Location to be announced</span>") + (dest ? '<br><a class="chip" style="display:inline-block;text-decoration:none;margin-top:8px" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">🚗 Navigate</a>' : "") + "</div></li>" +
     (ev.price ? '<li><span class="i" aria-hidden="true">🎟️</span><div><b>Price</b>' + esc(ev.price) + "</div></li>" : "") +
     (ev.status ? '<li><span class="i" aria-hidden="true">✦</span><div><b>Status</b>' + esc(STATUS[ev.status] || ev.status) + "</div></li>" : "") +
     '</ul><div class="btn-row">' + ticket + "</div>" +
@@ -180,7 +184,7 @@
   });
 
   /* structured data for search engines (schema.org Event) – only for real events */
-  if (!ev.placeholder && d) {
+  if (!ev.placeholder && d && (ev.venue || ev.city)) {   // search engines need a location
     var ld = {
       "@context": "https://schema.org", "@type": "Event", name: ev.title, url: url,
       startDate: ev.date + (ev.start && /^\d\d:\d\d$/.test(ev.start) ? "T" + ev.start : ""),

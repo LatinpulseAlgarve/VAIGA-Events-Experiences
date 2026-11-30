@@ -639,3 +639,30 @@ main h1, main h2, main h3, main .lead, main p, .site-footer h4, .site-footer a {
   main h2 { font-size: clamp(1.4rem, 8.5vw, 1.8rem); }
   .btn, .black-btn { max-width: 100%; white-space: normal; text-align: center; }
 }
+/* agenda (events page): one card per date with date badge, name + location and the square flyer */
+.agenda { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 16px; max-width: 900px; }
+.agenda > li { min-width: 0; }
+a.event.agenda-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 3vw, 32px); padding: 16px clamp(16px, 2.4vw, 24px); }
+a.event.agenda-row:hover { transform: translateY(-3px); }
+.event.agenda-row .date { position: static; min-width: 84px; padding: 12px 10px; }
+.event.agenda-row .date span { display: block; margin-top: 4px; font-weight: 700; font-size: .72rem; color: var(--ink); }
+.event.agenda-row .body { padding: 0; align-items: flex-start; }
+.event.agenda-row .tag { margin: 0; }
+.event.agenda-row h2 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.2; }
+.event.agenda-row .go { font-weight: 800; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.event.agenda-row .thumb { width: 150px; aspect-ratio: 1 / 1; border-radius: var(--r-m); overflow: hidden; }
+.event.agenda-row .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.event.agenda-row .thumb .ph { min-height: 0; }
+@media (max-width: 600px) {
+  a.event.agenda-row { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; padding: 14px 14px 22px; }
+  .event.agenda-row .thumb { order: -1; width: min(180px, 100%); }
+  .event.agenda-row .tag { align-self: center; }
+  .event.agenda-row .date { display: flex; align-items: baseline; gap: 8px; padding: 8px 18px; }
+  .event.agenda-row .date span { margin: 0; }
+  .event.agenda-row .body { align-items: center; }
+}
+/* event page: a square flyer is shown whole (never cropped to the wide photo frame) */
+.frame.wide.flyer { aspect-ratio: 1 / 1; max-width: 640px; }
+/* events page: the agenda follows directly under the intro text (besluit gebruiker 2026-11-30) */
+.page-hero.agenda-hero { padding-bottom: 0; }
+.section.agenda-section { padding-top: clamp(24px, 3vw, 36px); }
