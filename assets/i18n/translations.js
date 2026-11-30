@@ -107,7 +107,7 @@ window.VAIGA_TRANSLATIONS = {
   "Latin Parties": ["Festas Latinas", "Fiestas Latinas", "Latin Feesten"],
   "Meet people, dance together and enjoy the warm Latin vibe – with salsa, bachata, merengue and reggaeton.": ["Conhecer pessoas, dançar juntos e desfrutar do calor latino – com salsa, bachata, merengue e reggaeton.", "Conocer gente, bailar juntos y disfrutar del ambiente latino – con salsa, bachata, merengue y reggaeton.", "Mensen ontmoeten, samen dansen en genieten van de warme Latin sfeer – met salsa, bachata, merengue en reggaeton."],
   "Discover": ["Descobrir", "Descubrir", "Ontdek"],
-  "Partner": ["Parceiro", "Socio", "Partner"],
+  "Our partners": ["Os nossos parceiros", "Nuestros socios", "Onze partners"],
   "VAIGA House VDJ": ["VAIGA House VDJ", "VAIGA House VDJ", "VAIGA House VDJ"],
   "VAIGA House VDJ is the home of Vinyl DJ Mario: one DJ, many worlds, all on vinyl. Soul, rhythm and forgotten gems from every corner of the world, picked by hand and played for the dancefloor.": ["A VAIGA House VDJ é a casa do Vinyl DJ Mario: um DJ, muitos mundos, tudo em vinil. Soul, ritmo e pérolas esquecidas de todos os cantos do mundo, escolhidas a dedo e tocadas para a pista de dança.", "VAIGA House VDJ es el hogar de Vinyl DJ Mario: un DJ, muchos mundos, todo en vinilo. Soul, ritmo y joyas olvidadas de todos los rincones del mundo, elegidas a mano y pinchadas para la pista de baile.", "VAIGA House VDJ is het huis van Vinyl DJ Mario: één DJ, vele werelden, alles op vinyl. Soul, ritme en vergeten pareltjes uit alle uithoeken van de wereld, met de hand uitgezocht en gedraaid voor de dansvloer."],
   "Visit vdjmario.com": ["Visitar vdjmario.com", "Visitar vdjmario.com", "Bezoek vdjmario.com"],
