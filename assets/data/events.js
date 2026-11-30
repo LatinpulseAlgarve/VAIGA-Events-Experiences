@@ -15,16 +15,44 @@
    //   price: "",                             // text as published by the organiser, e.g. "€15 / €20 at the door"
    //   ticketUrl: "https://...",              // ticket shop link (leave "" if not on sale yet)
    //   image: "assets/img/events/summer-latin-night.jpg",  // poster/photo, ideally 1200x900 or larger
+   //   imageSmall: "",                        // optional smaller file for the agenda list (give imageWidth too)
+   //   flyer: true,                           // square flyer: always shown whole, never cropped
    //   gallery: [],                           // optional extra photos
    //   description: "Text about the event.\nNew line = new paragraph.",
    //   lineup: ["DJ ...", "Live band ..."],   // optional
    //   status: "on-sale"                      // "on-sale" | "coming-soon" | "sold-out" | "cancelled"
    // }
 
-   No invented events: this list stays empty until real events are confirmed.
+   No invented events: only add events that are confirmed.
+   The same events are in the agenda of VDJ Mario (separate site): change a date or location in both places.
    =================================================================== */
 window.VAIGA_EVENTS = [
+  { id: "vaiga-latinova-2027-04-25", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",
+    venue: "Muralhas de Faro", city: "Faro", country: "Portugal",
+    image: "assets/img/events/latinova-640.webp", imageSmall: "assets/img/events/latinova-320.webp", flyer: true }
 ];
+
+/* Festa Retro: every second Saturday of the month, from January 2027; the next 12 dates appear by themselves.
+   Cancelled date: add it to "skip". Known location or other change for one date: add it to "dates", e.g.
+   "2027-03-13": { venue: "Venue name", city: "City", start: "21:00" } */
+(function () {
+  var skip = [];
+  var dates = {};
+  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = new Date(2027, 0, 1);
+  var two = function (n) { return ("0" + n).slice(-2); };
+  for (var i = 0, n = 0; n < 12 && i < 60; i++) {
+    var f = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    var d = new Date(f.getFullYear(), f.getMonth(), 8 + (13 - f.getDay()) % 7);
+    if (d < today || d < from) continue;
+    var key = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+    if (skip.indexOf(key) >= 0) continue;
+    var ev = { id: "festa-retro-" + key, title: "Festa Retro 80's & 90's – VDJ Mario On Tour", category: "retro", date: key,
+      image: "assets/img/events/festa-retro-640.webp", imageSmall: "assets/img/events/festa-retro-320.webp", flyer: true };
+    for (var k in dates[key] || {}) ev[k] = dates[key][k];
+    window.VAIGA_EVENTS.push(ev);
+    n++;
+  }
+})();
 
 /* Preview only (open any page with ?preview=1): clearly marked placeholder events that show the layout.
    They are NEVER shown in the normal site. */
