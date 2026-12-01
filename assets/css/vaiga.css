@@ -669,3 +669,7 @@ a.event.agenda-row:hover { transform: translateY(-3px); }
 
 /* Partnerships: "How we work" now sits above the partner block (House VDJ), so normal spacing (besluit gebruiker 2026-12-01) */
 .partner-house { margin-top: 0; }
+/* Partnerships: rows closer together (besluit gebruiker 2026-12-01) */
+.page-hero.partners-hero { padding-bottom: clamp(16px, 2vw, 24px); }
+.section.partners-how { padding-top: clamp(20px, 3vw, 36px); padding-bottom: clamp(20px, 3vw, 36px); }
+.section.partner-house { padding-top: clamp(20px, 3vw, 36px); padding-bottom: clamp(32px, 4vw, 56px); }
