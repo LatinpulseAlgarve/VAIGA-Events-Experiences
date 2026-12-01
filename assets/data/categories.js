@@ -33,13 +33,14 @@ window.VAIGA_CATEGORIES = [
   {
     id: "music-arena",
     name: "Music Arena",
-    styles: ["Quizzes", "Battles", "Challenges"],
-    subtitle: "Play. Compete. Connect.",
-    short: "Play. Compete. Connect. Music quizzes, battles and challenges on your smartphone.",
-    long: "Join interactive music quizzes, battles and challenges, answer questions on your smartphone and compete with friends, colleagues or teams. Perfect for schools, companies, events and organisations.",
-    // concept photo (square, 1000x1000): still to be supplied, e.g. assets/img/music-arena.jpg; empty = coloured placeholder
-    image: "",
-    imageAlt: "VAIGA Music Arena – interactive music quizzes, battles and challenges",
+    styles: ["Music Quizzes", "DJ Battles", "Music Challenges"],
+    // heading on the concepts page (cards and buttons use "name")
+    headline: "MUSIC ARENA – Play. Compete. Connect.",
+    short: "Interactive music experiences where people play, compete and connect through music.",
+    long: "Join interactive music quizzes, battles and challenges, and compete with friends, colleagues or teams using your smartphone. Bring people together through music, knowledge and friendly competition. Perfect for schools, companies, events and organisations.",
+    // concept photo (people playing Music Arena on their smartphones)
+    image: "assets/img/music-arena.jpg",
+    imageAlt: "VAIGA Music Arena – people enjoying interactive music experiences together",
     buttonLabel: "Discover Music Arena",
     bg: "linear-gradient(140deg,#E5338C 0%,#FFB21E 100%)",
     icon: "M9 5l12-3v13.5a3.5 3 0 1 1-2-2.7V7.6l-8 2v8.9a3.5 3 0 1 1-2-2.7V5Z"
