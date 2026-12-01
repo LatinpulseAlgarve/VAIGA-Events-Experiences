@@ -13,8 +13,6 @@ window.VAIGA_CATEGORIES = [
     // concept photo (Latinpulse Algarve artwork)
     image: "assets/img/latin-parties-latinpulse.jpg",
     imageAlt: "Latinpulse Algarve – music, dance, events, community",
-    // line above the description: name with a link (address in config.js)
-    byline: { name: "Latinpulse Algarve", urlKey: "latinpulseAlgarveUrl" },
     bg: "linear-gradient(140deg,#FF5A36 0%,#E5338C 70%)",
     icon: "M12 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm-1 5h2l3 4-1.6 1.2L13 11v3l3 6-1.8.9L11.5 15 9 20.9 7.2 20 10 14v-3l-1.4 2.2L7 12l4-4Z"
   },
@@ -36,7 +34,6 @@ window.VAIGA_CATEGORIES = [
     styles: ["Music Quizzes", "DJ Battles", "Music Challenges"],
     // heading on the concepts page (cards and buttons use "name")
     headline: "MUSIC ARENA",
-    tagline: "Play. Compete. Connect.",
     short: "Interactive music experiences where people play, compete and connect through music.",
     long: "Join interactive music quizzes, battles and challenges, and compete with friends, colleagues or teams using your smartphone. Bring people together through music, knowledge and friendly competition. Perfect for schools, companies, events and organisations.",
     // concept photo (people playing Music Arena on their smartphones, without logo)

@@ -670,6 +670,3 @@ a.event.agenda-row:hover { transform: translateY(-3px); }
 /* Partnerships: partner block (House VDJ) sits closer to the intro above (laptop); normal spacing on phone */
 .partner-house { margin-top: -40px; }
 @media (max-width: 600px) { .partner-house { margin-top: 0; } }
-
-/* Music Arena: tagline in small letters under the concept name */
-.concept-tagline { margin: -0.35rem 0 0.8rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.85; }
