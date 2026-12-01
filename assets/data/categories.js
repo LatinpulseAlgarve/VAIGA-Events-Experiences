@@ -35,10 +35,11 @@ window.VAIGA_CATEGORIES = [
     name: "Music Arena",
     styles: ["Music Quizzes", "DJ Battles", "Music Challenges"],
     // heading on the concepts page (cards and buttons use "name")
-    headline: "MUSIC ARENA – Play. Compete. Connect.",
+    headline: "MUSIC ARENA",
+    tagline: "Play. Compete. Connect.",
     short: "Interactive music experiences where people play, compete and connect through music.",
     long: "Join interactive music quizzes, battles and challenges, and compete with friends, colleagues or teams using your smartphone. Bring people together through music, knowledge and friendly competition. Perfect for schools, companies, events and organisations.",
-    // concept photo (people playing Music Arena on their smartphones)
+    // concept photo (people playing Music Arena on their smartphones, without logo)
     image: "assets/img/music-arena.jpg",
     imageAlt: "VAIGA Music Arena – people enjoying interactive music experiences together",
     buttonLabel: "Discover Music Arena",

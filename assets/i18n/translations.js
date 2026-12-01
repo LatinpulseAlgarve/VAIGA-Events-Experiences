@@ -114,7 +114,7 @@ window.VAIGA_TRANSLATIONS = {
   "Disco & Retro": ["Disco & Retro", "Disco & Retro", "Disco & Retro"],
   "Meet up, catch up and celebrate together – with glitter, nostalgia and the greatest hits of the 70s, 80s, 90s and 00s.": ["Encontrar amigos, pôr a conversa em dia e celebrar juntos – com brilho, nostalgia e os maiores êxitos dos anos 70, 80, 90 e 00.", "Quedar, ponerse al día y celebrar juntos – con brillo, nostalgia y los grandes éxitos de los 70, 80, 90 y 00.", "Samenkomen, bijpraten en samen feesten – met glitter, nostalgie en de grootste hits uit de jaren 70, 80, 90 en 00."],
   "Music Arena": ["Music Arena", "Music Arena", "Music Arena"],
-  "MUSIC ARENA – Play. Compete. Connect.": ["MUSIC ARENA – Jogue. Compita. Ligue-se.", "MUSIC ARENA – Juega. Compite. Conecta.", "MUSIC ARENA – Speel. Strijd. Verbind."],
+  "Play. Compete. Connect.": ["Jogue. Compita. Ligue-se.", "Juega. Compite. Conecta.", "Speel. Strijd. Verbind."],
   "Interactive music experiences where people play, compete and connect through music.": ["Experiências musicais interativas onde as pessoas jogam, competem e se ligam através da música.", "Experiencias musicales interactivas donde la gente juega, compite y conecta a través de la música.", "Interactieve muziekbelevingen waarin mensen spelen, strijden en verbinden door muziek."],
   "Discover Music Arena": ["Descobrir a Music Arena", "Descubre Music Arena", "Ontdek Music Arena"],
   "Themed Parties": ["Festas Temáticas", "Fiestas Temáticas", "Themafeesten"],
