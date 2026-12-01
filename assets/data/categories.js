@@ -31,16 +31,18 @@ window.VAIGA_CATEGORIES = [
     icon: "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2a8 8 0 0 0-7.7 6h15.4A8 8 0 0 0 12 4Zm-8 8a8 8 0 0 0 .3 2h15.4a8 8 0 0 0 0-4H4.3A8 8 0 0 0 4 12Zm.9 4a8 8 0 0 0 14.2 0Z"
   },
   {
-    id: "forty-plus",
-    name: "40+ Parties",
-    styles: ["40+", "Classics", "Dance"],
-    short: "Relaxed, sociable party nights for the 40+ crowd – good company, a great atmosphere and music to dance to.",
-    long: "Party nights made for the 40+ crowd: an easy place to meet new people, a relaxed and friendly atmosphere and music to dance to – without the late-night student crowd.",
-    // concept photo (40+ Party – Dance · Meet · Enjoy)
-    image: "assets/img/forty-plus.jpg",
-    imageAlt: "40+ Party – dance, meet, enjoy: people in their forties and fifties dancing and celebrating",
+    id: "music-arena",
+    name: "Music Arena",
+    styles: ["Quizzes", "Battles", "Challenges"],
+    subtitle: "Play. Compete. Connect.",
+    short: "Play. Compete. Connect. Music quizzes, battles and challenges on your smartphone.",
+    long: "Join interactive music quizzes, battles and challenges, answer questions on your smartphone and compete with friends, colleagues or teams. Perfect for schools, companies, events and organisations.",
+    // concept photo (square, 1000x1000): still to be supplied, e.g. assets/img/music-arena.jpg; empty = coloured placeholder
+    image: "",
+    imageAlt: "VAIGA Music Arena – interactive music quizzes, battles and challenges",
+    buttonLabel: "Discover Music Arena",
     bg: "linear-gradient(140deg,#E5338C 0%,#FFB21E 100%)",
-    icon: "M5 4h3v7h3V8h3v3h2v3h-2v6h-3v-6H5V4Zm13 3h3v3h3v3h-3v3h-3v-3h-3v-3h3V7Z"
+    icon: "M9 5l12-3v13.5a3.5 3 0 1 1-2-2.7V7.6l-8 2v8.9a3.5 3 0 1 1-2-2.7V5Z"
   },
   {
     id: "themed",
