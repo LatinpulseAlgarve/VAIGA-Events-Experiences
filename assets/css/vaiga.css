@@ -667,6 +667,5 @@ a.event.agenda-row:hover { transform: translateY(-3px); }
 .page-hero.agenda-hero { padding-bottom: 0; }
 .section.agenda-section { padding-top: clamp(24px, 3vw, 36px); }
 
-/* Partnerships: partner block (House VDJ) sits closer to the intro above (laptop); normal spacing on phone */
-.partner-house { margin-top: -40px; }
-@media (max-width: 600px) { .partner-house { margin-top: 0; } }
+/* Partnerships: "How we work" now sits above the partner block (House VDJ), so normal spacing (besluit gebruiker 2026-12-01) */
+.partner-house { margin-top: 0; }
