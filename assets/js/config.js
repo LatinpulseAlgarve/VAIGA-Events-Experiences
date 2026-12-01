@@ -46,7 +46,5 @@ window.VAIGA_CONFIG = {
 
   /* Latinpulse is one of the VAIGA event concepts (separate brand) */
   // Latinpulse Algarve (partner / Latin concept): website
-  latinpulseUrl: "https://latinpulse.eu",
-  // Latinpulse Algarve website (link above the Latin Parties concept text)
-  latinpulseAlgarveUrl: "https://latinpulsealgarve.eu"
+  latinpulseUrl: "https://latinpulse.eu"
 };
