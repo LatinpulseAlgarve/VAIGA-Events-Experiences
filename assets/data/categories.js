@@ -37,7 +37,7 @@ window.VAIGA_CATEGORIES = [
     short: "Interactive music experiences where people play, compete and connect through music.",
     long: "Join interactive music quizzes, battles and challenges, and compete with friends, colleagues or teams using your smartphone. Bring people together through music, knowledge and friendly competition. Perfect for schools, companies, events and organisations.",
     // concept photo (people playing Music Arena on their smartphones, without logo)
-    image: "assets/img/music-arena.jpg",
+    image: "assets/img/music-arena.jpg?v=20261201q",
     imageAlt: "VAIGA Music Arena – people enjoying interactive music experiences together",
     buttonLabel: "Discover Music Arena",
     bg: "linear-gradient(140deg,#E5338C 0%,#FFB21E 100%)",
