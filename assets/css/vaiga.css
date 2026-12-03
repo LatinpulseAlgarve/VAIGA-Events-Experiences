@@ -677,3 +677,49 @@ a.event.agenda-row:hover { transform: translateY(-3px); }
 /* nine menu items (with "Live", 2026-12-03): keep every item on one line on tablets and small laptops */
 @media (min-width: 901px) { .nav a { white-space: nowrap; } }
 @media (min-width: 901px) and (max-width: 1180px) { .site-header .bar .brand img { height: 40px; width: auto; } .site-header .bar { gap: 10px; } .nav ul { gap: 8px; } .nav a { font-size: .74rem; letter-spacing: 0; } .site-header .bar .lang { margin-left: 0; } }
+
+/* ---------- compacter: minder scrollen (besluit gebruiker 2026-12-03) ----------
+   Kleinere ruimtes tussen blokken en teksten op alle pagina's; uitlegtekst iets groter. */
+body { font-size: 1.125rem; line-height: 1.55; }
+p { margin: 0 0 .75em; }
+h1, h2, h3, .display { margin-bottom: .4em; }
+.section { padding: clamp(28px, 4vw, 52px) 0; }
+.section.tight { padding: clamp(22px, 3vw, 36px) 0; }
+.hero { padding: clamp(32px, 4.5vw, 56px) 0 clamp(40px, 5vw, 64px); }
+.page-hero { padding: clamp(24px, 3.5vw, 40px) 0 clamp(20px, 3vw, 32px); }
+.crumbs { margin-bottom: 10px; }
+.eyebrow { margin-bottom: 10px; }
+.split { gap: clamp(20px, 3vw, 40px); }
+.grid { gap: clamp(14px, 2vw, 22px); }
+.head-row { margin-bottom: clamp(16px, 2.4vw, 26px); }
+.card { padding: clamp(18px, 2.4vw, 26px); }
+.form { gap: 12px; }
+.form .row { gap: 12px; }
+textarea { min-height: 110px; }
+.cta { padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 48px); }
+.site-footer { padding: clamp(32px, 4.5vw, 52px) 0 20px; }
+.site-footer .top { gap: 24px; padding-bottom: 24px; }
+.lead { font-size: clamp(1.15rem, 1.7vw, 1.35rem); }
+.partner-feature, .cta-split { gap: clamp(20px, 3vw, 36px); }
+.cta-perks ul { gap: 16px; }
+.contact-btns { margin: 4px 0 4px; }
+main h3[style*="margin-top:28px"] { margin-top: 16px !important; }
+/* kopblokken met inline ruimte eronder */
+.center.reveal[style*="margin-bottom"] { margin-bottom: 20px !important; }
+
+/* Live-pagina: uitlegtekst groter en dichter bij elkaar */
+.live-info p, .live-info li { font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-height: 1.5; }
+.live-info p { margin: 0 0 .6em; }
+.live-info ol { margin: 0 0 .8em; }
+.live-info li { margin: 0 0 .5em; }
+.live-info h2 { margin-bottom: .35em; }
+@media (max-width: 600px) {
+  .section { padding: 24px 0; }
+  .page-hero { padding: 20px 0 16px; }
+  .live-info ol { text-align: left; }
+}
+/* kop en eerste blok dichter bij elkaar */
+.page-hero { padding-bottom: 8px; }
+.page-hero + .section, .page-hero + section.section { padding-top: 14px; }
+.page-hero .lead { margin-bottom: .4em; }
+.site-footer { margin-top: 0; }
