@@ -673,3 +673,7 @@ a.event.agenda-row:hover { transform: translateY(-3px); }
 .page-hero.partners-hero { padding-bottom: clamp(16px, 2vw, 24px); }
 .section.partners-how { padding-top: clamp(20px, 3vw, 36px); padding-bottom: clamp(20px, 3vw, 36px); }
 .section.partner-house { padding-top: clamp(20px, 3vw, 36px); padding-bottom: clamp(32px, 4vw, 56px); }
+
+/* nine menu items (with "Live", 2026-12-03): keep every item on one line on tablets and small laptops */
+@media (min-width: 901px) { .nav a { white-space: nowrap; } }
+@media (min-width: 901px) and (max-width: 1180px) { .site-header .bar .brand img { height: 40px; width: auto; } .site-header .bar { gap: 10px; } .nav ul { gap: 8px; } .nav a { font-size: .74rem; letter-spacing: 0; } .site-header .bar .lang { margin-left: 0; } }

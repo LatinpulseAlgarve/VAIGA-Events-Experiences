@@ -4,6 +4,30 @@
    - "{x}" = variable part; it is translated on its own when it is a known text.
    - A text without a translation simply stays English. The slogan "Let's go. Let's celebrate." stays English (brand). */
 window.VAIGA_TRANSLATIONS = {
+  /* ---------- live page ---------- */
+  "Live": ["Em direto","En directo","Live"],
+  "Live from home – VAIGA Events & Experiences": ["Em direto a partir de casa – VAIGA Events & Experiences","En directo desde casa – VAIGA Events & Experiences","Live vanuit huis – VAIGA Events & Experiences"],
+  "Can't be there? Join a VAIGA party from home: request songs, vote and play along on your phone or computer.": ["Não pode estar presente? Participe numa festa VAIGA a partir de casa: peça músicas, vote e jogue no telemóvel ou computador.","¿No puedes ir? Participa en una fiesta VAIGA desde casa: pide canciones, vota y juega en tu móvil u ordenador.","Kun je er niet bij zijn? Doe vanuit huis mee met een VAIGA-feest: vraag nummers aan, stem en speel mee op je telefoon of computer."],
+  "VAIGA Live": ["VAIGA em direto","VAIGA en directo","VAIGA Live"],
+  "live|Party": ["Festa","Fiesta","Feest"],
+  "live|from home": ["a partir de casa","desde casa","vanuit huis"],
+  "Ill, recovering or unable to come? You still belong to the party. Join in from your sofa or your bed.": ["Está doente, em recuperação ou não pode vir? Continua a fazer parte da festa. Participe a partir do sofá ou da cama.","¿Estás enfermo, recuperándote o no puedes venir? Sigues siendo parte de la fiesta. Participa desde el sofá o la cama.","Ziek, aan het herstellen of kun je niet komen? Je hoort er toch bij. Doe mee vanaf de bank of vanuit bed."],
+  "Join the party": ["Participar na festa","Unirse a la fiesta","Doe mee met het feest"],
+  "Enter the 6-character event code. You get it from the organiser or from a friend at the party.": ["Escreva o código do evento com 6 caracteres. Recebe-o do organizador ou de um amigo na festa.","Escribe el código del evento de 6 caracteres. Te lo da el organizador o un amigo que esté en la fiesta.","Vul de evenementcode van 6 tekens in. Je krijgt die van de organisator of van een vriend op het feest."],
+  "Event code": ["Código do evento","Código del evento","Evenementcode"],
+  "Please enter the 6 characters of the event code.": ["Escreva os 6 caracteres do código do evento.","Escribe los 6 caracteres del código del evento.","Vul de 6 tekens van de evenementcode in."],
+  "Request songs and play along": ["Pedir músicas e jogar","Pedir canciones y jugar","Nummers aanvragen en meespelen"],
+  "Watch the big screen": ["Ver o ecrã grande","Ver la pantalla grande","Meekijken op het grote scherm"],
+  "No account and no installation needed. These buttons open the VAIGA party app at arena.vaiga.eu.": ["Sem conta e sem instalação. Estes botões abrem a aplicação de festas VAIGA em arena.vaiga.eu.","Sin cuenta ni instalación. Estos botones abren la aplicación de fiestas VAIGA en arena.vaiga.eu.","Geen account en geen installatie nodig. Deze knoppen openen de VAIGA-feestapp op arena.vaiga.eu."],
+  "Live broadcast": ["Transmissão em direto","Retransmisión en directo","Live-uitzending"],
+  "Sound and picture": ["Som e imagem","Sonido e imagen","Geluid en beeld"],
+  "There is no live broadcast at the moment. When there is one, the button to watch it appears here.": ["Neste momento não há transmissão em direto. Quando houver, o botão para ver aparece aqui.","Ahora no hay retransmisión en directo. Cuando la haya, aquí aparecerá el botón para verla.","Op dit moment is er geen live-uitzending. Is die er wel, dan verschijnt hier de knop om te kijken."],
+  "Watch the live broadcast": ["Ver a transmissão em direto","Ver la retransmisión en directo","Live-uitzending bekijken"],
+  "The party app shows the games and the scores, but it plays no music. You hear the party only through a live broadcast.": ["A aplicação mostra os jogos e os pontos, mas não toca música. Só ouve a festa através de uma transmissão em direto.","La aplicación muestra los juegos y los puntos, pero no reproduce música. Solo oyes la fiesta con una retransmisión en directo.","De feestapp toont de spellen en de stand, maar speelt geen muziek. Het feest hoor je alleen via een live-uitzending."],
+  "Ask the organiser for the event code.": ["Peça o código do evento ao organizador.","Pide el código del evento al organizador.","Vraag de organisator om de evenementcode."],
+  "Enter the code above on your phone, tablet or computer.": ["Escreva o código acima no telemóvel, tablet ou computador.","Escribe el código arriba en tu móvil, tableta u ordenador.","Vul de code hierboven in op je telefoon, tablet of computer."],
+  "Request songs, vote and join the games the DJ opens.": ["Peça músicas, vote e entre nos jogos que o DJ abrir.","Pide canciones, vota y entra en los juegos que abra el DJ.","Vraag nummers aan, stem en doe mee met de spellen die de DJ opent."],
+  "Questions? Contact VAIGA": ["Dúvidas? Contacte a VAIGA","¿Preguntas? Contacta con VAIGA","Vragen? Neem contact op met VAIGA"],
   /* ---------- menu, header, footer (every page) ---------- */
   "Skip to content": ["Saltar para o conteúdo", "Saltar al contenido", "Naar de inhoud"],
   "Home": ["Início", "Inicio", "Home"],
