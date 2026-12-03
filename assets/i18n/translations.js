@@ -4,6 +4,22 @@
    - "{x}" = variable part; it is translated on its own when it is a known text.
    - A text without a translation simply stays English. The slogan "Let's go. Let's celebrate." stays English (brand). */
 window.VAIGA_TRANSLATIONS = {
+  /* ---------- live page ---------- */
+  "Live": ["Em direto","En directo","Live"],
+  "Live from home – VAIGA Events & Experiences": ["Em direto a partir de casa – VAIGA Events & Experiences","En directo desde casa – VAIGA Events & Experiences","Live vanuit huis – VAIGA Events & Experiences"],
+  "VAIGA Live": ["VAIGA em direto","VAIGA en directo","VAIGA Live"],
+  "live|Party": ["Festa","Fiesta","Feest"],
+  "live|from home": ["a partir de casa","desde casa","vanuit huis"],
+  "Questions? Contact VAIGA": ["Dúvidas? Contacte a VAIGA","¿Preguntas? Contacta con VAIGA","Vragen? Neem contact op met VAIGA"],
+  "Can't be there? With a personal invitation you play along with your team from home.": ["Não pode estar presente? Com um convite pessoal joga com a sua equipa a partir de casa.","¿No puedes ir? Con una invitación personal juegas con tu equipo desde casa.","Kun je er niet bij zijn? Met een persoonlijke uitnodiging speel je vanuit huis mee met je team."],
+  "Ill, recovering or unable to come? You still belong to the party. Play along with your team from your sofa or your bed.": ["Está doente, em recuperação ou não pode vir? Continua a fazer parte da festa. Jogue com a sua equipa a partir do sofá ou da cama.","¿Estás enfermo, recuperándote o no puedes venir? Sigues siendo parte de la fiesta. Juega con tu equipo desde el sofá o la cama.","Ziek, aan het herstellen of kun je niet komen? Je hoort er toch bij. Speel met je team mee vanaf de bank of vanuit bed."],
+  "By invitation only": ["Apenas por convite","Solo con invitación","Alleen op uitnodiging"],
+  "Playing from home is for people connected to someone at the party, for example a colleague who is ill or a pupil with a broken leg.": ["Jogar a partir de casa é para quem tem ligação a alguém na festa, por exemplo um colega doente ou um aluno com a perna partida.","Jugar desde casa es para personas relacionadas con alguien de la fiesta, por ejemplo un compañero enfermo o un alumno con una pierna rota.","Meespelen vanuit huis is voor mensen met een band met iemand op het feest, bijvoorbeeld een zieke collega of een leerling met een gebroken been."],
+  "There is no public viewing: you need a personal link. It belongs to the first phone that opens it, so passing it on does not work.": ["Não há acesso público: precisa de uma ligação pessoal. Fica no primeiro telemóvel que a abrir; reencaminhar não funciona.","No hay acceso público: necesitas un enlace personal. Se queda en el primer móvil que lo abre; reenviarlo no funciona.","Niet iedereen kan zomaar meedoen: je hebt een persoonlijke link nodig. Die hoort bij de eerste telefoon die hem opent; doorsturen werkt daarna niet."],
+  "Your personal link": ["A sua ligação pessoal","Tu enlace personal","Jouw persoonlijke link"],
+  "Tell your team leader that you would like to join from home.": ["Diga ao seu chefe de equipa que quer participar a partir de casa.","Di a tu jefe de equipo que quieres participar desde casa.","Zeg tegen je teamleider dat je vanuit huis wilt meedoen."],
+  "The team leader gives your name and phone number to the DJ or host, who decides.": ["O chefe de equipa dá o seu nome e número ao DJ ou apresentador, que decide.","El jefe de equipo da tu nombre y teléfono al DJ o presentador, que decide.","De teamleider geeft je naam en telefoonnummer door aan de DJ of host, die beslist."],
+  "The DJ or host sends the link straight to you. Open it yourself, type your name and play in your team.": ["O DJ ou apresentador envia a ligação diretamente para si. Abra-a, escreva o nome e jogue na sua equipa.","El DJ o presentador te envía el enlace directamente. Ábrelo tú, escribe tu nombre y juega en tu equipo.","De DJ of host stuurt de link rechtstreeks naar jou. Open hem zelf, typ je naam en speel mee in je team."],
   /* ---------- menu, header, footer (every page) ---------- */
   "Skip to content": ["Saltar para o conteúdo", "Saltar al contenido", "Naar de inhoud"],
   "Home": ["Início", "Inicio", "Home"],
