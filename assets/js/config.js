@@ -34,9 +34,6 @@ window.VAIGA_CONFIG = {
      Widget "vaiga.eu" (hostnames vaiga.eu + community.vaiga.eu, mode Managed), created 2026-11-18.
      Empty = the preview uses Cloudflare's public test key (always passes, shows "testing only"). */
   turnstileSiteKey: "0x4AAAAAAGHanVHArxDxXnK8",
-  /* Live page (vaiga.eu/live): https link to the live broadcast of a party. Empty = "no live broadcast at the moment". */
-  liveStreamUrl: "",
-
 
   /* Social media – empty ones are not shown */
   social: {
