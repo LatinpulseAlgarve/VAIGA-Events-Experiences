@@ -106,7 +106,7 @@
   var LOC = window.VAIGA_LOCALE || "en-GB";
   function when(iso) { try { return new Date(iso).toLocaleString(LOC, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
   function day(d) { try { return new Date(d + "T12:00:00Z").toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short" }); } catch (e) { return d; } }
-  /* Meet & Go in date order (agenda principle): never sorted by when it was posted, so nothing sinks away */
+  /* Meet & Go in date order (calendar principle): never sorted by when it was posted, so nothing sinks away */
   function todayIso() { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
   function relDay(d) {
     var n = Math.round((Date.parse(d + "T12:00:00Z") - Date.parse(todayIso() + "T12:00:00Z")) / 864e5);

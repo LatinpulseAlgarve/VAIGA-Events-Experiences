@@ -293,7 +293,8 @@ window.VAIGA_TRANSLATIONS = {
   "Share this event": ["Partilhar este evento", "Compartir este evento", "Deel dit evenement"],
   "Copy link": ["Copiar link", "Copiar enlace", "Link kopiëren"],
   "Link copied ✓": ["Link copiado ✓", "Enlace copiado ✓", "Link gekopieerd ✓"],
-  "+ Add to calendar": ["+ Adicionar ao calendário", "+ Añadir al calendario", "+ Toevoegen aan agenda"],
+  "Calendar": ["Calendário", "Calendario", "Calendar"],
+  "+ Add to calendar": ["+ Adicionar ao calendário", "+ Añadir al calendario", "+ Toevoegen aan calendar"],
   "This event has been cancelled.": ["Este evento foi cancelado.", "Este evento se ha cancelado.", "Dit evenement is geannuleerd."],
   "This event has taken place.": ["Este evento já se realizou.", "Este evento ya se ha celebrado.", "Dit evenement heeft plaatsgevonden."],
 
