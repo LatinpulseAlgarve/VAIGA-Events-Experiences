@@ -39,7 +39,7 @@
     var date = d ? '<div class="ev-date"><b>' + d.getDate() + "</b><small>" + part({ month: "short" }) + " " + d.getFullYear() + "</small></div>" : "";
     var where = [e.venue, e.city].filter(Boolean).join(" · ") || "Location to be announced";
     var time = e.start ? esc(e.start) + (e.end ? " – " + esc(e.end) : "") : "";
-    return '<a class="ev-card reveal" href="' + link(e) + '"><div class="ev-poster">' + media(e, cat) + '</div><div class="ev-body">' + date +
+    return '<a class="ev-card reveal" href="' + link(e) + '"><div class="ev-poster">' + media(e, cat).replace(' loading="lazy"', '') + '</div><div class="ev-body">' + date +
       (cat ? '<span class="ev-tag">' + esc(cat.name) + "</span>" : "") + "<h3>" + esc(e.title) + "</h3>" +
       '<p class="where">' + esc(where) + (time ? " · " + time : "") + "</p>" + (n > 1 ? '<p class="more">More dates available</p>' : "") +
       '<span class="ev-cta arrow">More information </span></div></a>';
