@@ -200,7 +200,8 @@
     var full = box.getAttribute("data-categories") === "full";
     box.innerHTML = CATS.map(function (c, i) {
       if (!full) {
-        return '<a class="card cat reveal' + (c.image ? ' has-photo' : '') + '" style="--cat-bg:' + c.bg + '" href="categories.html#' + c.id + '">' + (c.image ? '<img class="cat-photo" src="' + esc(c.image) + '" alt="" loading="lazy" decoding="async" width="1000" height="1000">' : '') + '<span class="ico">' + window.VAIGA.icon(c) + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.short) + '</p><span class="go arrow">Discover </span></a>';
+        var cam = '<span class="cat-cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span>';
+        return '<a class="card cat reveal' + (c.image ? ' has-photo' : '') + '" href="categories.html#' + c.id + '"><span class="cat-media' + (c.image ? '' : ' is-ph') + '">' + (c.image ? '<img class="cat-photo" src="' + esc(c.image) + '" alt="" loading="lazy" decoding="async" width="1000" height="1000">' : cam) + '</span><span class="cat-body"><h3>' + esc(c.name) + "</h3><p>" + esc(c.short) + '</p><span class="go arrow">Discover </span></span></a>';
       }
       var p = c.partner, purl = p && c.concept === "latinpulse" ? C.latinpulseUrl : "";
       var long = esc(c.long);

@@ -209,3 +209,32 @@ body[data-page="community"] .page-hero { padding-bottom: clamp(18px, 2.5vw, 28px
 
 .vc-locbtn { margin: 4px 0; } .vc-locbtn.vc-open { background: var(--celebrate); border-color: transparent; color: #fff; }
 .vc-locinfo { margin: 6px 0 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); } .vc-locinfo p { margin: 0 0 10px; }
+
+/* ---------- REDESIGN 2026-12-04: blue & green, light backgrounds ---------- */
+.vc-hero { background: var(--sky); color: var(--navy); border: 1px solid var(--line); box-shadow: none; }
+.vc-hero::before { display: none; }
+.vc-hero h2 { color: var(--navy); font: 700 clamp(26px, 6vw, 40px)/1.1 var(--font-display); text-transform: none; }
+.vc-hero h2 span { color: var(--green-text); }
+.vc-hello a, .vc-hello .vc-lnk { color: var(--navy); }
+.vc-eq i { background: var(--green); }
+.vc-tabs button { text-transform: none; letter-spacing: 0; color: var(--navy); }
+.vc-tabs button[aria-selected=true] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.vc-a, .vc-links a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--green); }
+.vc-replies { border-left-color: rgba(112,181,44,.6); }
+.vc-badge { background: rgba(112,181,44,.2); color: #2F5F0A; }
+.vc-feat .ico { background: var(--sky); color: var(--navy); border: 1px solid var(--line); box-shadow: none; }
+.vc-card input:not([type=checkbox]), .vc-card textarea, .vc-card select { background: #fff; }
+.vc-nick.vc-good { color: #2F7D1A; } .vc-nick.vc-bad { color: #B3261E; }
+.vc-ok { background: #EAF6DD; border-color: var(--green); color: var(--text); }
+.vc-err { background: #FDECEC; border-color: #D9534F; color: var(--text); }
+.vc-card label.vc-face-btn { border-color: var(--navy); color: var(--navy); }
+.vc-face-btn:hover { background: var(--sky); }
+.vc-key svg { color: var(--green-text); }
+.vc-mg-ev b, .vc-next h3 { text-transform: none; font-weight: 700; color: var(--navy); }
+.vc-day b, .vc-next-d b, .vc-next-ok { color: var(--navy); text-transform: none; letter-spacing: 0; }
+.vc-hl { outline-color: var(--green); }
+.vc-mcontent { background: var(--grey); }
+.vc-locbtn.vc-open { background: var(--navy); color: #fff; }
+.vc-gifdoor img { box-shadow: 0 14px 36px -18px rgba(18,74,120,.55); }
+.vc-door:focus-visible, .vc-gifdoor:focus-visible { outline-color: var(--navy); }
+.vc-av-me { border-color: #fff; }
