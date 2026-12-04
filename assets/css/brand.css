@@ -579,3 +579,7 @@ html[lang]:not([lang="en"]) .hero-home h1 { font-size: clamp(2.3rem, 5.6vw, 4.7r
 .step-no { background: var(--sun); color: var(--navy); border: 3px solid var(--navy); }
 .live-info h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
 .section .live-wrap { padding-top: 8px; }
+
+/* hero headline: the highlight must not cover the descenders of the line above */
+.hero-home h1, html[lang] .hero-home h1 { line-height: 1.12; }
+.hero-home h1 mark { display: inline-block; line-height: 1.02; margin-top: .06em; padding-bottom: .08em; }
