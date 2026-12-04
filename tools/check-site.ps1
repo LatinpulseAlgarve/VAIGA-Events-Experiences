@@ -50,11 +50,12 @@ else {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ('vaiga-check-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory $tmp | Out-Null
     $trap = '<script>window.__err=[];window.addEventListener("error",function(e){__err.push((e.message||"error")+" @ "+(e.filename||"").split("/").pop()+":"+e.lineno)});</script>'
-    $report = '<script>setTimeout(function(){var q=function(s){return document.querySelectorAll(s).length};document.title="RES|err="+__err.join(" ; ")+"|cats="+q("[data-categories] > *")+"|events="+q("[data-events] .event")+"|empty="+q("[data-events] .empty")+"|social="+q("footer [data-social] > *")+"|detail="+q("[data-event-detail] .facts")},2500)</script>'
+    $report = '<script>setTimeout(function(){var q=function(s){return document.querySelectorAll(s).length};document.title="RES|err="+__err.join(" ; ")+"|cats="+q("[data-categories] > *")+"|events="+q("[data-events] .event,[data-events] .ev-card")+"|empty="+q("[data-events] .empty")+"|social="+q("footer [data-social] > *")+"|detail="+q("[data-event-detail] .facts")},2500)</script>'
     try {
         foreach ($p in $pages) {
             foreach ($mode in '', '?preview=1') {
                 if ($p.Name -eq '404.html' -and $mode) { continue }
+                if ($p.Name -eq 'categories.html') { continue }   # only redirects to experiences.html (brand renewal 2026-12)
                 $h = [IO.File]::ReadAllText($p.FullName)
                 $h = $h.Replace('<head>', '<head>' + $trap).Replace('</body>', $report + '</body>')
                 # test copy only: allow the two injected check scripts; all other CSP rules stay active
@@ -71,7 +72,7 @@ else {
                 $kv = @{}; foreach ($x in $res.Split('|')) { $k, $v = $x.Split('=', 2); $kv[$k] = $v }
                 if ($kv.err) { $fail += "$($p.Name)$mode`: JavaScript error: $($kv.err)" }
                 if ([int]$kv.social -lt 1) { $fail += "$($p.Name)$mode`: footer social not rendered" }
-                if ($p.Name -in 'index.html', 'categories.html' -and [int]$kv.cats -lt $catCount) { $fail += "$($p.Name)$mode`: concepts not rendered ($($kv.cats) of $catCount)" }
+                if ($p.Name -eq 'experiences.html' -and [int]$kv.cats -lt $catCount) { $fail += "$($p.Name)$mode`: concepts not rendered ($($kv.cats) of $catCount)" }
                 if ([IO.File]::ReadAllText($p.FullName).Contains(' data-events') -and [int]$kv.events + [int]$kv.empty -lt 1) { $fail += "$($p.Name)$mode`: events list not rendered" }
                 if ($p.Name -eq 'event.html' -and $mode -and [int]$kv.detail -lt 1) { $fail += 'event.html?preview: detail not rendered' }
                 Write-Host ("  {0,-16} {1,-11} {2}" -f $p.Name, $(if ($mode) { 'preview' } else { 'normal' }), $res)

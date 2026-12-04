@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="VAIGA">
+  <rect width="128" height="128" rx="30" fill="#FFFFFF"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" fill="none" stroke="#124A78" stroke-width="6"/>
+  <path fill="#70B52C" d="M12 50 C18 33 32 25 46 29 L64 106 L88 106 C104 74 118 44 118 14 C100 34 88 60 76 88 L62 37 C55 30 30 32 12 50 Z"/>
+</svg>

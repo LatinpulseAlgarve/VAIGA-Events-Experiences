@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vaiga.eu/</loc></url>
   <url><loc>https://vaiga.eu/events.html</loc></url>
-  <url><loc>https://vaiga.eu/live.html</loc></url>
-  <url><loc>https://vaiga.eu/categories.html</loc></url>
+  <url><loc>https://vaiga.eu/experiences.html</loc></url>
   <url><loc>https://vaiga.eu/about.html</loc></url>
   <url><loc>https://vaiga.eu/partners.html</loc></url>
   <url><loc>https://vaiga.eu/plan.html</loc></url>
   <url><loc>https://vaiga.eu/community.html</loc></url>
   <url><loc>https://vaiga.eu/community-rules.html</loc></url>
   <url><loc>https://vaiga.eu/contact.html</loc></url>
+  <url><loc>https://vaiga.eu/live.html</loc></url>
   <url><loc>https://vaiga.eu/privacy.html</loc></url>
   <url><loc>https://vaiga.eu/legal.html</loc></url>
 </urlset>

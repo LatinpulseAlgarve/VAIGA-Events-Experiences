@@ -29,8 +29,20 @@
     return '<li><a class="card event calendar-row reveal" href="' + link(e) + '"><div class="date">' + badge + '</div><div class="body">' +
       (cat ? '<span class="tag">' + esc(cat.name) + "</span>" : "") + "<h2>" + esc(e.title) + "</h2>" +
       '<div class="where">' + esc(where) + "</div>" +
+      (e.start ? '<div class="where">' + esc(e.start) + (e.end ? " – " + esc(e.end) : "") + "</div>" : "") +
       (e.status ? '<div class="where"><b>' + esc(STATUS[e.status] || "") + "</b></div>" : "") +
-      '<span class="go arrow">Details </span></div><div class="thumb">' + pic + "</div></a></li>";
+      '<span class="go arrow">More information </span></div><div class="thumb">' + pic + "</div></a></li>";
+  }
+  function card(e, n) {
+    var d = parseDate(e.date), cat = V.cat(e.category);
+    var part = function (o) { return d.toLocaleDateString(window.VAIGA_LOCALE || "en-GB", o).replace(".", ""); };
+    var date = d ? '<div class="ev-date"><b>' + d.getDate() + "</b><small>" + part({ month: "short" }) + " " + d.getFullYear() + "</small></div>" : "";
+    var where = [e.venue, e.city].filter(Boolean).join(" · ") || "Location to be announced";
+    var time = e.start ? esc(e.start) + (e.end ? " – " + esc(e.end) : "") : "";
+    return '<a class="ev-card reveal" href="' + link(e) + '"><div class="ev-poster">' + media(e, cat).replace(' loading="lazy"', '') + '</div><div class="ev-body">' + date +
+      (cat ? '<span class="ev-tag">' + esc(cat.name) + "</span>" : "") + "<h3>" + esc(e.title) + "</h3>" +
+      '<p class="where">' + esc(where) + (time ? " · " + time : "") + "</p>" + (n > 1 ? '<p class="more">More dates available</p>' : "") +
+      '<span class="ev-cta arrow">More information </span></div></a>';
   }
   /* "new dates are coming soon" (decision 2026-11-18): no e-mail and no "Get in touch" button; social media row under
      the text; on the homepage (list with data-limit) the "See upcoming events" button under the social row; the separate
@@ -42,6 +54,24 @@
       (home ? '<div class="btn-row" style="justify-content:center"><a class="btn gold arrow" href="events.html">See upcoming events </a></div>' : "") + "</div>";
   }
 
+  /* ---------- filters by group (Music & Live, Food & Culture, Unique Experiences) and by month (brand renewal 2026-12) ---------- */
+  var GROUPS = [["music", "Music & Live"], ["food", "Food & Culture"], ["unique", "Unique Experiences"]];
+  function groupName(id) { var g = GROUPS.filter(function (x) { return x[0] === id; })[0]; return g ? g[1] : ""; }
+  function groupChips(group) {
+    return '<div class="chips" role="group" aria-label="Filter by category">' +
+      [["", "All"]].concat(GROUPS).map(function (g) { return '<button type="button" class="chip" data-group="' + g[0] + '" aria-pressed="' + (g[0] === group) + '">' + g[1] + "</button>"; }).join(" ") + "</div>";
+  }
+  function monthSelect(month) {
+    var seen = {}, list = [];
+    upcoming().forEach(function (e) { var k = (e.date || "").slice(0, 7); if (/^\d{4}-\d{2}$/.test(k) && !seen[k]) { seen[k] = 1; list.push(k); } });
+    if (month && !seen[month]) list.push(month);
+    return '<select class="filter-month" data-month aria-label="Filter by month"><option value="">Any month</option>' + list.sort().map(function (k) {
+      var d = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1);
+      return '<option value="' + k + '"' + (k === month ? " selected" : "") + ">" + esc(d.toLocaleDateString(window.VAIGA_LOCALE || "en-GB", { month: "long", year: "numeric" })) + "</option>";
+    }).join("") + "</select>";
+  }
+  function setParam(u, key, value) { if (value) u.searchParams.set(key, value); else u.searchParams.delete(key); }
+
   /* ---------- lists ---------- */
   var params = new URLSearchParams(location.search);
   $$("[data-events]").forEach(function (box) {
@@ -49,20 +79,32 @@
     var holder = $("[data-filters]");
     // selected concepts (multiple choice), from ?cat=latin,retro
     var sel = (params.get("cat") || "").split(",").filter(function (id) { return id && V.cat(id); });
+    var group = GROUPS.some(function (g) { return g[0] === params.get("group"); }) ? params.get("group") : "";
+    var month = /^\d{4}-\d{2}$/.test(params.get("month") || "") ? params.get("month") : "";
     function draw() {
-      var list = upcoming().filter(function (e) { return !sel.length || sel.indexOf(e.category) >= 0; });
-      if (limit) list = list.slice(0, limit);
-      box.innerHTML = list.length ? '<ol class="calendar">' + list.map(row).join("") + "</ol>" : empty(sel.length === 1 ? V.cat(sel[0]).name : "", !!limit);
+      var list = upcoming().filter(function (e) {
+        var c = V.cat(e.category);
+        return (!sel.length || sel.indexOf(e.category) >= 0) && (!group || (c && c.group === group)) && (!month || (e.date || "").slice(0, 7) === month);
+      });
+      var featured = box.hasAttribute("data-featured"), uniq = [], seen = {}, count = {};
+      if (featured) {
+        list.forEach(function (e) { count[e.title] = (count[e.title] || 0) + 1; if (!seen[e.title]) { seen[e.title] = 1; uniq.push(e); } });
+      } else if (limit) list = list.slice(0, limit);
+      var html = !list.length ? "" : featured
+        ? '<div class="ev-grid">' + uniq.slice(0, limit || uniq.length).map(function (e) { return card(e, count[e.title]); }).join("") + "</div>" +
+          (!limit && list.length > uniq.length ? '<h2 class="ev-all-h">All dates</h2><ol class="agenda">' + list.map(row).join("") + "</ol>" : "")
+        : '<ol class="agenda">' + list.map(row).join("") + "</ol>";
+      box.innerHTML = html || empty(sel.length === 1 ? V.cat(sel[0]).name : (group ? groupName(group) : ""), !!limit);
       if (!list.length) fillSocial(box);
       V.reveal();
     }
     if (holder) {
       var cats = window.VAIGA_CATEGORIES || [];
-      holder.innerHTML = '<div class="dd">' +
+      holder.innerHTML = groupChips(group) + '<div class="dd">' +
         '<button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-panel"><span class="dd-label"></span><span class="dd-caret" aria-hidden="true">▾</span></button>' +
         '<div class="dd-panel" id="dd-panel" role="group" aria-label="Choose event concepts" hidden>' +
         cats.map(function (c) { return '<label class="dd-opt"><input type="checkbox" value="' + c.id + '"><span class="dd-dot" style="background:' + c.bg + '"></span>' + esc(c.name) + "</label>"; }).join("") +
-        '<div class="dd-actions"><button type="button" class="chip" data-clear>Clear</button><button type="button" class="btn small" data-done>Show events</button></div></div></div>';
+        '<div class="dd-actions"><button type="button" class="chip" data-clear>Clear</button><button type="button" class="btn small" data-done>Show events</button></div></div></div>' + monthSelect(month);
       var btn = $(".dd-btn", holder), panel = $(".dd-panel", holder), label = $(".dd-label", holder);
       var boxes = $$('input[type="checkbox"]', panel);
       var open = function (on) { panel.hidden = !on; btn.setAttribute("aria-expanded", String(on)); if (on && boxes[0]) boxes[0].focus(); };
@@ -71,7 +113,9 @@
         var names = sel.map(function (id) { return V.cat(id).name; });
         label.textContent = "Event concepts: " + (!names.length ? "All" : names.length <= 2 ? names.join(", ") : names.length + " selected");
         btn.classList.toggle("active", names.length > 0);
-        var u = new URL(location.href); if (sel.length) u.searchParams.set("cat", sel.join(",")); else u.searchParams.delete("cat"); history.replaceState(null, "", u);
+        var u = new URL(location.href); if (sel.length) u.searchParams.set("cat", sel.join(",")); else u.searchParams.delete("cat");
+        setParam(u, "group", group); setParam(u, "month", month); history.replaceState(null, "", u);
+        $$("[data-group]", holder).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-group") === group)); });
       };
       btn.addEventListener("click", function () { open(panel.hidden); });
       boxes.forEach(function (b) {
@@ -84,6 +128,8 @@
       $("[data-done]", panel).addEventListener("click", function () { open(false); btn.focus(); });
       document.addEventListener("click", function (e) { if (!panel.hidden && !holder.contains(e.target)) open(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
+      $$("[data-group]", holder).forEach(function (b) { b.addEventListener("click", function () { group = b.getAttribute("data-group"); sync(); draw(); }); });
+      $("[data-month]", holder).addEventListener("change", function () { month = this.value; sync(); draw(); });
       sync();
     }
     draw();
@@ -133,7 +179,13 @@
   detail.innerHTML =
     '<div><div class="frame wide' + (ev.flyer ? " flyer" : "") + '" style="margin-bottom:28px">' + media(ev, cat) + "</div>" +
     (ev.description ? '<h2 style="font-size:var(--fs-h3)">About this event</h2><p class="desc lead">' + esc(ev.description) + "</p>" : "") +
-    (ev.lineup && ev.lineup.length ? '<h2 style="font-size:var(--fs-h3);margin-top:28px">Line-up</h2><div class="stat-line">' + ev.lineup.map(function (l) { return '<span class="tag">' + esc(l) + "</span>"; }).join("") + "</div>" : "") +
+    '<h2 class="ev-h">Programme</h2>' + (ev.program && ev.program.length
+      ? '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b>" : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>"
+      : '<p class="muted-note">The programme will be announced.</p>') +
+    '<h2 class="ev-h">Artists &amp; participants</h2>' + (ev.lineup && ev.lineup.length ? '<div class="stat-line">' + ev.lineup.map(function (l) { return '<span class="tag">' + esc(l) + "</span>"; }).join("") + "</div>" : '<p class="muted-note">Artists and participants will be announced.</p>') +
+    '<h2 class="ev-h">Practical information</h2>' + (ev.practical && ev.practical.length
+      ? "<ul class=\"practical\">" + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+      : '<p class="muted-note">Practical information (access, parking, dress code) will follow.</p>') +
     (ev.gallery && ev.gallery.length ? '<div class="gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy">'; }).join("") + "</div>" : "") + "</div>" +
     '<aside class="sticky-box"><div class="card"><ul class="facts">' +
     '<li><span class="i" aria-hidden="true">📅</span><div><b>Date</b>' + longDate(d) + "</div></li>" +
@@ -141,7 +193,8 @@
     '<li><span class="i" aria-hidden="true">📍</span><div><b>Location</b>' + (place ? esc(place) : ev.placeholder ? '<span class="placeholder-note">[Venue]</span>' : "<span>Location to be announced</span>") + (dest ? '<br><a class="chip" style="display:inline-block;text-decoration:none;margin-top:8px" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">🚗 Navigate</a>' : "") + "</div></li>" +
     (ev.price ? '<li><span class="i" aria-hidden="true">🎟️</span><div><b>Price</b>' + esc(ev.price) + "</div></li>" : "") +
     (ev.status ? '<li><span class="i" aria-hidden="true">✦</span><div><b>Status</b>' + esc(STATUS[ev.status] || ev.status) + "</div></li>" : "") +
-    '</ul><div class="btn-row">' + ticket + "</div>" +
+    '</ul><h3 class="ev-side-h">Tickets &amp; reservations</h3>' + (ticket ? '<div class="btn-row">' + ticket + "</div>" : '<p class="muted-note">Ticket and reservation information will follow.</p>') +
+    '<h3 class="ev-side-h">Contact</h3><p class="muted-note" style="margin:0 0 6px">Questions about this event?</p><p style="margin:0"><a href="contact.html?topic=tickets">Send us a message</a>' + (C.email ? ' · <a href="mailto:' + esc(C.email) + '">' + esc(C.email) + "</a>" : "") + "</p>" +
     (d && !past ? '<p style="margin:14px 0 0"><button type="button" class="chip" data-ics>+ Add to calendar</button></p>' : "") +
     (place ? '<p style="margin:10px 0 0"><a class="chip" style="display:inline-block;text-decoration:none" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place) + '">Open in maps</a></p>' : "") +
     '<h3 style="margin:24px 0 6px;font-size:.9rem;letter-spacing:.16em">Share this event</h3><div class="share" data-share></div></div></aside>';

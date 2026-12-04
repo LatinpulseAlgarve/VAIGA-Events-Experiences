@@ -31,6 +31,8 @@ tools/check-site.ps1  Controle: links, SEO-basis, afbeeldingen, JavaScript-foute
 
 ## Huisstijl
 
+> **Vernieuwd 2026-12:** licht palet (navy #124A78, groen #70B52C, lichtblauw #EDF6FC), Rubik + DM Sans, alleen echte foto's; zie `CLAUDE.md` en `assets/css/brand.css`. De tabel hieronder is de oude donkere stijl.
+
 - **Logo:** gebaseerd op de VAIGA-header. De V is een lint in goud-oranje-magenta dat als boog over "AIGA" omhoog zwiept: "let's go". "AIGA" staat in wit-zilver.
   - `logo.svg`: compact, voor de menubalk.
   - `logo-full.svg`: met "EVENTS & EXPERIENCES", voor de footer.
