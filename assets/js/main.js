@@ -199,8 +199,9 @@
   $$("[data-categories]").forEach(function (box) {
     var full = box.getAttribute("data-categories") === "full";
     box.innerHTML = CATS.map(function (c, i) {
+      var cImg = c.photoReal === false ? "" : c.image;
       if (!full) {
-        return '<a class="card cat reveal' + (c.image ? ' has-photo' : '') + '" style="--cat-bg:' + c.bg + '" href="categories.html#' + c.id + '">' + (c.image ? '<img class="cat-photo" src="' + esc(c.image) + '" alt="" loading="lazy" decoding="async" width="1000" height="1000">' : '') + '<span class="ico">' + window.VAIGA.icon(c) + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.short) + '</p><span class="go arrow">Discover </span></a>';
+        return '<a class="card cat reveal' + (cImg ? ' has-photo' : '') + '" style="--cat-bg:' + c.bg + '" href="experiences.html#' + c.id + '">' + (cImg ? '<img class="cat-photo" src="' + esc(cImg) + '" alt="" loading="lazy" decoding="async" width="1000" height="1000">' : '') + '<span class="ico">' + window.VAIGA.icon(c) + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.short) + '</p><span class="go arrow">Discover </span></a>';
       }
       var p = c.partner, purl = p && c.concept === "latinpulse" ? C.latinpulseUrl : "";
       var long = esc(c.long);
@@ -208,10 +209,10 @@
       if (c.byline && C[c.byline.urlKey]) by = '<p class="concept-by"><a class="collab-link" href="' + esc(C[c.byline.urlKey]) + '" target="_blank" rel="noopener" aria-label="' + esc(c.byline.name) + ' (opens in a new tab)">' + esc(c.byline.name) + '</a></p>';
       var lp = p
         ?'<p class="concept-note"><b>Concept:</b> ' + esc(p.name) + " – " + esc(p.tagline) + (purl ? ' · <a href="' + esc(purl) + '" target="_blank" rel="noopener">Visit ' + esc(p.name) + " ↗</a>" : "") + "</p>" : "";
-      var photo = c.image && c.link
-        ? '<a class="frame wide concept-photo" href="' + esc(c.link.url) + '" target="_blank" rel="noopener" aria-label="' + esc(c.link.label) + ' (opens in a new tab)"><img src="' + esc(c.image) + '" alt="' + esc(c.imageAlt || c.name) + '" loading="lazy" decoding="async" width="1000" height="1000"></a>'
-        : c.image
-        ? '<div class="frame wide concept-photo"><img src="' + esc(c.image) + '" alt="' + esc(c.imageAlt || c.name) + '" loading="lazy" decoding="async" width="1000" height="1000"></div>'
+      var photo = cImg && c.link
+        ? '<a class="frame wide concept-photo" href="' + esc(c.link.url) + '" target="_blank" rel="noopener" aria-label="' + esc(c.link.label) + ' (opens in a new tab)"><img src="' + esc(cImg) + '" alt="' + esc(c.imageAlt || c.name) + '" loading="lazy" decoding="async" width="1000" height="1000"></a>'
+        : cImg
+        ? '<div class="frame wide concept-photo"><img src="' + esc(cImg) + '" alt="' + esc(c.imageAlt || c.name) + '" loading="lazy" decoding="async" width="1000" height="1000"></div>'
         : c.banner
         ? '<div class="frame wide concept-banner" style="--ph-bg:' + c.bg + '"><div class="cb-in"><span class="cb-ico" aria-hidden="true">' + window.VAIGA.icon(c) + '</span><b>' + esc(c.banner.title) + "</b><span>" + esc(c.banner.sub) + "</span></div></div>"
         : p && p.image

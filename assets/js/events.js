@@ -42,6 +42,24 @@
       (home ? '<div class="btn-row" style="justify-content:center"><a class="btn gold arrow" href="events.html">See upcoming events </a></div>' : "") + "</div>";
   }
 
+  /* ---------- filters by group (Music & Live, Food & Culture, Unique Experiences) and by month (brand renewal 2026-12) ---------- */
+  var GROUPS = [["music", "Music & Live"], ["food", "Food & Culture"], ["unique", "Unique Experiences"]];
+  function groupName(id) { var g = GROUPS.filter(function (x) { return x[0] === id; })[0]; return g ? g[1] : ""; }
+  function groupChips(group) {
+    return '<div class="chips" role="group" aria-label="Filter by category">' +
+      [["", "All"]].concat(GROUPS).map(function (g) { return '<button type="button" class="chip" data-group="' + g[0] + '" aria-pressed="' + (g[0] === group) + '">' + g[1] + "</button>"; }).join(" ") + "</div>";
+  }
+  function monthSelect(month) {
+    var seen = {}, list = [];
+    upcoming().forEach(function (e) { var k = (e.date || "").slice(0, 7); if (/^\d{4}-\d{2}$/.test(k) && !seen[k]) { seen[k] = 1; list.push(k); } });
+    if (month && !seen[month]) list.push(month);
+    return '<select class="filter-month" data-month aria-label="Filter by month"><option value="">Any month</option>' + list.sort().map(function (k) {
+      var d = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1);
+      return '<option value="' + k + '"' + (k === month ? " selected" : "") + ">" + esc(d.toLocaleDateString(window.VAIGA_LOCALE || "en-GB", { month: "long", year: "numeric" })) + "</option>";
+    }).join("") + "</select>";
+  }
+  function setParam(u, key, value) { if (value) u.searchParams.set(key, value); else u.searchParams.delete(key); }
+
   /* ---------- lists ---------- */
   var params = new URLSearchParams(location.search);
   $$("[data-events]").forEach(function (box) {
@@ -49,20 +67,25 @@
     var holder = $("[data-filters]");
     // selected concepts (multiple choice), from ?cat=latin,retro
     var sel = (params.get("cat") || "").split(",").filter(function (id) { return id && V.cat(id); });
+    var group = GROUPS.some(function (g) { return g[0] === params.get("group"); }) ? params.get("group") : "";
+    var month = /^\d{4}-\d{2}$/.test(params.get("month") || "") ? params.get("month") : "";
     function draw() {
-      var list = upcoming().filter(function (e) { return !sel.length || sel.indexOf(e.category) >= 0; });
+      var list = upcoming().filter(function (e) {
+        var c = V.cat(e.category);
+        return (!sel.length || sel.indexOf(e.category) >= 0) && (!group || (c && c.group === group)) && (!month || (e.date || "").slice(0, 7) === month);
+      });
       if (limit) list = list.slice(0, limit);
-      box.innerHTML = list.length ? '<ol class="agenda">' + list.map(row).join("") + "</ol>" : empty(sel.length === 1 ? V.cat(sel[0]).name : "", !!limit);
+      box.innerHTML = list.length ? '<ol class="agenda">' + list.map(row).join("") + "</ol>" : empty(sel.length === 1 ? V.cat(sel[0]).name : (group ? groupName(group) : ""), !!limit);
       if (!list.length) fillSocial(box);
       V.reveal();
     }
     if (holder) {
       var cats = window.VAIGA_CATEGORIES || [];
-      holder.innerHTML = '<div class="dd">' +
+      holder.innerHTML = groupChips(group) + '<div class="dd">' +
         '<button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-panel"><span class="dd-label"></span><span class="dd-caret" aria-hidden="true">▾</span></button>' +
         '<div class="dd-panel" id="dd-panel" role="group" aria-label="Choose event concepts" hidden>' +
         cats.map(function (c) { return '<label class="dd-opt"><input type="checkbox" value="' + c.id + '"><span class="dd-dot" style="background:' + c.bg + '"></span>' + esc(c.name) + "</label>"; }).join("") +
-        '<div class="dd-actions"><button type="button" class="chip" data-clear>Clear</button><button type="button" class="btn small" data-done>Show events</button></div></div></div>';
+        '<div class="dd-actions"><button type="button" class="chip" data-clear>Clear</button><button type="button" class="btn small" data-done>Show events</button></div></div></div>' + monthSelect(month);
       var btn = $(".dd-btn", holder), panel = $(".dd-panel", holder), label = $(".dd-label", holder);
       var boxes = $$('input[type="checkbox"]', panel);
       var open = function (on) { panel.hidden = !on; btn.setAttribute("aria-expanded", String(on)); if (on && boxes[0]) boxes[0].focus(); };
@@ -71,7 +94,9 @@
         var names = sel.map(function (id) { return V.cat(id).name; });
         label.textContent = "Event concepts: " + (!names.length ? "All" : names.length <= 2 ? names.join(", ") : names.length + " selected");
         btn.classList.toggle("active", names.length > 0);
-        var u = new URL(location.href); if (sel.length) u.searchParams.set("cat", sel.join(",")); else u.searchParams.delete("cat"); history.replaceState(null, "", u);
+        var u = new URL(location.href); if (sel.length) u.searchParams.set("cat", sel.join(",")); else u.searchParams.delete("cat");
+        setParam(u, "group", group); setParam(u, "month", month); history.replaceState(null, "", u);
+        $$("[data-group]", holder).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-group") === group)); });
       };
       btn.addEventListener("click", function () { open(panel.hidden); });
       boxes.forEach(function (b) {
@@ -84,6 +109,8 @@
       $("[data-done]", panel).addEventListener("click", function () { open(false); btn.focus(); });
       document.addEventListener("click", function (e) { if (!panel.hidden && !holder.contains(e.target)) open(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
+      $$("[data-group]", holder).forEach(function (b) { b.addEventListener("click", function () { group = b.getAttribute("data-group"); sync(); draw(); }); });
+      $("[data-month]", holder).addEventListener("change", function () { month = this.value; sync(); draw(); });
       sync();
     }
     draw();
