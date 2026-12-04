@@ -805,5 +805,16 @@ window.VAIGA_TRANSLATIONS = {
   "This page has moved": ["Esta página mudou", "Esta página se ha trasladado", "Deze pagina is verhuisd"],
   "Our event concepts are now part of the Experiences page.": ["Os nossos conceitos de eventos fazem agora parte da página Experiências.", "Nuestros conceptos de eventos forman ahora parte de la página Experiencias.", "Onze evenementenconcepten maken nu deel uit van de pagina Ervaringen."],
   "Go to Experiences": ["Ir para Experiências", "Ir a Experiencias", "Naar Ervaringen"],
-  "The VAIGA event concepts are now on the Experiences page.": ["Os conceitos de eventos VAIGA estão agora na página Experiências.", "Los conceptos de eventos de VAIGA están ahora en la página Experiencias.", "De VAIGA-evenementenconcepten staan nu op de pagina Ervaringen."]
+  "The VAIGA event concepts are now on the Experiences page.": ["Os conceitos de eventos VAIGA estão agora na página Experiências.", "Los conceptos de eventos de VAIGA están ahora en la página Experiencias.", "De VAIGA-evenementenconcepten staan nu op de pagina Ervaringen."],
+  "More information": ["Mais informações", "Más información", "Meer informatie"],
+  "Programme": ["Programa", "Programa", "Programma"],
+  "The programme will be announced.": ["O programa será anunciado.", "El programa se anunciará.", "Het programma wordt nog bekendgemaakt."],
+  "Artists & participants": ["Artistas e participantes", "Artistas y participantes", "Artiesten & deelnemers"],
+  "Artists and participants will be announced.": ["Os artistas e participantes serão anunciados.", "Los artistas y participantes se anunciarán.", "Artiesten en deelnemers worden nog bekendgemaakt."],
+  "Practical information": ["Informações práticas", "Información práctica", "Praktische informatie"],
+  "Practical information (access, parking, dress code) will follow.": ["As informações práticas (acessos, estacionamento, dress code) serão divulgadas.", "La información práctica (acceso, aparcamiento, código de vestimenta) se publicará más adelante.", "Praktische informatie (bereikbaarheid, parkeren, dresscode) volgt."],
+  "Tickets & reservations": ["Bilhetes e reservas", "Entradas y reservas", "Tickets & reserveringen"],
+  "Ticket and reservation information will follow.": ["As informações sobre bilhetes e reservas serão divulgadas.", "La información sobre entradas y reservas se publicará más adelante.", "Informatie over tickets en reserveringen volgt."],
+  "Questions about this event?": ["Dúvidas sobre este evento?", "¿Preguntas sobre este evento?", "Vragen over dit evenement?"],
+  "Send us a message": ["Envie-nos uma mensagem", "Envíanos un mensaje", "Stuur ons een bericht"]
 };

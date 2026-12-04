@@ -29,8 +29,9 @@
     return '<li><a class="card event agenda-row reveal" href="' + link(e) + '"><div class="date">' + badge + '</div><div class="body">' +
       (cat ? '<span class="tag">' + esc(cat.name) + "</span>" : "") + "<h2>" + esc(e.title) + "</h2>" +
       '<div class="where">' + esc(where) + "</div>" +
+      (e.start ? '<div class="where">' + esc(e.start) + (e.end ? " – " + esc(e.end) : "") + "</div>" : "") +
       (e.status ? '<div class="where"><b>' + esc(STATUS[e.status] || "") + "</b></div>" : "") +
-      '<span class="go arrow">Details </span></div><div class="thumb">' + pic + "</div></a></li>";
+      '<span class="go arrow">More information </span></div><div class="thumb">' + pic + "</div></a></li>";
   }
   /* "new dates are coming soon" (decision 2026-11-18): no e-mail and no "Get in touch" button; social media row under
      the text; on the homepage (list with data-limit) the "See upcoming events" button under the social row; the separate
@@ -160,7 +161,13 @@
   detail.innerHTML =
     '<div><div class="frame wide' + (ev.flyer ? " flyer" : "") + '" style="margin-bottom:28px">' + media(ev, cat) + "</div>" +
     (ev.description ? '<h2 style="font-size:var(--fs-h3)">About this event</h2><p class="desc lead">' + esc(ev.description) + "</p>" : "") +
-    (ev.lineup && ev.lineup.length ? '<h2 style="font-size:var(--fs-h3);margin-top:28px">Line-up</h2><div class="stat-line">' + ev.lineup.map(function (l) { return '<span class="tag">' + esc(l) + "</span>"; }).join("") + "</div>" : "") +
+    '<h2 class="ev-h">Programme</h2>' + (ev.program && ev.program.length
+      ? '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b>" : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>"
+      : '<p class="muted-note">The programme will be announced.</p>') +
+    '<h2 class="ev-h">Artists &amp; participants</h2>' + (ev.lineup && ev.lineup.length ? '<div class="stat-line">' + ev.lineup.map(function (l) { return '<span class="tag">' + esc(l) + "</span>"; }).join("") + "</div>" : '<p class="muted-note">Artists and participants will be announced.</p>') +
+    '<h2 class="ev-h">Practical information</h2>' + (ev.practical && ev.practical.length
+      ? "<ul class=\"practical\">" + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+      : '<p class="muted-note">Practical information (access, parking, dress code) will follow.</p>') +
     (ev.gallery && ev.gallery.length ? '<div class="gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy">'; }).join("") + "</div>" : "") + "</div>" +
     '<aside class="sticky-box"><div class="card"><ul class="facts">' +
     '<li><span class="i" aria-hidden="true">📅</span><div><b>Date</b>' + longDate(d) + "</div></li>" +
@@ -168,7 +175,8 @@
     '<li><span class="i" aria-hidden="true">📍</span><div><b>Location</b>' + (place ? esc(place) : ev.placeholder ? '<span class="placeholder-note">[Venue]</span>' : "<span>Location to be announced</span>") + (dest ? '<br><a class="chip" style="display:inline-block;text-decoration:none;margin-top:8px" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">🚗 Navigate</a>' : "") + "</div></li>" +
     (ev.price ? '<li><span class="i" aria-hidden="true">🎟️</span><div><b>Price</b>' + esc(ev.price) + "</div></li>" : "") +
     (ev.status ? '<li><span class="i" aria-hidden="true">✦</span><div><b>Status</b>' + esc(STATUS[ev.status] || ev.status) + "</div></li>" : "") +
-    '</ul><div class="btn-row">' + ticket + "</div>" +
+    '</ul><h3 class="ev-side-h">Tickets &amp; reservations</h3>' + (ticket ? '<div class="btn-row">' + ticket + "</div>" : '<p class="muted-note">Ticket and reservation information will follow.</p>') +
+    '<h3 class="ev-side-h">Contact</h3><p class="muted-note" style="margin:0 0 6px">Questions about this event?</p><p style="margin:0"><a href="contact.html?topic=tickets">Send us a message</a>' + (C.email ? ' · <a href="mailto:' + esc(C.email) + '">' + esc(C.email) + "</a>" : "") + "</p>" +
     (d && !past ? '<p style="margin:14px 0 0"><button type="button" class="chip" data-ics>+ Add to calendar</button></p>' : "") +
     (place ? '<p style="margin:10px 0 0"><a class="chip" style="display:inline-block;text-decoration:none" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place) + '">Open in maps</a></p>' : "") +
     '<h3 style="margin:24px 0 6px;font-size:.9rem;letter-spacing:.16em">Share this event</h3><div class="share" data-share></div></div></aside>';

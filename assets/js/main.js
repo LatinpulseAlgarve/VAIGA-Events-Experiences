@@ -223,6 +223,15 @@
     }).join("");
   });
 
+  /* ---------- photo slots: a photo given in assets/data/photos.js takes the place of the placeholder ---------- */
+  $$("[data-photo]").forEach(function (el) {
+    var p = (window.VAIGA_PHOTOS || {})[el.getAttribute("data-photo")];
+    if (!p || !p.src) return;
+    var img = document.createElement("img");
+    img.src = p.src; img.alt = p.alt || ""; img.loading = "lazy"; img.decoding = "async";
+    el.replaceWith(img);
+  });
+
   /* ---------- Latinpulse Algarve links (one address in config.js) ---------- */
   $$("[data-latinpulse-link]").forEach(function (a) { if (C.latinpulseUrl) a.setAttribute("href", C.latinpulseUrl); });
 

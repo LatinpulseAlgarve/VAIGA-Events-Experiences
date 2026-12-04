@@ -6,7 +6,7 @@
     <rect x="288" y="60" width="26" height="90"/>
     <polygon points="444,150 484,60 508,60 548,150 520,150 496,96 472,150"/>
     <rect x="150" y="179" width="40" height="2"/><rect x="526" y="179" width="40" height="2"/>
-    <text x="358" y="186" text-anchor="middle" font-family="Rubik, Arial, Helvetica, sans-serif" font-weight="600" font-size="17" letter-spacing="5">EVENTS &amp; EXPERIENCES</text>
+    <text x="358" y="186" text-anchor="middle" font-family="Manrope, Arial, Helvetica, sans-serif" font-weight="600" font-size="17" letter-spacing="5">EVENTS &amp; EXPERIENCES</text>
   </g>
   <path d="M409.3 81.7 A33 33 0 1 0 419 105 L392 105" fill="none" stroke="#124A78" stroke-width="26"/>
 </svg>
