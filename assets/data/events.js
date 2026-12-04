@@ -15,7 +15,7 @@
    //   price: "",                             // text as published by the organiser, e.g. "€15 / €20 at the door"
    //   ticketUrl: "https://...",              // ticket shop link (leave "" if not on sale yet)
    //   image: "assets/img/events/summer-latin-night.jpg",  // poster/photo, ideally 1200x900 or larger
-   //   imageSmall: "",                        // optional smaller file for the agenda list (give imageWidth too)
+   //   imageSmall: "",                        // optional smaller file for the calendar list (give imageWidth too)
    //   flyer: true,                           // square flyer: always shown whole, never cropped
    //   gallery: [],                           // optional extra photos
    //   description: "Text about the event.\nNew line = new paragraph.",
@@ -24,7 +24,7 @@
    // }
 
    No invented events: only add events that are confirmed.
-   The same events are in the agenda of VDJ Mario (separate site): change a date or location in both places.
+   The same events are in the calendar of VDJ Mario (separate site): change a date or location in both places.
    =================================================================== */
 window.VAIGA_EVENTS = [
   { id: "vaiga-latinova-2027-04-25", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",

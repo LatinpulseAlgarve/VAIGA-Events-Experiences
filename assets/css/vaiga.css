@@ -639,34 +639,100 @@ main h1, main h2, main h3, main .lead, main p, .site-footer h4, .site-footer a {
   main h2 { font-size: clamp(1.4rem, 8.5vw, 1.8rem); }
   .btn, .black-btn { max-width: 100%; white-space: normal; text-align: center; }
 }
-/* agenda (events page): one card per date with date badge, name + location and the square flyer */
-.agenda { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 16px; max-width: 900px; }
-.agenda > li { min-width: 0; }
-a.event.agenda-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 3vw, 32px); padding: 16px clamp(16px, 2.4vw, 24px); }
-a.event.agenda-row:hover { transform: translateY(-3px); }
-.event.agenda-row .date { position: static; min-width: 84px; padding: 12px 10px; }
-.event.agenda-row .date span { display: block; margin-top: 4px; font-weight: 700; font-size: .72rem; color: var(--ink); }
-.event.agenda-row .body { padding: 0; align-items: flex-start; }
-.event.agenda-row .tag { margin: 0; }
-.event.agenda-row h2 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.2; }
-.event.agenda-row .go { font-weight: 800; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
-.event.agenda-row .thumb { width: 150px; aspect-ratio: 1 / 1; border-radius: var(--r-m); overflow: hidden; }
-.event.agenda-row .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.event.agenda-row .thumb .ph { min-height: 0; }
+/* calendar (events page): one card per date with date badge, name + location and the square flyer */
+.calendar { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 16px; max-width: 900px; }
+.calendar > li { min-width: 0; }
+a.event.calendar-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 3vw, 32px); padding: 16px clamp(16px, 2.4vw, 24px); }
+a.event.calendar-row:hover { transform: translateY(-3px); }
+.event.calendar-row .date { position: static; min-width: 84px; padding: 12px 10px; }
+.event.calendar-row .date span { display: block; margin-top: 4px; font-weight: 700; font-size: .72rem; color: var(--ink); }
+.event.calendar-row .body { padding: 0; align-items: flex-start; }
+.event.calendar-row .tag { margin: 0; }
+.event.calendar-row h2 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.2; }
+.event.calendar-row .go { font-weight: 800; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.event.calendar-row .thumb { width: 150px; aspect-ratio: 1 / 1; border-radius: var(--r-m); overflow: hidden; }
+.event.calendar-row .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.event.calendar-row .thumb .ph { min-height: 0; }
 @media (max-width: 600px) {
-  a.event.agenda-row { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; padding: 14px 14px 22px; }
-  .event.agenda-row .thumb { order: -1; width: min(180px, 100%); }
-  .event.agenda-row .tag { align-self: center; }
-  .event.agenda-row .date { display: flex; align-items: baseline; gap: 8px; padding: 8px 18px; }
-  .event.agenda-row .date span { margin: 0; }
-  .event.agenda-row .body { align-items: center; }
+  a.event.calendar-row { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; padding: 14px 14px 22px; }
+  .event.calendar-row .thumb { order: -1; width: min(180px, 100%); }
+  .event.calendar-row .tag { align-self: center; }
+  .event.calendar-row .date { display: flex; align-items: baseline; gap: 8px; padding: 8px 18px; }
+  .event.calendar-row .date span { margin: 0; }
+  .event.calendar-row .body { align-items: center; }
 }
 /* event page: a square flyer is shown whole (never cropped to the wide photo frame) */
 .frame.wide.flyer { aspect-ratio: 1 / 1; max-width: 640px; }
-/* events page: the agenda follows directly under the intro text (besluit gebruiker 2026-11-30) */
-.page-hero.agenda-hero { padding-bottom: 0; }
-.section.agenda-section { padding-top: clamp(24px, 3vw, 36px); }
+/* events page: the calendar follows directly under the intro text (besluit gebruiker 2026-11-30) */
+.page-hero.calendar-hero { padding-bottom: 0; }
+.section.calendar-section { padding-top: clamp(24px, 3vw, 36px); }
 
-/* Partnerships: partner block (House VDJ) sits closer to the intro above (laptop); normal spacing on phone */
-.partner-house { margin-top: -40px; }
-@media (max-width: 600px) { .partner-house { margin-top: 0; } }
+/* Partnerships: "How we work" now sits above the partner block (House VDJ), so normal spacing (besluit gebruiker 2026-12-01) */
+.partner-house { margin-top: 0; }
+/* Partnerships: rows closer together (besluit gebruiker 2026-12-01) */
+.page-hero.partners-hero { padding-bottom: clamp(16px, 2vw, 24px); }
+.section.partners-how { padding-top: clamp(20px, 3vw, 36px); padding-bottom: clamp(20px, 3vw, 36px); }
+.section.partner-house { padding-top: clamp(20px, 3vw, 36px); padding-bottom: clamp(32px, 4vw, 56px); }
+
+/* nine menu items (with "Live", 2026-12-03): keep every item on one line on tablets and small laptops */
+@media (min-width: 901px) { .nav a { white-space: nowrap; } }
+@media (min-width: 901px) and (max-width: 1180px) { .site-header .bar .brand img { height: 40px; width: auto; } .site-header .bar { gap: 10px; } .nav ul { gap: 8px; } .nav a { font-size: .74rem; letter-spacing: 0; } .site-header .bar .lang { margin-left: 0; } }
+
+/* ---------- compacter: minder scrollen (besluit gebruiker 2026-12-03) ----------
+   Kleinere ruimtes tussen blokken en teksten op alle pagina's; uitlegtekst iets groter. */
+body { font-size: 1.125rem; line-height: 1.55; }
+p { margin: 0 0 .75em; }
+h1, h2, h3, .display { margin-bottom: .4em; }
+.section { padding: clamp(28px, 4vw, 52px) 0; }
+.section.tight { padding: clamp(22px, 3vw, 36px) 0; }
+.hero { padding: clamp(32px, 4.5vw, 56px) 0 clamp(40px, 5vw, 64px); }
+.page-hero { padding: clamp(24px, 3.5vw, 40px) 0 clamp(20px, 3vw, 32px); }
+.crumbs { margin-bottom: 10px; }
+.eyebrow { margin-bottom: 10px; }
+.split { gap: clamp(20px, 3vw, 40px); }
+.grid { gap: clamp(14px, 2vw, 22px); }
+.head-row { margin-bottom: clamp(16px, 2.4vw, 26px); }
+.card { padding: clamp(18px, 2.4vw, 26px); }
+.form { gap: 12px; }
+.form .row { gap: 12px; }
+textarea { min-height: 110px; }
+.cta { padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 48px); }
+.site-footer { padding: clamp(32px, 4.5vw, 52px) 0 20px; }
+.site-footer .top { gap: 24px; padding-bottom: 24px; }
+.lead { font-size: clamp(1.15rem, 1.7vw, 1.35rem); }
+.partner-feature, .cta-split { gap: clamp(20px, 3vw, 36px); }
+.cta-perks ul { gap: 16px; }
+.contact-btns { margin: 4px 0 4px; }
+main h3[style*="margin-top:28px"] { margin-top: 16px !important; }
+/* kopblokken met inline ruimte eronder */
+.center.reveal[style*="margin-bottom"] { margin-bottom: 20px !important; }
+
+/* Live-pagina: uitlegtekst groter en dichter bij elkaar */
+.live-info p, .live-info li { font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-height: 1.5; }
+.live-info p { margin: 0 0 .6em; }
+.live-info ol { margin: 0 0 .8em; }
+.live-info li { margin: 0 0 .5em; }
+.live-info h2 { margin-bottom: .35em; }
+@media (max-width: 600px) {
+  .section { padding: 24px 0; }
+  .page-hero { padding: 20px 0 16px; }
+  .live-info ol { text-align: left; }
+}
+/* kop en eerste blok dichter bij elkaar */
+.page-hero { padding-bottom: 8px; }
+.page-hero + .section, .page-hero + section.section { padding-top: 14px; }
+.page-hero .lead { margin-bottom: .4em; }
+.site-footer { margin-top: 0; }
+
+/* Live-pagina: nette opzet (uitnodigingsblok + 3 stappen) */
+.live-wrap { display: grid; gap: clamp(22px, 3.5vw, 40px); max-width: 1000px; }
+.live-invite { text-align: center; }
+.live-invite h2 { font-size: var(--fs-h3); }
+.live-invite p:last-child { margin-bottom: 0; }
+.live-how { text-align: center; }
+.live-how h2 { margin-bottom: .6em; }
+.live-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); counter-reset: none; }
+.live-steps > li { margin: 0; text-align: center; }
+.live-steps h3 { margin: .5em 0 .3em; }
+.live-steps p { margin: 0; font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+.step-no { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #FF5A36, #7B4DFF); color: #fff; font-weight: 800; font-size: 1.2rem; }

@@ -4,6 +4,23 @@
    - "{x}" = variable part; it is translated on its own when it is a known text.
    - A text without a translation simply stays English. The slogan "Let's go. Let's celebrate." stays English (brand). */
 window.VAIGA_TRANSLATIONS = {
+  /* ---------- live page ---------- */
+  "Live": ["Em direto","En directo","Live"],
+  "Live from home – VAIGA Events & Experiences": ["Em direto a partir de casa – VAIGA Events & Experiences","En directo desde casa – VAIGA Events & Experiences","Live vanuit huis – VAIGA Events & Experiences"],
+  "VAIGA Live": ["VAIGA em direto","VAIGA en directo","VAIGA Live"],
+  "live|Party": ["Festa","Fiesta","Feest"],
+  "live|from home": ["a partir de casa","desde casa","vanuit huis"],
+  "Ask": ["Peça","Pide","Vraag het"],
+  "Play along": ["Jogue","Juega","Speel mee"],
+  "Can't be there? With a personal invitation you play along with your team from home.": ["Não pode estar presente? Com um convite pessoal joga com a sua equipa a partir de casa.","¿No puedes ir? Con una invitación personal juegas con tu equipo desde casa.","Kun je er niet bij zijn? Met een persoonlijke uitnodiging speel je vanuit huis mee met je team."],
+  "Ill, recovering or unable to come? You still belong to the party. Play along with your team from your sofa or your bed.": ["Está doente, em recuperação ou não pode vir? Continua a fazer parte da festa. Jogue com a sua equipa a partir do sofá ou da cama.","¿Estás enfermo, recuperándote o no puedes venir? Sigues siendo parte de la fiesta. Juega con tu equipo desde el sofá o la cama.","Ziek, aan het herstellen of kun je niet komen? Je hoort er toch bij. Speel met je team mee vanaf de bank of vanuit bed."],
+  "By invitation only": ["Apenas por convite","Solo con invitación","Alleen op uitnodiging"],
+  "Playing from home is for people connected to someone at the party, for example a colleague who is ill or a pupil with a broken leg.": ["Jogar a partir de casa é para quem tem ligação a alguém na festa, por exemplo um colega doente ou um aluno com a perna partida.","Jugar desde casa es para personas relacionadas con alguien de la fiesta, por ejemplo un compañero enfermo o un alumno con una pierna rota.","Meespelen vanuit huis is voor mensen met een band met iemand op het feest, bijvoorbeeld een zieke collega of een leerling met een gebroken been."],
+  "There is no public viewing: you need a personal link. It belongs to the first phone that opens it, so passing it on does not work.": ["Não há acesso público: precisa de uma ligação pessoal. Fica no primeiro telemóvel que a abrir; reencaminhar não funciona.","No hay acceso público: necesitas un enlace personal. Se queda en el primer móvil que lo abre; reenviarlo no funciona.","Niet iedereen kan zomaar meedoen: je hebt een persoonlijke link nodig. Die hoort bij de eerste telefoon die hem opent; doorsturen werkt daarna niet."],
+  "Your personal link": ["A sua ligação pessoal","Tu enlace personal","Jouw persoonlijke link"],
+  "Tell your team leader that you would like to join from home.": ["Diga ao seu chefe de equipa que quer participar a partir de casa.","Di a tu jefe de equipo que quieres participar desde casa.","Zeg tegen je teamleider dat je vanuit huis wilt meedoen."],
+  "The team leader gives your name and phone number to the DJ or host, who decides.": ["O chefe de equipa dá o seu nome e número ao DJ ou apresentador, que decide.","El jefe de equipo da tu nombre y teléfono al DJ o presentador, que decide.","De teamleider geeft je naam en telefoonnummer door aan de DJ of host, die beslist."],
+  "The DJ or host sends the link straight to you. Open it yourself, type your name and play in your team.": ["O DJ ou apresentador envia a ligação diretamente para si. Abra-a, escreva o nome e jogue na sua equipa.","El DJ o presentador te envía el enlace directamente. Ábrelo tú, escribe tu nombre y juega en tu equipo.","De DJ of host stuurt de link rechtstreeks naar jou. Open hem zelf, typ je naam en speel mee in je team."],
   /* ---------- menu, header, footer (every page) ---------- */
   "Skip to content": ["Saltar para o conteúdo", "Saltar al contenido", "Naar de inhoud"],
   "Home": ["Início", "Inicio", "Home"],
@@ -114,7 +131,6 @@ window.VAIGA_TRANSLATIONS = {
   "Disco & Retro": ["Disco & Retro", "Disco & Retro", "Disco & Retro"],
   "Meet up, catch up and celebrate together – with glitter, nostalgia and the greatest hits of the 70s, 80s, 90s and 00s.": ["Encontrar amigos, pôr a conversa em dia e celebrar juntos – com brilho, nostalgia e os maiores êxitos dos anos 70, 80, 90 e 00.", "Quedar, ponerse al día y celebrar juntos – con brillo, nostalgia y los grandes éxitos de los 70, 80, 90 y 00.", "Samenkomen, bijpraten en samen feesten – met glitter, nostalgie en de grootste hits uit de jaren 70, 80, 90 en 00."],
   "Music Arena": ["Music Arena", "Music Arena", "Music Arena"],
-  "MUSIC ARENA – Play. Compete. Connect.": ["MUSIC ARENA – Jogue. Compita. Ligue-se.", "MUSIC ARENA – Juega. Compite. Conecta.", "MUSIC ARENA – Speel. Strijd. Verbind."],
   "Interactive music experiences where people play, compete and connect through music.": ["Experiências musicais interativas onde as pessoas jogam, competem e se ligam através da música.", "Experiencias musicales interactivas donde la gente juega, compite y conecta a través de la música.", "Interactieve muziekbelevingen waarin mensen spelen, strijden en verbinden door muziek."],
   "Discover Music Arena": ["Descobrir a Music Arena", "Descubre Music Arena", "Ontdek Music Arena"],
   "Themed Parties": ["Festas Temáticas", "Fiestas Temáticas", "Themafeesten"],
@@ -201,6 +217,7 @@ window.VAIGA_TRANSLATIONS = {
   "VAIGA Music Arena – people enjoying interactive music experiences together": ["VAIGA Music Arena – pessoas a desfrutar juntas de experiências musicais interativas", "VAIGA Music Arena – personas disfrutando juntas de experiencias musicales interactivas", "VAIGA Music Arena – mensen die samen genieten van interactieve muziekbelevingen"],
   "Dancing in 70s, 80s, 90s and 00s outfits under a disco ball": ["A dançar com roupas dos anos 70, 80, 90 e 00 debaixo de uma bola de espelhos", "Bailando con ropa de los años 70, 80, 90 y 00 bajo una bola de discoteca", "Dansen in outfits uit de jaren 70, 80, 90 en 00 onder een discobal"],
   "Tropicaliente in collaboration with Latinpulse Algarve – music, dance, events, community": ["Tropicaliente em colaboração com a Latinpulse Algarve – música, dança, eventos, comunidade", "Tropicaliente en colaboración con Latinpulse Algarve – música, baile, eventos, comunidad", "Tropicaliente in samenwerking met Latinpulse Algarve – muziek, dans, evenementen, community"],
+  "A couple dancing salsa at an evening party under fairy lights": ["Um casal a dançar salsa numa festa à noite sob luzes decorativas", "Una pareja bailando salsa en una fiesta nocturna bajo luces de colores", "Een stel danst salsa op een avondfeest onder lichtslingers"],
   "Latinpulse Algarve – music, dance, events, community": ["Latinpulse Algarve – música, dança, eventos, comunidade", "Latinpulse Algarve – música, baile, eventos, comunidad", "Latinpulse Algarve – muziek, dans, evenementen, community"],
 
   /* ---------- contact ---------- */
@@ -276,7 +293,8 @@ window.VAIGA_TRANSLATIONS = {
   "Share this event": ["Partilhar este evento", "Compartir este evento", "Deel dit evenement"],
   "Copy link": ["Copiar link", "Copiar enlace", "Link kopiëren"],
   "Link copied ✓": ["Link copiado ✓", "Enlace copiado ✓", "Link gekopieerd ✓"],
-  "+ Add to calendar": ["+ Adicionar ao calendário", "+ Añadir al calendario", "+ Toevoegen aan agenda"],
+  "Calendar": ["Calendário", "Calendario", "Calendar"],
+  "+ Add to calendar": ["+ Adicionar ao calendário", "+ Añadir al calendario", "+ Toevoegen aan calendar"],
   "This event has been cancelled.": ["Este evento foi cancelado.", "Este evento se ha cancelado.", "Dit evenement is geannuleerd."],
   "This event has taken place.": ["Este evento já se realizou.", "Este evento ya se ha celebrado.", "Dit evenement heeft plaatsgevonden."],
 

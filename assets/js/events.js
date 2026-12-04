@@ -19,14 +19,14 @@
     if (e.image) return '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async" width="' + (e.flyer ? '640" height="640' : '800" height="600') + '">';
     return '<div class="ph" style="--ph-bg:' + (cat ? cat.bg : "var(--celebrate)") + '"><span>' + (e.placeholder ? "[Event photo]" : "Photo coming soon") + "</span></div>";
   }
-  /* one line in the agenda: date, name and location, picture */
+  /* one line in the calendar: date, name and location, picture */
   function row(e) {
     var d = parseDate(e.date), cat = V.cat(e.category);
     var part = function (o) { return d.toLocaleDateString(window.VAIGA_LOCALE || "en-GB", o).replace(".", ""); };
     var badge = d ? "<b>" + d.getDate() + "</b><small>" + part({ month: "short" }) + "</small><span>" + d.getFullYear() + "</span>" : "<b>–</b><small>[Date]</small>";
     var where = [e.venue, e.city].filter(Boolean).join(" · ") || "Location to be announced";
     var pic = e.imageSmall ? '<img src="' + esc(e.imageSmall) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async" width="320" height="320">' : media(e, cat);
-    return '<li><a class="card event agenda-row reveal" href="' + link(e) + '"><div class="date">' + badge + '</div><div class="body">' +
+    return '<li><a class="card event calendar-row reveal" href="' + link(e) + '"><div class="date">' + badge + '</div><div class="body">' +
       (cat ? '<span class="tag">' + esc(cat.name) + "</span>" : "") + "<h2>" + esc(e.title) + "</h2>" +
       '<div class="where">' + esc(where) + "</div>" +
       (e.start ? '<div class="where">' + esc(e.start) + (e.end ? " – " + esc(e.end) : "") + "</div>" : "") +

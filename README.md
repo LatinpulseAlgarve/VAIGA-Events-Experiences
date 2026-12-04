@@ -21,7 +21,7 @@ robots.txt, sitemap.xml, site.webmanifest, .nojekyll
 assets/css/vaiga.css  Volledige huisstijl (kleuren, typografie, onderdelen)
 assets/js/config.js   INSTELLINGEN: e-mail, telefoon, social media, formulierdienst
 assets/js/main.js     Menu, animaties, social links, concepten
-assets/js/events.js   Evenementenlijsten, evenementpagina, delen, agenda, SEO-gegevens
+assets/js/events.js   Evenementenlijsten, evenementpagina, delen, calendar, SEO-gegevens
 assets/js/contact.js  Contactformulier
 assets/data/events.js      EVENEMENTEN (nu leeg: er worden geen evenementen verzonnen)
 assets/data/categories.js  EVENTCONCEPTEN (onbeperkt uit te breiden)
