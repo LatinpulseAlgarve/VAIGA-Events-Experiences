@@ -1,7 +1,7 @@
 /* VAIGA Community – same layout as the Latinpulse Community, in VAIGA colours (tokens from vaiga.css). */
 #vc-app { max-width: 760px; margin: 0 auto; }
 .vc-hero { position: relative; overflow: hidden; border-radius: var(--r-l); padding: 30px 22px 26px; margin: 8px 0 18px; text-align: center; color: #fff; background: var(--ink); box-shadow: var(--shadow); isolation: isolate; }
-.vc-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 140% at 0% 0%, rgba(255,90,54,.75) 0%, transparent 55%), radial-gradient(120% 140% at 100% 0%, rgba(123,77,255,.8) 0%, transparent 55%), radial-gradient(90% 120% at 50% 120%, rgba(229,51,140,.75) 0%, transparent 60%); }
+.vc-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 140% at 0% 0%, rgba(26,115,204,.75) 0%, transparent 55%), radial-gradient(120% 140% at 100% 0%, rgba(22,80,143,.8) 0%, transparent 55%), radial-gradient(90% 120% at 50% 120%, rgba(11,138,95,.75) 0%, transparent 60%); }
 .vc-hero h2 { margin: 6px 0 4px; font: 900 clamp(26px, 6vw, 40px)/1.05 var(--font-display); color: #fff; text-transform: uppercase; }
 .vc-hero h2 span { color: var(--gold); }
 .vc-slogan { margin: 0 0 8px; font-weight: 800; font-size: clamp(15px, 3.6vw, 19px); }
@@ -38,7 +38,7 @@
 .vc-a:hover { text-decoration: underline; }
 .vc-comments { margin-top: 6px; }
 .vc-c { border-top: 1px solid var(--line); padding: 10px 0 2px; }
-.vc-replies { margin-left: 18px; border-left: 3px solid rgba(229,51,140,.3); padding-left: 12px; }
+.vc-replies { margin-left: 18px; border-left: 3px solid rgba(11,138,95,.3); padding-left: 12px; }
 .vc-mini { margin: 8px 0; } .vc-mini textarea { min-height: 60px; }
 .vc-mini textarea, .vc-mini input { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
 .vc-note { border-radius: 14px; padding: 10px 14px; margin: 8px 0; font-weight: 700; }
@@ -52,7 +52,7 @@
 .vc-hint { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 4px; }
 .vc-mg-ev b { display: block; font: 900 1.1rem/1.2 var(--font-display); text-transform: uppercase; } .vc-mg-ev span { font-size: 14px; color: var(--muted); }
 .vc-mg-meet { margin: 10px 0 4px; font-weight: 700; }
-.vc-badge { display: inline-block; margin: 6px 0; padding: 4px 12px; border-radius: 99px; background: rgba(229,51,140,.12); color: var(--magenta); font-weight: 800; font-size: 13px; }
+.vc-badge { display: inline-block; margin: 6px 0; padding: 4px 12px; border-radius: 99px; background: rgba(11,138,95,.12); color: var(--magenta); font-weight: 800; font-size: 13px; }
 .vc-badge.vc-full { background: rgba(198,40,40,.12); color: #C62828; }
 .vc-who { margin: 8px 0; font-size: 14px; } .vc-who ul { margin: 4px 0 0; padding-left: 20px; }
 .vc-join { max-width: 520px; margin-left: auto; margin-right: auto; }
@@ -96,19 +96,19 @@
 .vc-face .vc-hint { margin: 2px 0 8px; }
 .vc-card label.vc-face-btn { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 9px 16px; border-radius: 99px; border: 2px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 14px; cursor: pointer; }
 .vc-face-btn::before { content: "📷"; }
-.vc-face-btn:hover { background: rgba(255,178,30,.12); }
+.vc-face-btn:hover { background: rgba(111,212,154,.12); }
 
 /* the DOOR = send button under the sign-up form, with the hanging sign "Knock here – Welcome" */
 .vc-door { display: block; position: relative; width: 140px; margin: 30px auto 8px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .vc-door:disabled { cursor: default; }
 .vc-door:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; border-radius: 70px 70px 10px 10px; }
-.vc-df { position: relative; display: block; width: 140px; height: 206px; padding: 9px; border-radius: 70px 70px 10px 10px; background: linear-gradient(180deg, #3A2580, #140C33); box-shadow: 0 0 0 2px rgba(255,178,30,.55), 0 18px 40px -14px rgba(229,51,140,.7); overflow: hidden; }
+.vc-df { position: relative; display: block; width: 140px; height: 206px; padding: 9px; border-radius: 70px 70px 10px 10px; background: linear-gradient(180deg, #3A2580, #140C33); box-shadow: 0 0 0 2px rgba(111,212,154,.55), 0 18px 40px -14px rgba(11,138,95,.7); overflow: hidden; }
 /* light of the party behind the door (visible when it opens) */
 .vc-dlight { position: absolute; inset: 9px; border-radius: 61px 61px 4px 4px; background: radial-gradient(70% 60% at 50% 40%, #FFE6A8 0%, var(--gold) 30%, var(--magenta) 70%, var(--violet) 100%); }
 .vc-dp { position: absolute; inset: 9px; border-radius: 61px 61px 4px 4px; background: linear-gradient(160deg, var(--magenta) 0%, #9B2CCB 55%, var(--violet) 100%); transform-origin: left center; transition: transform .7s var(--ease); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
 .vc-dp::before { content: ""; position: absolute; left: 18px; right: 18px; top: 22px; height: 30%; border: 2px solid rgba(255,255,255,.28); border-radius: 44px 44px 4px 4px; }
 .vc-dp::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 18px; height: 34%; border: 2px solid rgba(255,255,255,.28); border-radius: 4px; }
-.vc-dk { position: absolute; right: 24px; top: 56%; width: 15px; height: 15px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(255,178,30,.9); transition: opacity .3s; }
+.vc-dk { position: absolute; right: 24px; top: 56%; width: 15px; height: 15px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(111,212,154,.9); transition: opacity .3s; }
 .vc-sign { position: absolute; z-index: 2; left: 50%; top: 46px; width: 124px; padding: 7px 6px 6px; border-radius: 10px; background: var(--gold); color: var(--ink); border: 2px solid #FFE6A8; box-shadow: 0 6px 14px -6px rgba(0,0,0,.6); text-align: center; line-height: 1.15; transform: translateX(-50%) rotate(-3deg); transform-origin: 50% -26px; animation: vc-swing 3.2s ease-in-out infinite; }
 .vc-sign::before, .vc-sign::after { content: ""; position: absolute; top: -28px; width: 2px; height: 30px; background: #FFE6A8; }
 .vc-sign::before { left: 26px; transform: rotate(22deg); transform-origin: bottom; }
@@ -156,7 +156,7 @@
 
 /* animated VAIGA door picture (GIF, 2026-11-18) instead of the drawn door */
 .vc-door.vc-gifdoor { width: 100%; max-width: 360px; margin: 26px auto 8px; }
-.vc-gifdoor img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 2px rgba(255,178,30,.55), 0 18px 44px -14px rgba(229,51,140,.7); transition: transform .3s var(--ease), filter .6s ease; }
+.vc-gifdoor img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 2px rgba(111,212,154,.55), 0 18px 44px -14px rgba(11,138,95,.7); transition: transform .3s var(--ease), filter .6s ease; }
 .vc-gifdoor:hover img, .vc-gifdoor:focus-visible img { transform: scale(1.02); }
 .vc-gifdoor:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; border-radius: 24px; }
 .vc-gifdoor.vc-knock img { animation: vc-knock .45s ease; }
