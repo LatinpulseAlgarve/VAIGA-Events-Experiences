@@ -7,7 +7,7 @@
    =================================================================== */
 window.VAIGA_PHOTOS = {
   "home-food": { src: "assets/img/photos/food-octopus.jpg", alt: "Octopus dish with almonds on a white plate" },        // Home – tile "Food & Culture"
-  "home-unique": { src: "assets/img/photos/dance-night-marina.jpg", alt: "Guests dancing outdoors at night near a marina, with a DJ speaker on a stand" },      // Home – tile "Unique Experiences"
+  "home-unique": { src: "assets/img/photos/guests-lounge.jpg", alt: "Group of guests cheering together in a cosy, warmly lit lounge" },      // Home – tile "Unique Experiences"
   "exp-culture": { src: "assets/img/photos/bar-menu-wall.jpg", alt: "Two people posing in front of a hand-lettered menu wall in a restaurant" },      // Experiences – Cultural Experiences
   "exp-food": { src: "assets/img/photos/food-baked-fish.jpg", alt: "Whole fish baked on a tray with potatoes, peppers and onions" },         // Experiences – Food Experiences
   "exp-locations": { src: "assets/img/photos/guests-lounge.jpg", alt: "Group of guests cheering together in a cosy, warmly lit lounge" },    // Experiences – Unique Locations

@@ -33,6 +33,17 @@
       (e.status ? '<div class="where"><b>' + esc(STATUS[e.status] || "") + "</b></div>" : "") +
       '<span class="go arrow">More information </span></div><div class="thumb">' + pic + "</div></a></li>";
   }
+  function card(e, n) {
+    var d = parseDate(e.date), cat = V.cat(e.category);
+    var part = function (o) { return d.toLocaleDateString(window.VAIGA_LOCALE || "en-GB", o).replace(".", ""); };
+    var date = d ? '<div class="ev-date"><b>' + d.getDate() + "</b><small>" + part({ month: "short" }) + " " + d.getFullYear() + "</small></div>" : "";
+    var where = [e.venue, e.city].filter(Boolean).join(" · ") || "Location to be announced";
+    var time = e.start ? esc(e.start) + (e.end ? " – " + esc(e.end) : "") : "";
+    return '<a class="ev-card reveal" href="' + link(e) + '"><div class="ev-poster">' + media(e, cat) + '</div><div class="ev-body">' + date +
+      (cat ? '<span class="ev-tag">' + esc(cat.name) + "</span>" : "") + "<h3>" + esc(e.title) + "</h3>" +
+      '<p class="where">' + esc(where) + (time ? " · " + time : "") + "</p>" + (n > 1 ? '<p class="more">More dates available</p>' : "") +
+      '<span class="ev-cta arrow">More information </span></div></a>';
+  }
   /* "new dates are coming soon" (decision 2026-11-18): no e-mail and no "Get in touch" button; social media row under
      the text; on the homepage (list with data-limit) the "See upcoming events" button under the social row; the separate
      "Stay in the loop" block at the bottom of the homepage was removed (2026-11-18) */
@@ -75,8 +86,15 @@
         var c = V.cat(e.category);
         return (!sel.length || sel.indexOf(e.category) >= 0) && (!group || (c && c.group === group)) && (!month || (e.date || "").slice(0, 7) === month);
       });
-      if (limit) list = list.slice(0, limit);
-      box.innerHTML = list.length ? '<ol class="agenda">' + list.map(row).join("") + "</ol>" : empty(sel.length === 1 ? V.cat(sel[0]).name : (group ? groupName(group) : ""), !!limit);
+      var featured = box.hasAttribute("data-featured"), uniq = [], seen = {}, count = {};
+      if (featured) {
+        list.forEach(function (e) { count[e.title] = (count[e.title] || 0) + 1; if (!seen[e.title]) { seen[e.title] = 1; uniq.push(e); } });
+      } else if (limit) list = list.slice(0, limit);
+      var html = !list.length ? "" : featured
+        ? '<div class="ev-grid">' + uniq.slice(0, limit || uniq.length).map(function (e) { return card(e, count[e.title]); }).join("") + "</div>" +
+          (!limit && list.length > uniq.length ? '<h2 class="ev-all-h">All dates</h2><ol class="agenda">' + list.map(row).join("") + "</ol>" : "")
+        : '<ol class="agenda">' + list.map(row).join("") + "</ol>";
+      box.innerHTML = html || empty(sel.length === 1 ? V.cat(sel[0]).name : (group ? groupName(group) : ""), !!limit);
       if (!list.length) fillSocial(box);
       V.reveal();
     }

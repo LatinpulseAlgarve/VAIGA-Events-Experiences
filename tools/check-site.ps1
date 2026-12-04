@@ -50,7 +50,7 @@ else {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ('vaiga-check-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory $tmp | Out-Null
     $trap = '<script>window.__err=[];window.addEventListener("error",function(e){__err.push((e.message||"error")+" @ "+(e.filename||"").split("/").pop()+":"+e.lineno)});</script>'
-    $report = '<script>setTimeout(function(){var q=function(s){return document.querySelectorAll(s).length};document.title="RES|err="+__err.join(" ; ")+"|cats="+q("[data-categories] > *")+"|events="+q("[data-events] .event")+"|empty="+q("[data-events] .empty")+"|social="+q("footer [data-social] > *")+"|detail="+q("[data-event-detail] .facts")},2500)</script>'
+    $report = '<script>setTimeout(function(){var q=function(s){return document.querySelectorAll(s).length};document.title="RES|err="+__err.join(" ; ")+"|cats="+q("[data-categories] > *")+"|events="+q("[data-events] .event,[data-events] .ev-card")+"|empty="+q("[data-events] .empty")+"|social="+q("footer [data-social] > *")+"|detail="+q("[data-event-detail] .facts")},2500)</script>'
     try {
         foreach ($p in $pages) {
             foreach ($mode in '', '?preview=1') {
