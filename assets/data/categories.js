@@ -6,6 +6,8 @@ window.VAIGA_CATEGORIES = [
   {
     id: "latin",
     group: "music",   // events.html?group=music | food | unique (brand renewal 2026-12)
+    image: "assets/img/photos/dancers-bw.jpg",
+    imageAlt: "Black-and-white portrait of two dancers",
     name: "Latin Parties",
     styles: ["Salsa", "Bachata", "Merengue", "Reggaeton"],
     short: "Meet people, dance together and enjoy the warm Latin vibe – with salsa, bachata, merengue and reggaeton.",
@@ -19,6 +21,8 @@ window.VAIGA_CATEGORIES = [
   {
     id: "retro",
     group: "music",   // events.html?group=music | food | unique (brand renewal 2026-12)
+    image: "assets/img/photos/dj-turntables.jpg",
+    imageAlt: "DJ at the turntables",
     name: "Disco & Retro",
     styles: ["70s", "80s", "90s", "00s"],
     short: "Meet up, catch up and celebrate together – with glitter, nostalgia and the greatest hits of the 70s, 80s, 90s and 00s.",
@@ -42,6 +46,8 @@ window.VAIGA_CATEGORIES = [
   {
     id: "themed",
     group: "unique",   // events.html?group=music | food | unique (brand renewal 2026-12)
+    image: "assets/img/photos/halloween-party.jpg",
+    imageAlt: "Guests in Halloween costumes at a themed party",
     name: "Themed Parties",
     styles: ["Dress code", "Concepts", "Decor"],
     short: "Parties with a theme, a dress code and a story – a sociable night out to share together.",
