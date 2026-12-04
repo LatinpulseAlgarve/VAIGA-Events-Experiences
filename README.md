@@ -31,6 +31,8 @@ tools/check-site.ps1  Controle: links, SEO-basis, afbeeldingen, JavaScript-foute
 
 ## Huisstijl
 
+> Bijgewerkt 2026-12-04: nieuwe blauw/groene huisstijl (Navy #124A78, Groen #70B52C, Lichtblauw #EDF6FC), Rubik + DM Sans, logo `assets/img/logo.svg`. De beschrijving hieronder is de oude stijl; zie CLAUDE.md voor de actuele.
+
 - **Logo:** gebaseerd op de VAIGA-header. De V is een lint in goud-oranje-magenta dat als boog over "AIGA" omhoog zwiept: "let's go". "AIGA" staat in wit-zilver.
   - `logo.svg`: compact, voor de menubalk.
   - `logo-full.svg`: met "EVENTS & EXPERIENCES", voor de footer.
