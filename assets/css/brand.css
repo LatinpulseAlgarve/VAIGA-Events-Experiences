@@ -281,3 +281,6 @@ label { color: var(--navy); }
 .grid > .feature, .why > .w { align-content: start; }
 
 @media (max-width: 600px) { .tile .tile-photo { aspect-ratio: 16 / 10; } }
+
+/* a tinted section followed by a plain one: keep some air between them */
+.section.dark + .section { padding-top: clamp(40px, 5vw, 72px) !important; }
