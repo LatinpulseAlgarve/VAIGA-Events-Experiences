@@ -72,3 +72,5 @@
 - LOGO (besluit gebruiker 2026-12-05, gaat voor alle logo-kleurregels hierboven): het logo houdt de ORIGINELE kleuren: groen blad #70B52C + navy letters #124A78 (op donker: wit). Niet meer omkleuren naar petrol/citrus.
 
 - Hero-tekst (besluit gebruiker 2026-12-05): kicker "Dance nights · long tables · the Algarve"; lead "We organise Latin and retro dance nights, dinners and music games in places with character: a city wall, a courtyard, an old quinta. Come alone or bring the whole table. Nobody minds if you can’t dance yet." (`v3Kick`/`v3Lead` in copy.js; PT/ES/NL door Claude geschreven, nog te laten nalezen).
+
+- Voorpagina (besluit gebruiker 2026-12-05): blok "The idea / Create the unexpected" is verwijderd; de ervaringensectie heeft label "A VAIGA evening" en kop "Music to move to, food to share, and a place worth the drive." (`v3ExL`/`v3ExH`; PT/ES/NL nog te laten nalezen). Volgorde home: hero, dates, evening/experiences, foto, journal, together, end.
