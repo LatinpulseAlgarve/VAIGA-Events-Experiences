@@ -751,3 +751,7 @@ main figure::after,.c-photo::after{content:"";position:absolute;inset:0;pointer-
 
 /* turntable video in the DJ block */
 .dj-teaser video{display:block;width:100%;height:100%;max-height:760px;min-height:420px;object-fit:cover;background:#000}
+
+/* partners: brand heading closer to the line above */
+.p-hero.pad{padding-bottom:clamp(24px,4vw,48px)}
+.way-a.pad{padding-top:clamp(20px,3vw,40px)}
