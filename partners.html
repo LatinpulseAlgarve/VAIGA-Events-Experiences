@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/img/icon-brand.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/editorial/editorial.css?v=20261206g">
+<link rel="stylesheet" href="assets/editorial/editorial.css?v=20261206i">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/editorial/fonts/syne-latin-wght-normal.woff2">
 </head>
 <body data-view="partners">
@@ -46,7 +46,6 @@
     <ol>
       <li><a href="index.html" data-pic="0"><span data-t="nHome">Home</span></a></li>
       <li><a href="index.html#next" data-pic="1"><span data-t="nEvents">Events</span></a></li>
-      <li><a href="experiences.html" data-pic="2"><span data-t="nExp">Experiences</span></a></li>
       <li><a href="concepts.html"><span data-t="concepts">Event concepts</span></a></li>
       <li><a href="plan.html"><span data-t="plan">Plan your party</span></a></li>
       <li><a href="music-arena.html" data-pic="7"><span data-t="nArena">Music Arena</span></a></li>
@@ -113,10 +112,22 @@
 
   <section class="who-line pad"><p class="label" data-t="whoH">Who tends to join an adventure</p><p id="aud"></p></section>
 
-  <section class="dj-teaser" id="resident">
-  <figure><video src="assets/editorial/video/needle.mp4" poster="assets/editorial/video/needle-poster.jpg" controls playsinline preload="metadata" aria-label="A record spinning on a turntable, with the needle on the vinyl"></video></figure>
-  <div><h2 class="resident"><span class="e" data-t="resi">VAIGA Resident</span><span class="d" data-split>Vinyl DJ</span><span class="d" data-split>Mario</span></h2><p class="label" data-t="djS">Vinyl selection</p><blockquote data-t="djQ">Real records. Carefully selected sounds. A different atmosphere for every place.</blockquote><a class="needle" href="experiences.html"><span data-t="djMore">Meet Vinyl DJ Mario</span><i aria-hidden="true">→</i></a></div>
-</section>
+  <section class="sleeve pad" id="resident">
+    <div class="sleeve-head"><div class="who-dj">
+    <h2 class="resident"><span class="e" data-t="resi">VAIGA Resident</span><span class="d" data-split>Vinyl DJ</span><span class="d" data-split>Mario</span></h2>
+    <p class="label" data-t="djS">Vinyl selection</p>
+    </div>
+    <div class="disc" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="ring" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs><text><textPath href="#ring" textLength="222" lengthAdjust="spacingAndGlyphs">VAIGA VINYL DJ MARIO ON TOUR •</textPath></text></svg></div></div>
+    <div class="sleeve-grid">
+      <figure class="portrait"><video src="assets/editorial/video/needle.mp4" poster="assets/editorial/video/needle-poster.jpg" controls playsinline preload="metadata" aria-label="A record spinning on a turntable, with the needle on the vinyl"></video></figure>
+      <div class="liner">
+        <blockquote class="e rev" data-t="djQ">Real records. Carefully selected sounds. A different atmosphere for every place.</blockquote>
+        <p class="rev" data-t="djP">Mario is VAIGA's resident vinyl DJ and contributes to the musical identity of selected VAIGA experiences.</p><p class="rev" data-t="djP2">One DJ, many worlds, all on vinyl. Soul, rhythm and forgotten gems from every corner of the world, picked by hand and played for the dancefloor.</p>
+        <a class="needle" href="https://vdjmario.com" target="_blank" rel="noopener"><span data-t="visit">Visit VDJ Mario</span><i aria-hidden="true">↗</i></a>
+        <figure class="crate rev"><img src="assets/editorial/img/crate.jpg" alt="A copper-coloured record on a turntable in front of its sleeve"></figure>
+      </div>
+    </div>
+  </section>
 
   <section class="p-end pad">
     <h2><span class="d" data-split data-t="zH">The best ideas don't happen alone.</span></h2>
@@ -129,7 +140,7 @@
 <dialog class="zoom" id="zoom" aria-label="Photograph"><button type="button" data-t="close">Close</button><img alt=""><p></p></dialog>
 <div class="fab"><a href="mailto:info@vaiga.eu" aria-label="E-mail VAIGA" title="info@vaiga.eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6.5L21 7"/></svg></a><button type="button" id="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5 M5 12l7-7 7 7"/></svg></button></div>
 <footer class="label"><span>VAIGA</span><span data-t="foot">Looking beyond the obvious</span><span>info@vaiga.eu</span></footer>
-<script src="assets/editorial/copy.js?v=20261206g"></script>
-<script src="assets/editorial/editorial.js?v=20261206g"></script>
+<script src="assets/editorial/copy.js?v=20261206i"></script>
+<script src="assets/editorial/editorial.js?v=20261206i"></script>
 </body>
 </html>

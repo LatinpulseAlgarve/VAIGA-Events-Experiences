@@ -757,3 +757,8 @@ main figure::after,.c-photo::after{content:"";position:absolute;inset:0;pointer-
 /* partners: brand heading closer to the line above */
 .p-hero.pad{padding-bottom:clamp(24px,4vw,48px)}
 .way-a.pad{padding-top:clamp(20px,3vw,40px)}
+
+/* DJ block on the partners page: video in the sleeve slot */
+.portrait video{display:block;width:100%;max-width:320px;aspect-ratio:9/16;max-height:75vh;object-fit:cover;border:10px solid var(--sand);background:#000}
+.portrait{margin-inline:auto}
+.portrait{align-self:start}.portrait::after{display:none}
