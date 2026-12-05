@@ -68,7 +68,7 @@
     var p = $("#say"), serif = false; if (!p) return; p.textContent = "";
     SAY[lang].split(" ").forEach(function (tok) {
       var m = tok.match(/^\{(\d)\}$/), s;
-      if (m) { s = el("span", "pic"); s.appendChild(img(SAYPIC[+m[1]])); }
+      if (m) { return; }
       else { if (tok[0] === "*") serif = true; s = el("span", "w" + (serif ? " e" : ""), tok.replace(/\*/g, "")); if (tok.slice(-1) === "*") serif = false; }
       p.appendChild(s); p.appendChild(document.createTextNode(" "));
     });
@@ -211,8 +211,6 @@
   $(".close").onclick = function () { menuOpen(false); };
   $$(".menu li a").forEach(function (a) {
     a.addEventListener("click", function () { menuOpen(false); });
-    var show = function () { var p = $("#menupic"), s = MENUPIC[+a.dataset.pic]; $(".menu-pic").classList.toggle("form", !s); if (s && p.src !== s) { p.src = s; p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); } };
-    a.addEventListener("pointerenter", show); a.addEventListener("focus", show);
   });
   addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (menu.classList.contains("open")) menuOpen(false); else if (!ll.hidden) { langOpen(false); lb.focus(); } });
 
