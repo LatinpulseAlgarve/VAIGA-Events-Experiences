@@ -86,7 +86,7 @@
 #vc-app .vc-day{background:var(--sand);border:3px solid var(--navy);top:62px}
 #vc-app .vc-day b,#vc-app .vc-next-d b,#vc-app .vc-next-ok{color:var(--terra-ink)}
 #vc-app .vc-hl{outline-color:var(--terra)}
-#vc-app .vc-mcontent{background:rgba(10,42,71,.07)}
+#vc-app .vc-mcontent{background:rgba(248,241,228,.07)}
 #vc-app .vc-robot{border:3px solid var(--navy)}
 #vc-app .vc-locbtn.vc-open{background:var(--navy);color:var(--sand)}
 #vc-app .vc-locinfo{border:3px solid var(--navy)}
