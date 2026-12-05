@@ -310,3 +310,11 @@ main figure:nth-of-type(even):not(.crate),.c-photo:nth-of-type(even){rotate:.5de
 main section p:not(.say):not(.label){max-width:62ch}
 main .quiet p,main .end p,main .p-end p{max-width:34em}
 .journal .entry p{max-width:50ch}
+
+/* v9: experiences as three plain columns (title + text), as in the owner's example */
+.exp3 .grid{grid-template-columns:1fr!important;grid-template-rows:none!important;gap:clamp(24px,3vw,36px)!important;margin-top:clamp(24px,3vw,40px)}
+@media(min-width:760px){.exp3 .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(24px,4vw,56px)!important}}
+.exp3 a.card,.exp3 a.card:nth-child(n+2){display:block!important;grid-row:auto!important;padding:0!important;align-self:start}
+.exp3 a.card h3{margin:0 0 12px!important;font-size:clamp(1.4rem,2.1vw,1.9rem);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:6px;transition:text-decoration-color .2s!important}
+.exp3 a.card:hover h3{text-decoration-color:var(--gold)}
+.exp3 a.card p{margin:0!important;max-width:34ch}
