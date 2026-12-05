@@ -105,7 +105,7 @@ section{scroll-margin-top:66px}
 /* quiet: one photograph, one sentence */
 .quiet{position:relative;height:min(92vh,820px);min-height:460px;overflow:hidden;background:var(--navy)}
 .quiet img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;translate:0 var(--qy,0);opacity:.82}
-.quiet::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,42,71,.92))}
+.quiet::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(11,11,12,.6) 70%,#0B0B0C)}
 .quiet p{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(36px,6vw,90px);color:var(--sand);font-size:clamp(2rem,4.6vw,4.6rem);line-height:1.12;max-width:15em}
 
 /* discovery journal */
@@ -133,7 +133,7 @@ section{scroll-margin-top:66px}
 @media(min-width:900px){.entry>button{grid-template-columns:3.4em 1fr auto}.entry .no{grid-row:auto;align-self:center}.stamp{margin:0}.spread{grid-template-columns:6fr 5fr;padding-left:calc(3.4em + 14px);gap:5vw}}
 /* editorial plate: stands in for a missing photograph without pretending to show a place */
 .plate{position:relative;min-height:220px;height:100%;background:var(--sand2);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;color:var(--navy)}
-.plate .big{font:800 clamp(2.6rem,4.8vw,4.8rem)/.9 var(--d);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(10,42,71,.3);white-space:nowrap}
+.plate .big{font:800 clamp(2.6rem,4.8vw,4.8rem)/.9 var(--d);text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(248,241,228,.3);white-space:nowrap}
 .plate svg{position:absolute;left:6%;right:6%;top:40%;width:88%}.plate path{fill:none;stroke:var(--terra);stroke-width:4;stroke-linecap:round}
 .plate .cap{font:italic 300 1.15rem var(--e);align-self:flex-end}
 .tip{display:inline-block;margin-top:44px;font:800 clamp(1rem,1.9vw,1.6rem)/1.5 var(--d);text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:5px;text-underline-offset:9px}
@@ -145,11 +145,11 @@ section{scroll-margin-top:66px}
 .pane{position:relative;overflow:hidden}
 .pane>img{width:100%;height:100%;object-fit:cover;animation:wipe .8s var(--ease)}
 .shape{width:100%;height:100%;animation:wipe .8s var(--ease)}.shape svg{display:block;width:100%;height:100%}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,42,71,.65),rgba(10,42,71,.12) 38%,rgba(10,42,71,.12) 62%,rgba(10,42,71,.72));pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.12) 38%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.75));pointer-events:none}
 .words{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2.6vw,38px);color:var(--sand);pointer-events:none}
 .words b{font:800 clamp(1.7rem,7.2vw,7.4rem)/1 var(--d);text-transform:uppercase;letter-spacing:-.025em;white-space:nowrap}
 .words b:last-child{align-self:flex-end}
-.words i{align-self:center;font:italic 400 clamp(4rem,10vw,10rem)/.7 var(--e);color:var(--sand);text-shadow:0 2px 18px rgba(10,42,71,.8)}
+.words i{align-self:center;font:italic 400 clamp(4rem,10vw,10rem)/.7 var(--e);color:var(--sand);text-shadow:0 2px 18px rgba(0,0,0,.8)}
 .words b.hit:first-child{animation:fromL .8s var(--ease)}.words b.hit:last-child{animation:fromR .8s var(--ease)}
 .words i.hit{animation:spin .8s var(--ease)}
 @keyframes fromL{from{translate:-110% 0}to{translate:0}}@keyframes fromR{from{translate:110% 0}to{translate:0}}@keyframes spin{from{rotate:-200deg;scale:.2}to{rotate:0deg;scale:1}}
@@ -278,7 +278,7 @@ footer{background:var(--navy);color:var(--sand);padding:26px var(--pad) 40px;dis
 @keyframes turn{to{rotate:360deg}}
 .sleeve>*:not(.disc){position:relative}
 .sleeve .label{color:var(--yellow)}
-.sleeve h2 .d{font-size:clamp(3rem,12vw,12.5rem);text-shadow:0 4px 30px rgba(6,28,49,.8)}
+.sleeve h2 .d{font-size:clamp(3rem,12vw,12.5rem);text-shadow:0 4px 30px rgba(0,0,0,.8)}
 .sleeve h2 .e{color:var(--yellow);font-size:clamp(2rem,5.4vw,5.4rem);text-shadow:0 2px 18px #061C31}
 .sleeve-grid{display:grid;gap:40px;margin-top:46px}
 .portrait img{width:100%;aspect-ratio:2/3;object-fit:cover;border:10px solid var(--sand)}
@@ -324,7 +324,7 @@ footer{background:var(--navy);color:var(--sand);padding:26px var(--pad) 40px;dis
 .tour figure{margin-top:40px;max-width:960px}.tour img{width:100%;height:auto}
 .zoom{border:0;padding:0;margin:auto;max-width:96vw;max-height:96vh;background:transparent;color:var(--sand);overflow:visible}
 .zoom[open]{display:flex;flex-direction:column;align-items:center;gap:12px}
-.zoom::backdrop{background:rgba(6,28,49,.97)}
+.zoom::backdrop{background:rgba(0,0,0,.97)}
 .zoom img{max-width:94vw;max-height:78vh;width:auto;height:auto;cursor:zoom-out}
 .zoom p{font-size:.9rem;text-align:center;max-width:60ch}
 .zoom button{align-self:flex-end;background:var(--sand);color:var(--navy);border:0;padding:10px 18px;font:800 .8rem var(--d);text-transform:uppercase;cursor:pointer}
@@ -445,7 +445,7 @@ footer{background:var(--navy);color:var(--sand);padding:26px var(--pad) 40px;dis
 /* buttons on the right */
 .fab{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;flex-direction:column;gap:10px}
 .fab[hidden]{display:none}
-.fab a,.fab button{width:52px;height:52px;display:grid;place-items:center;background:var(--navy);color:#fff;border:1px solid rgba(248,241,228,.55);cursor:pointer;box-shadow:0 8px 20px rgba(6,28,49,.28);transition:background .25s,color .25s}
+.fab a,.fab button{width:52px;height:52px;display:grid;place-items:center;background:var(--navy);color:#fff;border:1px solid rgba(248,241,228,.55);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:background .25s,color .25s}
 .fab a:hover,.fab button:hover,.fab a:focus-visible,.fab button:focus-visible{background:var(--green);color:var(--navy)}
 .fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:699px){.fab{right:8px;bottom:8px;gap:8px}.fab a,.fab button{width:44px;height:44px}}
