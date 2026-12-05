@@ -70,3 +70,5 @@
 - Live-pagina (verzoek gebruiker 2026-12-03): `live.html` in menu + sitemap. NIET openbaar meekijken/meespelen: alleen op persoonlijke uitnodiging (teamleider vraagt de DJ/host; link uit de app, een thuisspeler per team). Geen invoerveld voor evenementcode op de website.
 
 - LOGO (besluit gebruiker 2026-12-05, gaat voor alle logo-kleurregels hierboven): het logo houdt de ORIGINELE kleuren: groen blad #70B52C + navy letters #124A78 (op donker: wit). Niet meer omkleuren naar petrol/citrus.
+
+- Hero-tekst (besluit gebruiker 2026-12-05): kicker "Dance nights · long tables · the Algarve"; lead "We organise Latin and retro dance nights, dinners and music games in places with character: a city wall, a courtyard, an old quinta. Come alone or bring the whole table. Nobody minds if you can’t dance yet." (`v3Kick`/`v3Lead` in copy.js; PT/ES/NL door Claude geschreven, nog te laten nalezen).
