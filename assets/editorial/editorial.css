@@ -693,7 +693,7 @@ footer{padding-bottom:140px}
 /* ================= black theme =================
    The page is black, text is cream. Variables keep their names but now hold the dark-theme values:
    --navy = ink (cream), --sand = page (black), --sand2 = slightly lifted black. */
-:root{--navy:#F8F1E4;--sand:#0B0B0C;--sand2:#141416;--terra:#E2703F;--terra-ink:#F08A5D;--panel:#1A1A1D}
+:root{--navy:#F8F1E4;--sand:#0B0B0C;--sand2:#141416;--terra:#E2703F;--terra-ink:#F08A5D;--panel:#0B0B0C}
 body{background:var(--sand);color:var(--navy)}
 /* darker-grey panels (were navy): same layout, light text */
 .go.dark,.menu,.ribbon,.manifest,.quiet,.stage,.end,footer,.bar,.p-end,.n-how,.m-body,.m-play,.m-own,.a-words,.legal-doc th,#vc-app .vc-hero,.fab a,.fab button{--navy:var(--panel);--sand:#F8F1E4}
