@@ -1,5 +1,9 @@
 # VAIGA – Events & Experiences (projectafspraken)
 
+## WERKPLEKKEN EN MELDEN (besluit gebruiker 2026-12-07)
+- De gebruiker werkt vanaf telefoon en twee laptops. Geen mappen op een telefoon of één apparaat: alles staat in deze GitHub-repo (enige bron; CLAUDE.md = gedeelde afspraken) en de live site; elke werkplek haalt de repo op. Niets met geheimen of persoonsgegevens in de repo.
+- Stuur een push-melding (PushNotification, één korte regel) elke keer dat een opdracht klaar is.
+
 ## DESIGN V3 2026-12-07 "Mediterranean light" – gaat voor alles hieronder over kleur, lettertypes, menu en beweging
 - Live op verzoek van de gebruiker. Licht en warm: linnen #F3EBDD, diep groen #244C46 (panelen, knoppen), oker #D5A45F (accenten, alleen donkere tekst erop), terracotta #B95F45 / #9A4630 voor kleine tekst, blauw #263B50 sporadisch. Geen zwart. Alle v3-stijl staat in `assets/redesign/theme.css` (laadt na alle andere stylesheets; verhoog `?v=` bij wijziging). Lettertypes: Young Serif (koppen) + Hanken Grotesk (tekst), zelf gehost in `assets/redesign/fonts/` (OFL).
 - Merkzin: "Nights with room for one more chair." + belofte "We look beyond the obvious." (besluit gebruiker; het woord Nights blijft, maar de site laat ook matinees/dagactiviteiten zien). Menu: Home, Events, Discovery Journal (index.html#places), Music Arena, About, Work with us (partners.html), Contact; onderaan: Event concepts, Plan your party, Community, Privacy, Legal. Experiences is geen menu-item meer (blok op de homepage, `experiences.html` stuurt door naar partners).
