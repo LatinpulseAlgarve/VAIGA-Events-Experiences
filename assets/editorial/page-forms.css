@@ -96,3 +96,10 @@
   .pf-grid li{justify-items:center;text-align:center}
   .pf-two .e{margin-left:auto;margin-right:auto}
 }
+
+/* concept tags (dance names, games) as an even grid of equal buttons */
+.pf-c .styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%;max-width:520px}
+.pf-c .styles li{text-align:center;padding:10px 8px;font-size:.72rem;letter-spacing:.1em;overflow-wrap:normal}
+@media(max-width:899px){.pf-c .styles{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:auto}.pf-c .styles li{padding:10px 6px;font-size:.66rem;letter-spacing:.06em}}
+.pf-c figure{background:#0B0B0C}
+.pf-c .styles li{width:100%;justify-self:stretch}

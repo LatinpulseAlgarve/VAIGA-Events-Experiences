@@ -10,6 +10,7 @@
   var main = document.getElementById("main");
   /* texts that are not in translations.js yet: PT / ES / NL written by Claude, to be checked by a native speaker */
   var EXTRA = {
+    "Song Requests": ["Pedidos de músicas", "Peticiones de canciones", "Verzoeknummers"],
     "Free and without obligation": ["Gratuito e sem compromisso", "Gratis y sin compromiso", "Gratis en vrijblijvend"],
     "Plan your": ["Planeie a sua", "Planifica tu", "Plan je"],
     "party": ["festa", "fiesta", "feest"],
