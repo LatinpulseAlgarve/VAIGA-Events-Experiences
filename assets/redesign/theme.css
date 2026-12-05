@@ -424,3 +424,22 @@ main h2 .one,main h2 .d.one{white-space:normal!important;overflow-wrap:anywhere}
 /* v15 – tekstverfijning 2026-12-05: intro-alinea's en slotregel */
 .next>.lead,.journal>.lead,.exp3 .in>.lead{max-width:62ch;margin:14px 0 26px}
 .end .close-line{max-width:62ch;margin:28px 0 0;text-align:left;font-weight:600;line-height:1.5}
+
+/* v16 – telefoon 2026-12-05: alles gecentreerd, geen afgesneden woorden */
+@media(max-width:599px){
+  html,body{overflow-x:hidden}
+  main,main section,main article,main div,footer,header{min-width:0}
+  main,footer,.mast{text-align:center}
+  main h1,main h2,main h3,main h4,main p,main li,main dd,main dt,main span,main a,main small,main figcaption,main .label,main .kick,main .lead,footer *{overflow-wrap:anywhere;word-break:normal;hyphens:auto;max-width:100%;margin-inline:auto}
+  main h1,main h2,main h3{text-wrap:balance}
+  main .d,main .shout,main .a-words>div .d,main .a-words p.d{overflow-wrap:anywhere;hyphens:auto;max-width:100%}
+  main .label,main .kick{justify-content:center}
+  main ul,main ol{padding-left:0;list-style-position:inside}
+  main .dates li{text-align:center;justify-items:center}
+  main .btn,main .go,main .stamp-cta,main .bar,main a.card{margin-inline:auto;justify-content:center;text-align:center}
+  main img,main figure,main video{max-width:100%;height:auto;margin-inline:auto}
+  .next>.lead,.journal>.lead,.exp3 .in>.lead,.end .close-line,.who-line #aud,.p-hero .sup,.p-hero .shout{text-align:center;margin-inline:auto}
+  /* blijven links: formulieren, juridische tekst, tabellen */
+  main form,main form *,main .legal-doc,main .legal-doc *,main table,main table *{text-align:left;margin-inline:0}
+  main form label,main form input,main form textarea,main form select{max-width:100%;width:100%}
+}
