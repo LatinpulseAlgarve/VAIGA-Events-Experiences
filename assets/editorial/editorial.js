@@ -173,7 +173,8 @@
     });
   }
 
-  $("#up").onclick = function () { scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); };
+  $$("video").forEach(function (v) { v.muted = true; if (calm) { v.pause(); } else { var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); } });
+  $("#up").onclick =function () { scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); };
 
   function setLang(i) {
     $("#up").setAttribute("aria-label", T.upBtn[i]); $("#up").title = T.upBtn[i];
