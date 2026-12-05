@@ -173,7 +173,6 @@
     });
   }
 
-  $$("video").forEach(function (v) { v.muted = true; if (calm) { v.pause(); } else { var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); } });
   $("#up").onclick =function () { scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); };
 
   function setLang(i) {
