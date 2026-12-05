@@ -34,7 +34,7 @@ window.VAIGA_CATEGORIES = [
     id: "music-arena",
     group: "music",   // events.html?group=music | food | unique (brand renewal 2026-12)
     name: "Music Arena",
-    styles: ["Music Quizzes", "DJ Battles", "Music Challenges"],
+    styles: ["Music Quizzes", "DJ Battles", "Music Challenges", "Song Requests"],
     // heading on the concepts page (cards and buttons use "name")
     headline: "MUSIC ARENA",
     short: "Interactive music experiences where people play, compete and connect through music.",
@@ -73,7 +73,7 @@ window.VAIGA_CATEGORIES = [
     short: "Live bands and artists in a sociable setting – meet up, enjoy the atmosphere and celebrate together.",
     long: "Live music and entertainment as the backdrop for a great night out together: bands, singers, DJs and performers, with plenty of room to meet people and enjoy the atmosphere.",
     // concept photo (Latin Wave – Live Music & Animation: singer with a red fan on stage)
-    image: "assets/img/live-music.jpg",
+    image: "assets/img/live-music-cropped.jpg",
     imageAlt: "Latin Wave live music: a singer with a microphone and a red fan on a stage with purple lights",
     bg: "linear-gradient(140deg,#E5338C 0%,#12C2B4 100%)",
     icon: "M12 2a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h3v2H8v-2h3v-3.1A7 7 0 0 1 5 11Z"
