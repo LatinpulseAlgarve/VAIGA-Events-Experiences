@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formsubmit.co https://vaiga-forms.latinpulse.workers.dev; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Plan your party – VAIGA Events &amp; Experiences</title>
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0A2A47">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VAIGA – Events &amp; Experiences">
-<meta property="og:title" content="Plan your party – VAIGA">
+<meta property="og:title" content="Plan your party – VAIGA Events &amp; Experiences">
 <meta property="og:description" content="Plan your party with VAIGA: birthdays, weddings, company parties, private Latin and themed parties in the Algarve – DJ, live acts, sound, light and full organisation.">
 <meta property="og:url" content="https://vaiga.eu/plan.html">
 <meta property="og:image" content="https://vaiga.eu/assets/img/og-image.jpg">
@@ -21,169 +21,116 @@
 <link rel="icon" href="assets/img/icon-brand.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/css/vaiga.css?v=20261205b">
-<link rel="stylesheet" href="assets/css/brand.css?v=20261205b">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/space-grotesk-latin.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/sora-latin.woff2">
-<script src="assets/js/i18n.js?v=20261205b"></script>
+<link rel="stylesheet" href="assets/editorial/editorial.css?v=20261205e">
+<link rel="stylesheet" href="assets/editorial/page-forms.css?v=20261205e">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/editorial/fonts/syne-latin-wght-normal.woff2">
 </head>
-<body data-page="plan">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="index.html" aria-label="VAIGA – home"><img src="assets/img/logo-brand.svg" alt="VAIGA – Events &amp; Experiences" width="252" height="66"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <nav class="nav" id="nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html" data-page="home">Home</a></li>
-        <li><a href="events.html" data-page="events">Events</a></li>
-        <li><a href="experiences.html" data-page="experiences">Experiences</a></li>
-        <li><a href="about.html" data-page="about">About</a></li>
-        <li><a href="partners.html" data-page="partners">Partners</a></li>
-        <li><a href="contact.html" data-page="contact">Contact</a></li>
-        <li><a href="live.html" data-page="live">Live</a></li>
+<body data-view="plan" data-page="plan">
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<header class="mast">
+  <a class="logo" href="index.html" aria-label="VAIGA home"><img src="assets/img/logo-brand.svg" alt="VAIGA"></a>
+  <p class="statement label" data-t="statement">Places change. The idea travels.</p>
+  <div class="tools">
+    <div class="lang">
+      <button class="lang-btn" aria-expanded="false" aria-controls="langlist" aria-label="Choose language"><span id="langcur">EN</span><i aria-hidden="true"></i></button>
+      <ul id="langlist" hidden>
+        <li><button data-lang="0" lang="en"><b>EN</b>English</button></li><li><button data-lang="1" lang="pt"><b>PT</b>Português</button></li><li><button data-lang="2" lang="es"><b>ES</b>Español</button></li><li><button data-lang="3" lang="nl"><b>NL</b>Nederlands</button></li>
       </ul>
-    </nav>
+    </div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-t="menu">Menu</button>
   </div>
 </header>
 
+<nav class="menu" id="menu" aria-label="Main">
+  <div class="menu-top"><img src="assets/img/logo-brand-reversed.svg" alt="VAIGA"><button class="close" data-t="close">Close</button></div>
+  <div class="menu-body">
+    <ol>
+      <li><a href="index.html" data-pic="0"><span data-t="nHome">Home</span></a></li>
+      <li><a href="index.html#next" data-pic="1"><span data-t="nEvents">Events</span></a></li>
+      <li><a href="experiences.html" data-pic="2"><span data-t="nExp">Experiences</span></a></li>
+      <li><a href="music-arena.html" data-pic="7"><span data-t="nArena">Music Arena</span></a></li>
+      <li><a href="partners.html" data-pic="4"><span data-t="nPartners">Partners</span></a></li>
+      <li><a href="about.html" data-pic="3"><span data-t="nAbout">About</span></a></li>
+      <li><a href="contact.html" data-pic="5"><span data-t="nContact">Contact</span></a></li>
+    </ol>
+    <figure class="menu-pic" aria-hidden="true"><img id="menupic" src="assets/img/photos/dance-night-marina.jpg" alt=""><div class="mini"><b data-t="kSend">Send a message</b><span data-t="kTopic">Topic</span><span data-t="kName">Name *</span><span data-t="kMail">E-mail *</span><span data-t="kPhone">Phone *</span><span class="big" data-t="kMsg">Message *</span><em data-t="kBtn">Send message</em></div></figure>
+  </div>
+  <div class="menu-foot"><a href="events.html" data-t="calendar">Calendar</a><a href="concepts.html" data-t="concepts">Event concepts</a><a href="plan.html" data-t="plan">Plan your party</a><a href="community.html" data-t="community">Community</a><a href="live.html" data-t="live">Playing from home</a><a href="privacy.html" data-t="privacy">Privacy</a><a href="legal.html" data-t="legal">Legal</a></div>
+</nav>
+
 <main id="main">
-  <section class="page-hero">
-    <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / Plan your party</nav>
-      <span class="eyebrow">Private &amp; company parties</span>
-      <h1>Plan your <span class="grad">party</span></h1>
-      <p class="lead">Your birthday, wedding, company party or a night with friends – VAIGA brings the music, the atmosphere and the organisation. You celebrate, we take care of the rest.</p>
-      <div class="btn-row" style="margin-top:26px"><a class="btn arrow" href="#request">Request your party </a><a class="btn ghost" href="#how">How it works</a></div>
-    </div>
+<div class="view pf" data-view="plan">
+  <section class="k-head pad"><p class="label">Private &amp; company parties</p><h1><span class="d">Plan your</span> <span class="e">party</span></h1><p class="e">Your birthday, wedding, company party or a night with friends – VAIGA brings the music, the atmosphere and the organisation. You celebrate, we take care of the rest.</p></section>
+  <section class="pad pf-sec">
+    <p class="label">Your occasion</p><h2><span class="d">Every reason to celebrate</span></h2>
+    <ul class="pf-grid">
+      <li><span class="label">01</span><h3 class="d">Birthday party</h3><p>From a cosy evening to a big celebration – with the music you love.</p></li>
+      <li><span class="label">02</span><h3 class="d">Wedding &amp; anniversary</h3><p>A dance floor that stays full, from the first dance to the last song.</p></li>
+      <li><span class="label">03</span><h3 class="d">Company party</h3><p>Team night, Christmas party or celebration with clients – relaxed and well organised.</p></li>
+      <li><span class="label">04</span><h3 class="d">Private Latin party</h3><p>Salsa, bachata and reggaeton with DJ and dancers – the VAIGA Latin vibe at your place.</p></li>
+      <li><span class="label">05</span><h3 class="d">Themed party</h3><p>Disco &amp; retro, 40+ or your own theme – with matching music, look and decoration.</p></li>
+      <li><span class="label">06</span><h3 class="d">Something else</h3><p>A reunion, a launch, a summer party? Tell us your idea and we will make it happen.</p></li>
+    </ul>
   </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="head-row"><div><span class="eyebrow">Your occasion</span><h2>Every reason to celebrate</h2></div></div>
-      <div class="grid g3">
-        <div class="card pp-card reveal"><span class="ico" aria-hidden="true">✦</span><h3>Birthday party</h3><p>From a cosy evening to a big celebration – with the music you love.</p></div>
-        <div class="card pp-card reveal"><span class="ico" aria-hidden="true">♥</span><h3>Wedding &amp; anniversary</h3><p>A dance floor that stays full, from the first dance to the last song.</p></div>
-        <div class="card pp-card reveal"><span class="ico" aria-hidden="true">★</span><h3>Company party</h3><p>Team night, Christmas party or celebration with clients – relaxed and well organised.</p></div>
-        <div class="card pp-card reveal"><span class="ico" aria-hidden="true">♫</span><h3>Private Latin party</h3><p>Salsa, bachata and reggaeton with DJ and dancers – the VAIGA Latin vibe at your place.</p></div>
-        <div class="card pp-card reveal"><span class="ico" aria-hidden="true">◆</span><h3>Themed party</h3><p>Disco &amp; retro, 40+ or your own theme – with matching music, look and decoration.</p></div>
-        <div class="card pp-card reveal"><span class="ico" aria-hidden="true">✚</span><h3>Something else</h3><p>A reunion, a launch, a summer party? Tell us your idea and we will make it happen.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap split">
-      <div class="reveal">
-        <span class="eyebrow">What VAIGA arranges</span>
-        <h2>Everything for a great night</h2>
-        <p class="lead">Choose what you need – just the music, or the complete party.</p>
-      </div>
-      <ul class="pp-list reveal">
-        <li><b>DJ &amp; music</b> – the right sound for your guests, from our event concepts or your own wishes.</li>
-        <li><b>Live acts &amp; dancers</b> – singers, bands, Latin dancers or a short workshop.</li>
-        <li><b>Sound &amp; light</b> – professional equipment, set up and taken down by us.</li>
-        <li><b>Location</b> – your own place, or help with finding a suitable venue in the Algarve.</li>
-        <li><b>Theme &amp; decoration</b> – a look that matches your party.</li>
-        <li><b>Complete organisation</b> – planning, timing and coordination on the day itself.</li>
+  <section class="pad pf-sec pf-sand2">
+    <div class="pf-two">
+      <div><p class="label">What VAIGA arranges</p><h2><span class="d">Everything for a great night</span></h2><p class="e">Choose what you need – just the music, or the complete party.</p></div>
+      <ul class="pf-list">
+        <li><b class="d">DJ &amp; music</b> – the right sound for your guests, from our event concepts or your own wishes.</li>
+        <li><b class="d">Live acts &amp; dancers</b> – singers, bands, Latin dancers or a short workshop.</li>
+        <li><b class="d">Sound &amp; light</b> – professional equipment, set up and taken down by us.</li>
+        <li><b class="d">Location</b> – your own place, or help with finding a suitable venue in the Algarve.</li>
+        <li><b class="d">Theme &amp; decoration</b> – a look that matches your party.</li>
+        <li><b class="d">Complete organisation</b> – planning, timing and coordination on the day itself.</li>
       </ul>
     </div>
   </section>
-
-  <section class="section" id="how" style="padding-top:0">
-    <div class="wrap">
-      <div class="head-row"><div><span class="eyebrow">How it works</span><h2>From idea to celebration</h2></div></div>
-      <div class="grid g4 pp-steps">
-        <div class="feature reveal"><span class="ico" aria-hidden="true">1</span><h3>Your request</h3><p>Tell us the occasion, date, number of guests and place.</p></div>
-        <div class="feature reveal"><span class="ico" aria-hidden="true">2</span><h3>Proposal</h3><p>We contact you and make a proposal that fits your wishes and budget.</p></div>
-        <div class="feature reveal"><span class="ico" aria-hidden="true">3</span><h3>Plan</h3><p>Together we fix the programme, music, timing and all practical details.</p></div>
-        <div class="feature reveal"><span class="ico" aria-hidden="true">4</span><h3>Party time</h3><p>VAIGA takes care of the night – you enjoy it with your guests.</p></div>
-      </div>
-    </div>
+  <section class="pad n-how pf-how" id="how">
+    <p class="label">How it works</p><h2 class="d">From idea to celebration</h2>
+    <ol>
+      <li><span class="d">1</span><div><h3 class="d">Your request</h3><p>Tell us the occasion, date, number of guests and place.</p></div></li>
+      <li><span class="d">2</span><div><h3 class="d">Proposal</h3><p>We contact you and make a proposal that fits your wishes and budget.</p></div></li>
+      <li><span class="d">3</span><div><h3 class="d">Plan</h3><p>Together we fix the programme, music, timing and all practical details.</p></div></li>
+      <li><span class="d">4</span><div><h3 class="d">Party time</h3><p>VAIGA takes care of the night – you enjoy it with your guests.</p></div></li>
+    </ol>
   </section>
-
-  <section class="section" id="request" style="padding-top:0">
-    <div class="wrap split" style="align-items:start">
-      <div class="reveal">
-        <span class="eyebrow">Request your party</span>
-        <h2>Tell us about your party</h2>
-        <p class="lead">Fill in what you already know – it does not have to be complete. We get back to you with a proposal. A request is free and without obligation.</p>
-        <p class="pp-note">Prices depend on the date, the number of guests and what you need, so every party gets its own proposal.</p>
-      </div>
-      <form class="card form" id="contact-form" novalidate>
-        <h3 style="font-size:var(--fs-h3)">Party request</h3>
-        <label>Type of party *
-          <select name="topic">
-            <option value="party-birthday">Birthday party</option>
-            <option value="party-wedding">Wedding &amp; anniversary</option>
-            <option value="party-company">Company party</option>
-            <option value="party-latin">Private Latin party</option>
-            <option value="party-themed">Themed party</option>
-            <option value="party-other">Something else</option>
-          </select>
-        </label>
-        <div class="row">
-          <label>Date (if known)<input name="party_date" type="date" data-extra="Date"></label>
-          <label>Number of guests<input name="guests" type="number" min="1" max="5000" inputmode="numeric" data-extra="Guests"></label>
-        </div>
-        <label>Place / town<input name="place" maxlength="120" autocomplete="address-level2" data-extra="Place"></label>
-        <div class="row">
-          <label>Name *<input name="name" autocomplete="name" required></label>
-          <label>E-mail *<input name="email" type="email" autocomplete="email" required></label>
-        </div>
-        <div class="row">
-          <label>Phone *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-          <label>Organisation (optional)<input name="org" autocomplete="organization"></label>
-        </div>
-        <label>Your wishes *<textarea name="message" required placeholder="Music, atmosphere, what you would like VAIGA to arrange…"></textarea></label>
-        <label class="check"><input type="checkbox" name="consent" value="yes" required> <span>I agree that VAIGA uses my details to answer my message (see the <a href="privacy.html">privacy policy</a>).</span></label>
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="msg-box" aria-live="polite"></div>
-        <div><button class="btn arrow" type="submit">Send request </button></div>
-      </form>
-    </div>
+  <section class="k-body pad" id="request">
+    <form id="contact-form" novalidate>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="label">Request your party</p>
+      <h2 class="d">Tell us about your party</h2>
+      <label><span>Type of party *</span>
+        <select name="topic">
+          <option value="party-birthday">Birthday party</option>
+          <option value="party-wedding">Wedding &amp; anniversary</option>
+          <option value="party-company">Company party</option>
+          <option value="party-latin">Private Latin party</option>
+          <option value="party-themed">Themed party</option>
+          <option value="party-other">Something else</option>
+        </select>
+      </label>
+      <div class="pair"><label><span>Date (if known)</span><input name="party_date" type="date" data-extra="Date"></label><label><span>Number of guests</span><input name="guests" type="number" min="1" max="5000" inputmode="numeric" data-extra="Guests"></label></div>
+      <label><span>Place / town</span><input name="place" maxlength="120" autocomplete="address-level2" data-extra="Place"></label>
+      <div class="pair"><label><span>Name *</span><input name="name" autocomplete="name" required></label><label><span>E-mail *</span><input name="email" type="email" autocomplete="email" required></label></div>
+      <div class="pair"><label><span>Phone *</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label><label><span>Organisation (optional)</span><input name="org" autocomplete="organization"></label></div>
+      <label><span>Your wishes *</span><textarea name="message" rows="6" required placeholder="Music, atmosphere, what you would like VAIGA to arrange…"></textarea></label>
+      <label class="tick"><input type="checkbox" name="consent" value="yes" required><span><span>I agree that VAIGA uses my details to answer my message.</span> <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
+      <div><button class="shout" type="submit"><span>Send request</span><i aria-hidden="true">↗</i></button></div>
+      <div><div class="msg-box" aria-live="polite"></div></div>
+    </form>
+    <aside><p class="label">Free and without obligation</p><p class="e">Fill in what you already know – it does not have to be complete. We get back to you with a proposal. A request is free and without obligation.</p><p>Prices depend on the date, the number of guests and what you need, so every party gets its own proposal.</p><a class="line" href="mailto:info@vaiga.eu"><span>info@vaiga.eu</span></a></aside>
   </section>
+</div>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <a class="brand" href="index.html" aria-label="VAIGA – home"><img src="assets/img/logo-brand-reversed.svg" alt="VAIGA – Events &amp; Experiences" width="222" height="74" loading="lazy"></a>
-        <p class="slogan">Let's go.<br>Let's celebrate.</p>
-      </div>
-      <div>
-        <p class="foot-h">Explore</p>
-        <ul class="foot-links" data-foot-menu></ul>
-      </div>
-      <div>
-        <p class="foot-h">More</p>
-        <ul>
-          <li><a href="plan.html">Plan your party</a></li>
-          <li><a href="community.html">Community</a></li>
-          <li><a href="contact.html?topic=partnership">Become a partner</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot-h">Contact</p>
-        <ul class="contact-lines">
-          <li data-contact-email></li>
-          <li data-contact-phone></li>
-          <li data-contact-city></li>
-        </ul>
-        <div class="social" data-social="social-only" style="margin-top:14px"></div>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>© <span data-year>2026</span> VAIGA – Events &amp; Experiences</span>
-      <span><a href="privacy.html">Privacy</a> · <a href="legal.html">Legal notice</a></span>
-    </div>
-  </div>
-</footer>
-<script src="assets/js/config.js?v=20261205b"></script>
-<script src="assets/data/categories.js?v=20261205b"></script>
-<script src="assets/data/events.js?v=20261205b"></script>
-<script src="assets/js/main.js?v=20261205b"></script>
-<script src="assets/js/contact.js?v=20261205b"></script>
+<dialog class="zoom" id="zoom" aria-label="Photograph"><button type="button" data-t="close">Close</button><img alt=""><p></p></dialog>
+<div class="fab"><a href="mailto:info@vaiga.eu" aria-label="E-mail VAIGA" title="info@vaiga.eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6.5L21 7"/></svg></a><button type="button" id="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5 M5 12l7-7 7 7"/></svg></button></div>
+<footer class="label"><span>VAIGA</span><span data-t="foot">Looking beyond the obvious</span><span>info@vaiga.eu</span></footer>
+<script src="assets/i18n/translations.js?v=20261205e"></script>
+<script src="assets/js/config.js?v=20261205e"></script>
+<script src="assets/editorial/helpers.js?v=20261205e"></script>
+<script src="assets/js/contact.js?v=20261205e"></script>
+<script src="assets/editorial/page-forms.js?v=20261205e"></script>
+<script src="assets/editorial/copy.js?v=20261205e"></script>
+<script src="assets/editorial/editorial.js?v=20261205e"></script>
 </body>
 </html>
