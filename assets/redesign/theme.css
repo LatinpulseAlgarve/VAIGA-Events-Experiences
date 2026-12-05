@@ -411,3 +411,10 @@ main p:not(.label):not(.pending):not(.kick):not(.sub):not(.say),main dd,main li{
 .tip{font:700 clamp(1.05rem,1.6vw,1.3rem)/1.7 var(--b);text-transform:none;letter-spacing:0;text-decoration-line:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.28em;text-decoration-skip-ink:none;margin-top:28px;display:inline;padding:0}
 main a:not(.go):not(.btn):not(.bar):not(.shout):not(.card):not(.stamp-cta){text-underline-offset:.25em}
 main h2 .one,main h2 .d.one{white-space:normal!important;overflow-wrap:anywhere}
+
+/* v14: underlined link texts: readable, never colliding with the next line */
+.line,.needle,.small-link{font:700 clamp(1.05rem,1.4vw,1.2rem)/1.7 var(--b)!important;text-transform:none!important;letter-spacing:0!important;gap:10px;align-items:center}
+.line span,.needle span{text-decoration-line:underline!important;text-decoration-color:var(--gold)!important;text-decoration-thickness:3px!important;text-underline-offset:.28em!important;text-decoration-skip-ink:none;font:inherit;text-transform:none}
+.line i,.needle i{align-self:center;font-size:1.1em}
+.small-link{text-decoration-thickness:2px;text-underline-offset:.25em}
+@media(max-width:599px){.line,.needle,.small-link,.tip{display:flex!important;justify-content:center;width:fit-content;margin-inline:auto}}
