@@ -1,0 +1,130 @@
+/* VAIGA – editorial look for the legal pages and the community pages. Load after editorial.css (and after community.css). */
+
+/* ---------- page head and body ---------- */
+.lg-head .d{overflow-wrap:anywhere}
+.lg-head .e{max-width:30em}
+.lg-head .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.lg-body{background:var(--sand2);padding:clamp(40px,6vw,96px) var(--pad) clamp(64px,9vw,140px)}
+.lg-body+.lg-body{padding-top:0}
+.lg-body h2.d{font-size:clamp(1.8rem,4.4vw,4rem);margin:12px 0 clamp(22px,3vw,40px);max-width:16em}
+.lg-body .label{color:var(--terra-ink)}
+
+/* ---------- long legal text ---------- */
+.legal-doc{max-width:1100px;font-size:1.02rem;line-height:1.65;text-align:left}
+.legal-doc>:not(.tw){max-width:68ch}
+.legal-doc h2{font:800 clamp(1.2rem,2.1vw,1.65rem)/1.15 var(--d);text-transform:uppercase;letter-spacing:-.01em;margin:2.4em 0 .7em;padding-top:.9em;border-top:3px solid var(--navy)}
+.legal-doc>h2:first-child,.legal-doc>.msg+h2{margin-top:1.6em}
+.legal-doc h3{font:800 1.05rem/1.25 var(--d);text-transform:uppercase;margin:1.6em 0 .5em}
+.legal-doc p,.legal-doc li{margin:.7em 0}
+.legal-doc ul,.legal-doc ol{padding-left:1.5em}
+.legal-doc ul{list-style:square}.legal-doc ol{list-style:decimal}
+.legal-doc li>ul,.legal-doc li>ol{margin:.3em 0}
+.legal-doc a{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:3px;overflow-wrap:anywhere}
+.legal-doc a:hover{background:var(--green)}
+.legal-doc .lead{margin-top:2.2em;font-size:1rem;font-weight:700}
+.legal-doc .tw{overflow-x:auto;margin:1.2em 0;border:3px solid var(--navy);background:var(--sand);max-width:100%;-webkit-overflow-scrolling:touch}
+.legal-doc table{width:100%;min-width:900px;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.legal-doc th,.legal-doc td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:2px solid var(--navy)}
+.legal-doc th{background:var(--navy);color:var(--sand);font:800 .72rem var(--d);text-transform:uppercase;letter-spacing:.08em}
+.legal-doc tr:last-child td{border-bottom:0}
+.msg{border:3px solid var(--navy);background:var(--yellow);color:var(--navy);padding:14px 16px;font-weight:600}
+.msg.ok{background:#DCEFC8}
+.placeholder-note{display:inline;background:var(--yellow);color:var(--navy);padding:.05em .35em;border:2px dashed var(--navy);font-size:.92em;font-weight:600;overflow-wrap:anywhere}
+.facts{display:grid;gap:18px;margin:0 0 2em;max-width:68ch}
+.facts li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.facts .i{width:44px;height:44px;display:grid;place-items:center;background:var(--yellow);border:3px solid var(--navy);font-weight:800}
+.facts b{display:block;font:700 .72rem/1.4 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--terra-ink);margin-bottom:2px}
+
+/* ---------- community: tokens used by community.css, mapped to the editorial palette ---------- */
+.view{--ink:var(--navy);--text:var(--navy);--paper:#fff;--paper-2:var(--sand);--line:var(--navy);--muted:#3D566E;--gold:var(--yellow);--magenta:var(--terra-ink);--celebrate:var(--green);--violet:var(--navy);--font-display:var(--d);--font-body:var(--b);--r-l:0;--r-m:0;--shadow:none;--shadow-glow:none;--gutter:0px}
+
+.vc-feats{display:grid;gap:22px;margin-top:0}
+.vc-feat{border:3px solid var(--navy);background:var(--sand);padding:22px;display:grid;gap:10px;align-content:start;transition:box-shadow .25s,translate .25s}
+.vc-feat:hover{box-shadow:7px 7px 0 var(--navy);translate:-3px -3px}
+.vc-feat .ico{border-radius:0;box-shadow:none;width:46px;height:46px;display:grid;place-items:center;background:var(--yellow);border:3px solid var(--navy);font-size:1.3rem}
+.vc-feat h3{font:800 1.35rem/1.1 var(--d);text-transform:uppercase}
+.vc-feat p{margin:0}
+@media(min-width:800px){.vc-feats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* buttons used by the community app */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:var(--navy);padding:13px 20px;border:3px solid var(--navy);border-radius:0;text-decoration:none;font:800 .82rem var(--d);text-transform:uppercase;letter-spacing:.02em;cursor:pointer;transition:box-shadow .2s,translate .2s;text-align:center}
+.btn:hover:not(:disabled){box-shadow:4px 4px 0 var(--navy);translate:-2px -2px}
+.btn.ghost{background:transparent}
+.btn.small{padding:8px 13px;font-size:.72rem}
+.btn:disabled,.btn[disabled]{opacity:.55;cursor:default}
+.btn.vc-danger{background:var(--terra-ink);color:#fff}
+
+/* ---------- community app (#vc-app): square corners, thick navy borders, no gradients ---------- */
+#vc-app{max-width:760px;margin:0}
+#vc-app :is(.vc-card,.vc-hero,.vc-note,.vc-demo,.vc-robot,.vc-locinfo,.vc-tabs button,.vc-badge,.vc-day,.vc-mcontent,.vc-av,.vc-face-pv,.vc-photo,.vc-face-btn,.vc-msearch input,.vc-mini textarea,.vc-mini input,.vc-card input,.vc-card textarea,.vc-card select){border-radius:0}
+#vc-app .vc-hero{background:var(--navy);color:var(--sand);border:3px solid var(--navy);box-shadow:none;text-align:left;padding:28px 22px}
+#vc-app .vc-hero::before{background:none;display:none}
+#vc-app .vc-hero h2{font:800 clamp(1.8rem,5vw,3rem)/1 var(--d);color:var(--sand);text-transform:uppercase}
+#vc-app .vc-hero h2 span{color:var(--yellow)}
+#vc-app .vc-hero a,#vc-app .vc-hello a{color:var(--yellow)}
+#vc-app .vc-intro,#vc-app .vc-not{margin-left:0;margin-right:0;opacity:1}
+#vc-app .vc-card{background:var(--sand);border:3px solid var(--navy);box-shadow:none}
+#vc-app .vc-card h3{font:800 1.2rem/1.1 var(--d);text-transform:uppercase}
+#vc-app .vc-card label{font:700 .8rem var(--d);text-transform:uppercase;letter-spacing:.06em}
+#vc-app .vc-card .vc-chk,#vc-app .vc-card .vc-chk *{text-transform:none;letter-spacing:0}
+#vc-app .vc-card input:not([type=checkbox]),#vc-app .vc-card textarea,#vc-app .vc-card select,#vc-app .vc-mini textarea,#vc-app .vc-mini input,#vc-app .vc-msearch input{color:var(--navy);background:#fff;border:3px solid var(--navy);font:400 1rem var(--b);text-transform:none;letter-spacing:0}
+#vc-app input[type=checkbox]{accent-color:var(--navy)}
+#vc-app .vc-hint,#vc-app .vc-meta,#vc-app .vc-when{color:var(--muted)}
+#vc-app .vc-a,#vc-app .vc-links a{color:var(--terra-ink)}
+#vc-app .vc-nick.vc-good{color:#2F6A0E}#vc-app .vc-nick.vc-bad{color:#B3261E}
+#vc-app .vc-ok{background:#DCEFC8;border:3px solid var(--navy);color:var(--navy)}
+#vc-app .vc-err{background:#F7D9CF;border:3px solid var(--terra-ink);color:var(--navy)}
+#vc-app .vc-note{border:3px solid var(--navy)}
+#vc-app .vc-demo,#vc-keytop .vc-demo{background:var(--yellow);border:3px solid var(--navy);color:var(--navy);text-align:left}
+#vc-app .vc-replies{border-left:3px solid var(--navy)}
+#vc-app .vc-c{border-top:2px solid var(--navy)}
+#vc-app .vc-tabs{justify-content:flex-start;flex-wrap:wrap}
+#vc-app .vc-tabs button{border:3px solid var(--navy);background:transparent;color:var(--navy);font:800 .8rem var(--d)}
+#vc-app .vc-tabs button[aria-selected=true]{background:var(--navy);color:var(--sand)}
+#vc-app .vc-badge{background:var(--yellow);color:var(--navy);border:2px solid var(--navy)}
+#vc-app .vc-badge.vc-full{background:#F7D9CF;color:var(--navy)}
+#vc-app .vc-day{background:var(--sand);border:3px solid var(--navy);top:62px}
+#vc-app .vc-day b,#vc-app .vc-next-d b,#vc-app .vc-next-ok{color:var(--terra-ink)}
+#vc-app .vc-hl{outline-color:var(--terra)}
+#vc-app .vc-mcontent{background:rgba(10,42,71,.07)}
+#vc-app .vc-robot{border:3px solid var(--navy)}
+#vc-app .vc-locbtn.vc-open{background:var(--navy);color:var(--sand)}
+#vc-app .vc-locinfo{border:3px solid var(--navy)}
+#vc-app .vc-face-pv{background:#fff;border:3px solid var(--navy);box-shadow:none}
+#vc-app .vc-card label.vc-face-btn{border:3px solid var(--navy);color:var(--navy);font-family:var(--d);text-transform:uppercase}
+#vc-app .vc-face-btn:hover{background:var(--yellow)}
+#vc-app .vc-av{border:2px solid var(--navy)}
+#vc-app .vc-av0{background:var(--yellow);color:var(--navy)}
+#vc-app .vc-av-me{border-color:var(--sand)}
+#vc-app .vc-photo{background:var(--sand2)}
+#vc-app .vc-key svg{color:var(--terra-ink)}
+#vc-app .vc-key b{font:800 1.05rem var(--d);text-transform:uppercase}
+#vc-app .vc-hello .vc-lnk{color:var(--yellow)}
+#vc-app .vc-lnk{color:inherit}
+#vc-app .vc-door.vc-gifdoor{margin-left:0}
+#vc-app .vc-gifdoor img{border-radius:0;border:3px solid var(--navy);box-shadow:none}
+#vc-app .vc-gifdoor:hover img,#vc-app .vc-gifdoor:focus-visible img{box-shadow:6px 6px 0 var(--navy);transform:translate(-3px,-3px)}
+#vc-app .vc-gifdoor:focus-visible{outline:3px solid var(--terra);border-radius:0}
+#vc-app .vc-join,#vc-app .vc-keybox{margin-left:0;margin-right:0}
+#vc-keytop{max-width:760px;margin:0;padding:0}
+#vc-keytop .vc-keybox{margin:0 0 clamp(26px,4vw,44px)}
+#vc-keytop .vc-note{margin-left:0}
+#vc-app .vc-intro2,#vc-app .vc-order,#vc-app .vc-empty,#vc-app .vc-forgot,#vc-app .vc-del{text-align:left;margin-left:0}
+#vc-app .vc-mbar{justify-content:flex-start}
+#vc-app .vc-next-i{border-top:2px solid var(--navy)}
+#vc-app .vc-mrow,#vc-app .vc-mgmsgs,#vc-app .vc-mgnew[open]>summary{border-color:var(--navy)}
+.vc-fullrules{max-width:760px}
+.vc-fullrules .lead{max-width:none;font-weight:700}
+
+/* ---------- phone and tablet: centred, except legal text, forms, tables and the community app ---------- */
+@media(max-width:899px){
+  .lg-head,.lg-body .label,.lg-body>h2,.lg-body>.wide,.vc-feats,.vc-feat,.vc-fullrules{text-align:center}
+  .lg-head .e,.lg-head .lead,.lg-body>h2.d{margin-left:auto;margin-right:auto}
+  .lg-head .actions{justify-content:center}
+  .vc-feat{justify-items:center}
+  .vc-feat p{margin-left:auto;margin-right:auto}
+  .lg-body>h2.d{text-align:center}
+  .vc-fullrules .lead{margin-left:auto;margin-right:auto}
+  .legal-doc,.legal-doc *,.facts,.facts *{text-align:left}
+  #vc-app,#vc-app *{text-align:left}
+}
