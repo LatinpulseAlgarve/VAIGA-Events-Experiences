@@ -406,3 +406,8 @@ main p:not(.label):not(.pending):not(.kick):not(.sub):not(.say),main dd,main li{
   .mast .logo img{height:44px;width:auto}
   .statement{font-size:.9rem}
 }
+
+/* v13: underlined links never run into the next line; long headings wrap */
+.tip{font:700 clamp(1.05rem,1.6vw,1.3rem)/1.7 var(--b);text-transform:none;letter-spacing:0;text-decoration-line:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.28em;text-decoration-skip-ink:none;margin-top:28px;display:inline;padding:0}
+main a:not(.go):not(.btn):not(.bar):not(.shout):not(.card):not(.stamp-cta){text-underline-offset:.25em}
+main h2 .one,main h2 .d.one{white-space:normal!important;overflow-wrap:anywhere}
