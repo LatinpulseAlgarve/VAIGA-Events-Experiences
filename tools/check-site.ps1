@@ -58,7 +58,7 @@ else {
         foreach ($p in $pages) {
             foreach ($mode in '', '?preview=1') {
                 if ($p.Name -eq '404.html' -and $mode) { continue }
-                if ($p.Name -eq 'categories.html') { continue }   # only redirects to experiences.html (brand renewal 2026-12)
+                if ($p.Name -eq 'categories.html') { continue }   # only redirects to concepts.html (brand renewal 2026-12)
                 $h = [IO.File]::ReadAllText($p.FullName)
                 $h = $h.Replace('<head>', '<head>' + $trap).Replace('</body>', $report + '</body>')
                 # test copy only: allow the two injected check scripts; all other CSP rules stay active
@@ -75,7 +75,7 @@ else {
                 $kv = @{}; foreach ($x in $res.Split('|')) { $k, $v = $x.Split('=', 2); $kv[$k] = $v }
                 if ($kv.err) { $fail += "$($p.Name)$mode`: JavaScript error: $($kv.err)" }
                 if ($socialWanted -and [int]$kv.social -lt 1) { $fail += "$($p.Name)$mode`: footer social not rendered" }
-                if ($p.Name -eq 'experiences.html' -and [int]$kv.cats -lt $catCount) { $fail += "$($p.Name)$mode`: concepts not rendered ($($kv.cats) of $catCount)" }
+                if ($p.Name -eq 'concepts.html' -and [int]$kv.cats -lt $catCount) { $fail += "$($p.Name)$mode`: concepts not rendered ($($kv.cats) of $catCount)" }
                 if ([IO.File]::ReadAllText($p.FullName).Contains(' data-events') -and [int]$kv.events + [int]$kv.empty -lt 1) { $fail += "$($p.Name)$mode`: events list not rendered" }
                 if ($p.Name -eq 'event.html' -and $mode -and [int]$kv.detail -lt 1) { $fail += 'event.html?preview: detail not rendered' }
                 Write-Host ("  {0,-16} {1,-11} {2}" -f $p.Name, $(if ($mode) { 'preview' } else { 'normal' }), $res)

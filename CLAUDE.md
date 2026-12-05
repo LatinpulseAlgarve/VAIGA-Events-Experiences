@@ -1,5 +1,12 @@
 # VAIGA – Events & Experiences (projectafspraken)
 
+## REDACTIONEEL ONTWERP 2026-12-05 (branch `redactioneel-ontwerp`) - gaat voor alles hieronder over home, experiences, partners, about en contact
+- Live op verzoek van de gebruiker. index, experiences, music-arena (met Anywhere eronder), partners, about en contact gebruiken `assets/editorial/` (editorial.css, copy.js, editorial.js; fonts Syne, Fraunces, Schibsted Grotesk, OFL). Teksten staan in `copy.js` als [EN, PT, ES, NL]; de Engelse tekst staat ook in de HTML. Dezelfde taalkeuze (`vaiga-lang`) als de andere pagina's.
+- De oude conceptenpagina is `concepts.html` (categories.html verwijst daarheen). events, event, plan, community, live en juridisch houden de vorige stijl.
+- Contactformulier: zelfde `contact.js` + Turnstile + Worker; `helpers.js` levert `window.VAIGA.esc`.
+- Foto's in `assets/editorial/img/`. `stand-shoe` en `stand-jewellery` dragen een AI-bewerkingskenmerk (eigenaar: eigen foto's); de vergroting toont het originele bestand met kenmerk. De Faro-muurfoto is bewust weggelaten tot de herkomst bevestigd is.
+- Open: PT/ES/NL laten nalezen, 25 april bevestigen, toestemming dame op standfoto en merk Divalicious Musthaves, Music Arena-proef met echte mensen.
+
 ## VERNIEUWING 2026-12 (branch `website-vernieuwing`) – dit gaat voor alles hieronder wat over de oude donkere huisstijl gaat
 - **Huisstijl (identity v2, besluit gebruiker 2026-12-04: Bold Editorial + Mediterranean Creative):** diep navy #0A2A47 (koppen, randen, donkere vlakken), zand #F8F1E4 / #F1E5D1 (achtergronden, geen lichtblauw meer), VAIGA-groen #70B52C (acties en één markeerstift per scherm), zonnig geel #F4BE2C (kleine accenten, datumblokken, sticker), terracotta #C0572B (alleen kleine labels). Vierkante hoeken, dikke navy randen (3px), harde schaduw bij hover; geen gradients, geen confetti. Alle stijl staat in `assets/css/brand.css` (laag "identity v2" onderaan wint van de eerste laag). Het logo blijft het originele groen-navy logo (`logo-brand*.svg`; voor donker `logo-brand-reversed.svg`; volledig pakket in `DocumentsVAIGA-logo`).
 - **Lettertypes:** Space Grotesk (koppen) en Sora (lopende tekst), zelf gehost in `assets/fonts/` (SIL Open Font License; gekozen door de gebruiker 2026-12-04, Manrope/DM Sans/Rubik zijn vervangen en uit de map verwijderd). Nooit van Google-servers laden.
