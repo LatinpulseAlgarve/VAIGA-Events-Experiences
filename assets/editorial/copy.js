@@ -63,10 +63,6 @@ const JOURNAL = [
     ["Across a border, with a rhythm of its own.", "Do outro lado da fronteira, com um ritmo próprio.", "Al otro lado de la frontera, con ritmo propio.", "Over de grens, met een eigen ritme."],
     ["We are still looking for the place that tells it.", "Ainda procuramos o lugar que a conte.", "Aún buscamos el lugar que la cuente.", "We zoeken nog de plek die het verhaal vertelt."],
     ["Open. Suggestions are very welcome.", "Em aberto. Sugestões são muito bem-vindas.", "Abierto. Se agradecen sugerencias.", "Nog open. Suggesties zijn welkom."]] },
-  { s: "exploring", n: ["The Algarve", "O Algarve", "El Algarve", "De Algarve"], a: [
-    ["Familiar ground with corners still unread.", "Terreno conhecido com cantos por ler.", "Terreno conocido con rincones por leer.", "Bekend terrein met ongelezen hoeken."],
-    ["One starting point, not a border.", "Um ponto de partida, não uma fronteira.", "Un punto de partida, no una frontera.", "Een vertrekpunt, geen grens."],
-    ["Inland, coast or old town: we are looking.", "Interior, costa ou centro histórico: estamos à procura.", "Interior, costa o casco antiguo: estamos buscando.", "Binnenland, kust of oude kern: we kijken rond."]] },
   { s: "imagined", n: ["The old factory", "A velha fábrica", "La vieja fábrica", "De oude fabriek"], a: [
     ["High windows, rough floors, a long echo.", "Janelas altas, chão áspero, um longo eco.", "Ventanales altos, suelo áspero, un largo eco.", "Hoge ramen, ruwe vloeren, een lange echo."],
     ["Whoever worked there knows it. We want to hear it.", "Quem lá trabalhou conhece-a. Queremos ouvir.", "Quien trabajó allí la conoce. Queremos oírlo.", "Wie er werkte kent het. Dat willen we horen."],
