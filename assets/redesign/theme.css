@@ -418,3 +418,5 @@ main h2 .one,main h2 .d.one{white-space:normal!important;overflow-wrap:anywhere}
 .line i,.needle i{align-self:center;font-size:1.1em}
 .small-link{text-decoration-thickness:2px;text-underline-offset:.25em}
 @media(max-width:599px){.line,.needle,.small-link,.tip{display:flex!important;justify-content:center;width:fit-content;margin-inline:auto}}
+.k-body form,.k-body>div{max-width:720px}
+.legal-doc{overflow-x:auto}.legal-doc table{min-width:560px}
