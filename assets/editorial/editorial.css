@@ -646,3 +646,37 @@ footer{padding-bottom:140px}
   .intro p{margin-left:auto;margin-right:auto}
 }
 @media(max-width:599px){footer.label{flex-direction:column;align-items:center;justify-content:center;gap:6px}}
+
+
+/* ---------- phone and tablet (below 900px): matching buttons, Anywhere order, centred test banner ---------- */
+@media(max-width:899px){
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:center}
+  .filters button{width:100%;text-align:center;padding:12px 8px}
+  .chips{justify-content:center}
+  .chips button{text-align:center}
+  .n-head{display:grid;justify-items:center;text-align:center}
+  .n-head>div{display:contents}
+  .n-head h2{order:1}
+  .n-head figure{order:2;width:100%;margin:20px 0 0}
+  .n-head>div>p,.n-head>p{order:3;margin:26px auto 0;text-align:center}
+  .m-test.pad{justify-content:center;text-align:center}
+  .m-test>div{justify-items:center;text-align:center}
+  .m-test .line,main .line{justify-content:center;text-align:center}
+  .m-test a.line{margin-left:auto;margin-right:auto}
+}
+
+
+/* ---------- phone and tablet (below 900px): journal blocks centred, filter buttons never overflow ---------- */
+@media(max-width:899px){
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters button{min-width:0;padding:12px 6px;font-size:clamp(.66rem,3.1vw,.82rem);letter-spacing:0;overflow-wrap:anywhere}
+  .legend{margin-left:auto;margin-right:auto;text-align:center}
+  .entry>button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px}
+  .entry .no{grid-row:auto;align-self:center}
+  .entry .name{text-align:center}
+  .entry>button:hover .name{translate:none}
+  .stamp{justify-self:center;margin-top:4px}
+  .spread{justify-items:center;text-align:center}
+  .spread dl{justify-items:center;text-align:center}
+  .spread dd{margin-left:auto;margin-right:auto;text-align:center}
+}
