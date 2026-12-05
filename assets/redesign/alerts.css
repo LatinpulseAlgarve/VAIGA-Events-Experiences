@@ -1,0 +1,10 @@
+/* Sign-up box "new event flyers" (index, dark green end block) */
+.alerts{display:grid;gap:12px;max-width:440px;margin-top:14px}
+.alerts>label:first-child{font-family:"Young Serif",serif;font-size:1.25rem}
+.alerts input[type=email]{font:inherit;padding:13px 16px;border-radius:999px;border:2px solid #F3EBDD;background:#F3EBDD;color:#1F3D38;width:100%;box-sizing:border-box}
+.alerts-cb{display:flex;gap:12px;align-items:center;cursor:pointer}
+.alerts-cb input{width:22px;height:22px;flex:none}
+.alerts-st{min-height:1.4em;margin:0;font-size:.95rem}
+.alerts-st.bad{color:#F2B7A3}
+.alerts .go{justify-self:start;cursor:pointer;border:0}
+@media(max-width:600px){.alerts{margin-inline:auto;text-align:center}.alerts>label:first-child{text-align:center!important}.alerts-cb{justify-content:center}.alerts .go{justify-self:center}}
