@@ -355,7 +355,6 @@ footer{background:var(--navy);color:var(--sand);padding:26px var(--pad) 40px;dis
 .ribbon>div{display:flex;gap:0;width:max-content;translate:none;animation:run 48s linear infinite}
 .ribbon .half{display:flex;gap:30px;align-items:baseline;padding-right:30px}
 @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media all{.ribbon>div{width:auto}.ribbon .half{flex-wrap:wrap;white-space:normal}.ribbon .half+.half{display:none}}
 
 /* the sentence: small photographs, never cut */
 .say{line-height:1.6}
@@ -762,4 +761,4 @@ main figure::after,.c-photo::after{content:"";position:absolute;inset:0;pointer-
 .portrait video{display:block;width:100%;max-width:320px;aspect-ratio:9/16;max-height:75vh;object-fit:cover;border:10px solid var(--sand);background:#000}
 .portrait{margin-inline:auto}
 .portrait{align-self:start}.portrait::after{display:none}
-@media all{.ribbon .half{justify-content:center;text-align:center;padding-inline:var(--pad,20px)}.ribbon>div{width:100%}}
+.ribbon>div{animation:run 48s linear infinite!important}
