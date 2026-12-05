@@ -14,6 +14,9 @@ if ($catCount -lt 1) { $catCount = 1 }
 $domain = (Get-Content (Join-Path $root 'CNAME') -Raw).Trim()
 if ($domain -notin 'demo.vaiga.eu', 'vaiga.eu') { $fail += "CNAME is '$domain' (expected demo.vaiga.eu or vaiga.eu)" }
 
+# social icons only appear when a channel is filled in config.js, or when empty ones are shown as "coming soon"
+$socialWanted = [IO.File]::ReadAllText((Join-Path $root 'assets\js\config.js')) -match '(?m)^\s*(socialSoon:\s*true|(instagram|facebook|tiktok|youtube):\s*"[^"]+")'
+
 # 1. static checks
 foreach ($p in $pages) {
     $h = [IO.File]::ReadAllText($p.FullName)
@@ -71,7 +74,7 @@ else {
                 if (-not $res) { $fail += "$($p.Name)$mode`: page did not finish rendering"; continue }
                 $kv = @{}; foreach ($x in $res.Split('|')) { $k, $v = $x.Split('=', 2); $kv[$k] = $v }
                 if ($kv.err) { $fail += "$($p.Name)$mode`: JavaScript error: $($kv.err)" }
-                if ([int]$kv.social -lt 1) { $fail += "$($p.Name)$mode`: footer social not rendered" }
+                if ($socialWanted -and [int]$kv.social -lt 1) { $fail += "$($p.Name)$mode`: footer social not rendered" }
                 if ($p.Name -eq 'experiences.html' -and [int]$kv.cats -lt $catCount) { $fail += "$($p.Name)$mode`: concepts not rendered ($($kv.cats) of $catCount)" }
                 if ([IO.File]::ReadAllText($p.FullName).Contains(' data-events') -and [int]$kv.events + [int]$kv.empty -lt 1) { $fail += "$($p.Name)$mode`: events list not rendered" }
                 if ($p.Name -eq 'event.html' -and $mode -and [int]$kv.detail -lt 1) { $fail += 'event.html?preview: detail not rendered' }

@@ -36,6 +36,7 @@ window.VAIGA_CONFIG = {
   turnstileSiteKey: "0x4AAAAAAGHanVHArxDxXnK8",
 
   /* Social media – empty ones are not shown */
+  socialSoon: false,    // true = show empty channels again as "coming soon" buttons (hidden for now, 2026-12-05)
   social: {
     instagram: "",
     facebook: "",
