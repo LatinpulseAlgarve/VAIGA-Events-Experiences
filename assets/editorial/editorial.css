@@ -688,3 +688,30 @@ footer{padding-bottom:140px}
 /* no hover pictures in the menu */
 .menu-pic{display:none!important}
 @media(min-width:1000px){.menu-body{grid-template-columns:minmax(0,1fr)}}
+
+
+/* ================= black theme =================
+   The page is black, text is cream. Variables keep their names but now hold the dark-theme values:
+   --navy = ink (cream), --sand = page (black), --sand2 = slightly lifted black. */
+:root{--navy:#F8F1E4;--sand:#0B0B0C;--sand2:#141416;--terra:#E2703F;--terra-ink:#F08A5D;--panel:#1A1A1D}
+body{background:var(--sand);color:var(--navy)}
+/* darker-grey panels (were navy): same layout, light text */
+.go.dark,.menu,.ribbon,.manifest,.quiet,.stage,.end,footer,.bar,.p-end,.n-how,.m-body,.m-play,.m-own,.a-words,.legal-doc th,#vc-app .vc-hero,.fab a,.fab button{--navy:var(--panel);--sand:#F8F1E4}
+.menu,footer,.ribbon{--navy:#000}
+footer{border-top:1px solid rgba(248,241,228,.2)}
+.fab a,.fab button{--navy:#000;border-color:rgba(248,241,228,.6)}
+/* coloured blocks (green / yellow) keep dark text */
+.go,.proto,.found .stamp,.exploring .stamp,.together,.bar:hover,.stamp-cta,.pending,.k-body .sent,.fab a:hover,.fab button:hover,.m-next,.m-how,.a-go,.ev-date,.ev-flag,.msg,.placeholder-note,.facts .i,.vc-feat .ico,.btn,#vc-app .vc-demo,#vc-app .vc-badge,#vc-app .vc-av0,.ev-chip:hover,.ev-month:hover,.ev-dd summary:hover,.legal-doc a:hover,.skip:focus,#vc-app .vc-face-btn:hover{--navy:#0B0B0C;--sand:#F8F1E4}
+.go.dark{--navy:#000;--sand:#F8F1E4}
+.n-head h2 .d.green,.m-head h1 .green,.a-head h1 .green{color:var(--green)}
+/* photo fades */
+.shot::after{background:linear-gradient(#0B0B0C 0,rgba(11,11,12,.88) 17%,rgba(11,11,12,.5) 30%,rgba(11,11,12,0) 44%,rgba(11,11,12,0) 62%,rgba(11,11,12,.9) 90%,#0B0B0C 100%)}
+.l1,.l2{text-shadow:none}
+.a-words .e,.p-end,.end{--navy:var(--panel)}
+[style*="-webkit-text-stroke"],.resident .d{-webkit-text-stroke-color:rgba(248,241,228,.35)}
+::selection{background:var(--yellow);color:#0B0B0C}
+.p-res,.sleeve,.dj-teaser{background:#000;--navy:#F8F1E4;--sand:#F8F1E4}
+.dj-teaser blockquote,.dj-teaser h2 .d,.sleeve,.p-res{color:#F8F1E4}
+.go:not(.dark),.proto,.found .stamp,.exploring .stamp,.together,.bar:hover,.stamp-cta,.pending,.k-body .sent,.m-next,.m-how,.a-go,.ev-date,.ev-flag,.msg,.placeholder-note,.facts .i,.vc-feat .ico,.btn,#vc-app .vc-demo,#vc-app .vc-badge,#vc-app .vc-av0,.ev-chip:hover,.ev-month:hover,.ev-dd summary:hover,.skip:focus{color:#0B0B0C}
+.together .e,.m-how .e,.a-go .e{color:#0B0B0C}
+.m-test.pad{background:#8A3A18;color:#fff}
