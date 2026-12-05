@@ -202,7 +202,7 @@ footer{background:var(--navy);color:var(--sand);padding:26px var(--pad) 40px;dis
 .word b{display:inline-block;translate:0 108%;transition:translate .85s var(--ease);transition-delay:calc(var(--i)*22ms)}
 .in .word b{translate:0 0}
 .rev{opacity:0;translate:0 34px;transition:opacity .9s var(--ease),translate .9s var(--ease)}.rev.in{opacity:1;translate:0}
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rev{opacity:1;translate:none}.word b,.menu li a{translate:none!important}.say .w:not(.on){opacity:1}.swoosh path{stroke-dashoffset:0}}
+@media all{*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rev{opacity:1;translate:none}.word b,.menu li a{translate:none!important}.say .w:not(.on){opacity:1}.swoosh path{stroke-dashoffset:0}}
 
 /* ---------- version 3: partners, resident ---------- */
 .view h1 .d{display:block;font-size:clamp(2.1rem,6.6vw,6.8rem)}
@@ -301,7 +301,7 @@ footer{background:var(--navy);color:var(--sand);padding:26px var(--pad) 40px;dis
 .dj-teaser blockquote{font:italic 300 clamp(1.2rem,1.9vw,1.75rem)/1.35 var(--e);max-width:22em}
 .dj-teaser small{font-size:.72rem;opacity:.75}
 @media(min-width:900px){.dj-teaser{grid-template-columns:5fr 7fr}.dj-teaser figure{min-height:660px}}
-@media(prefers-reduced-motion:reduce){.disc{animation:none!important}.way-c h2 .e{background-size:100% .09em}}
+@media all{.disc{animation:none!important}.way-c h2 .e{background-size:100% .09em}}
 .pad.way-a h2 .d,.pad.way-b h2 .d,.way-c .pad h2 .d{font-size:clamp(2rem,5.6vw,5.8rem)}
 .p-end h2 .d{max-width:14em}
 .line{text-decoration:none}.line span{text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:5px;text-underline-offset:10px}
@@ -355,7 +355,7 @@ footer{background:var(--navy);color:var(--sand);padding:26px var(--pad) 40px;dis
 .ribbon>div{display:flex;gap:0;width:max-content;translate:none;animation:run 48s linear infinite}
 .ribbon .half{display:flex;gap:30px;align-items:baseline;padding-right:30px}
 @keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.ribbon>div{width:auto}.ribbon .half{flex-wrap:wrap;white-space:normal}.ribbon .half+.half{display:none}}
+@media all{.ribbon>div{width:auto}.ribbon .half{flex-wrap:wrap;white-space:normal}.ribbon .half+.half{display:none}}
 
 /* the sentence: small photographs, never cut */
 .say{line-height:1.6}
@@ -762,3 +762,4 @@ main figure::after,.c-photo::after{content:"";position:absolute;inset:0;pointer-
 .portrait video{display:block;width:100%;max-width:320px;aspect-ratio:9/16;max-height:75vh;object-fit:cover;border:10px solid var(--sand);background:#000}
 .portrait{margin-inline:auto}
 .portrait{align-self:start}.portrait::after{display:none}
+@media all{.ribbon .half{justify-content:center;text-align:center;padding-inline:var(--pad,20px)}.ribbon>div{width:100%}}

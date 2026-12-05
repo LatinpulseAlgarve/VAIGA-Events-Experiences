@@ -4,7 +4,7 @@
   var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var img = function (src) { var i = new Image(); i.src = src; i.alt = ""; return i; };
-  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calm = true; // motion off site-wide (owner request 2026-12-05); only the video moves
   var CODES = ["en", "pt", "es", "nl"], lang = 0, filter = "all", openEntry = 0, picked = ["architecture", "music"];
   var KEYS = ["music", "food", "culture", "art", "nature", "play", "architecture", "history"];
   var PHOTO = { music: "assets/editorial/img/crate.jpg", food: "assets/img/photos/food-octopus.jpg", culture: "assets/editorial/img/cultuur.jpg", architecture: "assets/editorial/img/architectuur.jpg", art: "assets/img/photos/dancers-bw.jpg", play: "assets/img/photos/halloween-party.jpg", nature: "assets/editorial/img/nature.jpg", history: "assets/editorial/img/obidos.jpg" };
@@ -159,7 +159,7 @@
     var items = [["Porto", T.rb1], [T.rbS[lang], T.rb2], [ING_ALGARVE[lang], T.rb3]]; box.textContent = "";
     for (var half = 0; half < 2; half++) {
       var part = el("span", "half");
-      for (var r = 0; r < 2; r++) items.forEach(function (it) { part.appendChild(el("span", "", it[0])); part.appendChild(el("em", "", it[1][lang])); });
+      for (var r = 0; r < (calm ? 1 : 2); r++) items.forEach(function (it) { part.appendChild(el("span", "", it[0])); part.appendChild(el("em", "", it[1][lang])); });
       box.appendChild(part);
     }
   }
