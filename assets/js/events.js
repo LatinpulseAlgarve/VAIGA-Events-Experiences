@@ -5,7 +5,7 @@
   if (!V) return;
   var esc = V.esc, $ = V.$, $$ = V.$$;
   var today = new Date(); today.setHours(0, 0, 0, 0);
-  var STATUS = { "on-sale": "Tickets on sale", "coming-soon": "Tickets soon", "sold-out": "Sold out", "cancelled": "Cancelled" };
+  var STATUS = { "on-sale": "Tickets on sale", "coming-soon": "Tickets soon", "sold-out": "Sold out", "cancelled": "Cancelled", "provisional": "Provisional date" };
 
   function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
   function longDate(d) { return d ? d.toLocaleDateString(window.VAIGA_LOCALE || "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : '<span class="placeholder-note">[Date]</span>'; }
@@ -41,7 +41,7 @@
     var time = e.start ? esc(e.start) + (e.end ? " – " + esc(e.end) : "") : "";
     return '<a class="ev-card reveal" href="' + link(e) + '"><div class="ev-poster">' + media(e, cat).replace(' loading="lazy"', '') + '</div><div class="ev-body">' + date +
       (cat ? '<span class="ev-tag">' + esc(cat.name) + "</span>" : "") + "<h3>" + esc(e.title) + "</h3>" +
-      '<p class="where">' + esc(where) + (time ? " · " + time : "") + "</p>" + (n > 1 ? '<p class="more">More dates available</p>' : "") +
+      '<p class="where">' + esc(where) + (time ? " · " + time : "") + "</p>" + (e.status === "provisional" ? '<p class="where"><b>' + STATUS.provisional + "</b></p>" : "") + (n > 1 ? '<p class="more">More dates available</p>' : "") +
       '<span class="ev-cta arrow">More information </span></div></a>';
   }
   /* "new dates are coming soon" (decision 2026-11-18): no e-mail and no "Get in touch" button; social media row under
@@ -49,7 +49,7 @@
      "Stay in the loop" block at the bottom of the homepage was removed (2026-11-18) */
   function empty(catName, home) {
     return '<div class="empty reveal"><span class="eyebrow">Stay tuned</span><h3>' + (catName ? "New " + esc(catName) + " dates coming soon" : "New dates are coming soon") +
-      '</h3><p class="lead" style="margin-inline:auto">We are preparing the next VAIGA events. Follow us on social media to be the first to know.</p>' +
+      '</h3><p class="lead" style="margin-inline:auto">We are preparing the next VAIGA events.</p>' +
       '<div data-social="social-only" class="social" style="justify-content:center;margin:18px 0"></div>' +
       (home ? '<div class="btn-row" style="justify-content:center"><a class="btn gold arrow" href="events.html">See upcoming events </a></div>' : "") + "</div>";
   }
@@ -136,7 +136,7 @@
   });
   function fillSocial(root) {
     // the empty state contains a social box: render it with the same buttons as everywhere else (main.js)
-    $$("[data-social]", root).forEach(function (b) { b.innerHTML = V.socialHtml ? V.socialHtml(b) : ""; });
+    $$("[data-social]", root).forEach(function (b) { b.innerHTML = V.socialHtml ? V.socialHtml(b) : ""; b.hidden = !b.innerHTML; });
   }
 
   /* ---------- event detail page ---------- */

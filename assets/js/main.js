@@ -88,14 +88,18 @@
       if (k === "whatsapp") return;
       var svg = ico(ICONS[k]);
       if (soc[k]) h += '<a href="' + esc(soc[k]) + '" target="_blank" rel="noopener" aria-label="VAIGA on ' + LABEL[k] + '">' + svg + "</a>";
-      else { soon++; h += '<button type="button" class="soon" data-soon="' + LABEL[k] + '" aria-label="VAIGA on ' + LABEL[k] + ' – coming soon">' + svg + "</button>"; }
+      else if (C.socialSoon) { soon++; h += '<button type="button" class="soon" data-soon="' + LABEL[k] + '" aria-label="VAIGA on ' + LABEL[k] + ' – coming soon">' + svg + "</button>"; }
     });
     if (mode !== "no-whatsapp" && mode !== "social-only") h += contactBtn("whatsapp");
     if (mode !== "social-only") h += contactBtn("mail");
     return h + (soon ? '<p class="social-soon" aria-live="polite">Our social media channels will be activated soon.</p>' : "");
   }
   window.VAIGA.socialHtml = socialHtml;
-  $$("[data-social]").forEach(function (box) { box.innerHTML = socialHtml(box); });
+  $$("[data-social]").forEach(function (box) {
+    box.innerHTML = socialHtml(box);
+    box.hidden = !box.innerHTML;
+    var head = box.previousElementSibling; if (head && head.tagName === "H3") head.hidden = box.hidden;   // "Follow us"
+  });
   $$("[data-contact-buttons]").forEach(function (box) { box.innerHTML = contactBtn("whatsapp") + contactBtn("mail") + contactBtn("location"); });
 
   /* ---------- e-mail button: a small menu, so it also works without a mail program ----------

@@ -4,6 +4,8 @@
    - "{x}" = variable part; it is translated on its own when it is a known text.
    - A text without a translation simply stays English. The slogan "Let's go. Let's celebrate." stays English (brand). */
 window.VAIGA_TRANSLATIONS = {
+  "Provisional date": ["Data sujeita a confirmação", "Fecha pendiente de confirmación", "Datum onder voorbehoud"],
+  "We are preparing the next VAIGA events.": ["Estamos a preparar os próximos eventos VAIGA.", "Estamos preparando los próximos eventos de VAIGA.", "We bereiden de volgende VAIGA-events voor."],
   /* ---------- live page ---------- */
   "Live": ["Em direto","En directo","Live"],
   "Live from home – VAIGA Events & Experiences": ["Em direto a partir de casa – VAIGA Events & Experiences","En directo desde casa – VAIGA Events & Experiences","Live vanuit huis – VAIGA Events & Experiences"],
