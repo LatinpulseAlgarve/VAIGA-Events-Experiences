@@ -318,3 +318,12 @@ main .quiet p,main .end p,main .p-end p{max-width:34em}
 .exp3 a.card h3{margin:0 0 12px!important;font-size:clamp(1.4rem,2.1vw,1.9rem);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:6px;transition:text-decoration-color .2s!important}
 .exp3 a.card:hover h3{text-decoration-color:var(--gold)}
 .exp3 a.card p{margin:0!important;max-width:34ch}
+
+/* v10: readable footer */
+footer.label{font:500 1.05rem/1.5 var(--b);letter-spacing:0;text-transform:none;padding:calc(var(--roll) + 30px) var(--pad) 56px;gap:10px 40px;align-items:baseline}
+footer.label span{font:inherit;letter-spacing:0;text-transform:none;color:var(--cream)}
+footer.label span:first-child{font:800 1.35rem/1.2 var(--d);letter-spacing:.02em}
+footer.label span:last-child{font-weight:700}
+@media(max-width:599px){footer.label{padding-bottom:96px;font-size:1.05rem}}
+@media(min-width:600px){footer.label{padding-right:calc(var(--pad) + 76px)}}
+.two label,form label{font-family:var(--b)!important;font-style:normal!important}
