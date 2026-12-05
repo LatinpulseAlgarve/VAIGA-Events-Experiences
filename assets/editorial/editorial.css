@@ -683,3 +683,4 @@ footer{padding-bottom:140px}
 
 /* Music Arena "Anywhere" block without a photograph */
 @media(min-width:900px){.n-head:not(:has(figure)){grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){.a-head:not(:has(figure)){grid-template-columns:minmax(0,1fr)}}
