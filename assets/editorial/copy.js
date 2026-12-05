@@ -54,8 +54,7 @@ const SAY = [
 const JOURNAL = [
   { s: "found", n: ["Muralhas de Faro"], a: [
     ["City walls are not where you expect to dance.", "Muralhas não são onde se espera dançar.", "Una muralla no es donde uno espera bailar.", "Stadsmuren zijn niet waar je verwacht te dansen."],
-    ["Still to be written, with people who know it.", "Ainda por escrever, com quem o conhece.", "Aún por escribir, con quienes lo conocen.", "Nog te schrijven, samen met mensen die het kennen."],
-    ["VAIGA Latinova – Ritmos do Mundo, 25 April 2027 (provisional).", "VAIGA Latinova – Ritmos do Mundo, 25 de abril de 2027 (data provisória).", "VAIGA Latinova – Ritmos do Mundo, 25 de abril de 2027 (fecha provisional).", "VAIGA Latinova – Ritmos do Mundo, 25 april 2027 (onder voorbehoud)."]] },
+    ["Still to be written, with people who know it.", "Ainda por escrever, com quem o conhece.", "Aún por escribir, con quienes lo conocen.", "Nog te schrijven, samen met mensen die het kennen."]] },
   { s: "exploring", n: ["Porto"], a: [
     ["A city we want to read street by street.", "Uma cidade que queremos ler rua a rua.", "Una ciudad que queremos leer calle a calle.", "Een stad die we straat voor straat willen lezen."],
     ["We are still looking for the place that tells it.", "Ainda procuramos o lugar que a conte.", "Aún buscamos el lugar que la cuente.", "We zoeken nog de plek die het verhaal vertelt."],
