@@ -205,7 +205,7 @@
     box.innerHTML = CATS.map(function (c, i) {
       var cImg = c.photoReal === false ? "" : c.image;
       if (!full) {
-        return '<a class="card cat reveal' + (cImg ? ' has-photo' : '') + '" style="--cat-bg:' + c.bg + '" href="experiences.html#' + c.id + '">' + (cImg ? '<img class="cat-photo" src="' + esc(cImg) + '" alt="" loading="lazy" decoding="async" width="1000" height="1000">' : '') + '<span class="ico">' + window.VAIGA.icon(c) + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.short) + '</p><span class="go arrow">Discover </span></a>';
+        return '<a class="card cat reveal' + (cImg ? ' has-photo' : '') + '" style="--cat-bg:' + c.bg + '" href="concepts.html#' + c.id + '">' + (cImg ? '<img class="cat-photo" src="' + esc(cImg) + '" alt="" loading="lazy" decoding="async" width="1000" height="1000">' : '') + '<span class="ico">' + window.VAIGA.icon(c) + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.short) + '</p><span class="go arrow">Discover </span></a>';
       }
       var p = c.partner, purl = p && c.concept === "latinpulse" ? C.latinpulseUrl : "";
       var long = esc(c.long);
