@@ -100,7 +100,7 @@ main figure img,.c-photo img,.poster img{border-radius:12px}
 @media(min-width:960px){.hero3 .in{grid-template-columns:1.05fr .95fr}}
 .hero3 h1{font:800 clamp(2.3rem,5.6vw,4.7rem)/1.04 var(--d);color:var(--grn);letter-spacing:-.015em;margin:0}
 .hero3 .kick{margin:0 0 18px;color:var(--gold-lt)}
-.hero3 .promise{font:600 clamp(1.05rem,1.5vw,1.25rem)/1.4 var(--b);color:var(--cream);margin:22px 0 0;padding-left:16px;border-left:4px solid var(--gold)}
+.hero3 .promise{border:0!important;padding:0!important;font:600 clamp(1.05rem,1.5vw,1.25rem)/1.4 var(--b);color:var(--cream);margin:22px 0 0;padding-left:16px;border-left:4px solid var(--gold)}
 .hero3 .lead{max-width:34em;margin-top:20px;font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55;color:var(--cream)}
 .hero3 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .hero3 figure{margin:0 14px 14px 0;border-radius:14px;aspect-ratio:4/5;background:var(--grn2);rotate:1.8deg;box-shadow:14px 14px 0 var(--gold);transition:rotate .7s var(--ease)}
@@ -199,7 +199,6 @@ main section:not(:first-of-type):not(.quiet){padding-top:calc(var(--roll) + clam
 section.quiet,.hero3{position:relative;z-index:0}
 footer.label{border-radius:var(--roll) var(--roll) 0 0}
 /* citrus = small brand signal */
-.label::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--gold);margin-right:.6em;vertical-align:.05em}
 footer.label::before,.hero3 .kick::before{display:none}
 .menu .label::before,.ribbon .label::before,.m-test .label::before,.a-go .label::before{display:none}
 .swoosh path{stroke:var(--gold)}
@@ -224,3 +223,61 @@ a:not(.go):not(.btn):not(.card):not(.bar):hover{text-decoration-color:var(--gold
 @media(max-width:380px){.next .dates li{grid-template-columns:auto 1fr}.next .dates .day{width:3.2rem;font-size:1.4rem}}
 .end legend,.end label,legend{font-family:var(--b)}
 .m-test+section{margin-top:0!important;border-radius:0!important;padding-top:clamp(40px,6vw,88px)!important}
+
+/* ================= v7 (2026-12-05): raw, lived-in, less designed ================= */
+html,body{overflow-x:clip}
+/* type: Syne only for the main line; everything else in Manrope; no giant letters on every section */
+main h2 .d,main h2.d,.end h2 .d,.p-end h2 .d{font-size:clamp(1.9rem,3.8vw,3.2rem)!important;line-height:1.1;letter-spacing:-.01em}
+main h2 .e,main .e.sub,.sleeve h2 .e{font-family:var(--b)!important;font-weight:600!important;letter-spacing:0;font-size:clamp(1.3rem,2.2vw,1.9rem)!important;line-height:1.25}
+.a-head h1,.m-head h1,.p-hero h1,.k-head h1,.n-head h1{font-size:clamp(2.3rem,5vw,4.2rem)!important;line-height:1.08}
+.a-head h1 *,.m-head h1 *,.p-hero h1 *,.k-head h1 *,.n-head h1 *{font-size:inherit!important}
+.sleeve h2.resident .d,.pad .resident .d{font-size:clamp(2.2rem,5vw,4.2rem)!important}
+h3,.exp3 a.card h3,.m-play li h3,.way-a h3,.way-b h3,.way-c h3{font-family:var(--b);font-weight:800;letter-spacing:-.005em}
+.entry .name{font-family:var(--b)!important;font-weight:800!important;font-size:clamp(1.3rem,2.6vw,2.2rem)!important;letter-spacing:.01em}
+main p:not(.label):not(.pending):not(.kick):not(.sub),main dd{font-size:clamp(1.02rem,1.1vw,1.15rem);line-height:1.65}
+main .lead{font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.65}
+/* fewer rounded corners */
+.go,.btn,.lang-btn,.menu-btn,.stamp-cta,.bar{border-radius:5px}
+.fab a,.fab button{border-radius:6px}
+main figure img,.c-photo img,.poster img,.hero3 figure,.hero3 figure img,.stand figure,.retro-head img,.next .poster,.next .retro-head img{border-radius:3px}
+.next .dates li{border-radius:3px}.next .dates .day{border-radius:3px;width:auto;aspect-ratio:auto;min-width:2.6em;padding:.15em .3em;place-items:center}
+.lang ul{border-radius:6px}.m-own{border-radius:0}
+input,textarea,select{border-radius:5px!important}
+/* slanted, not rounded, transitions */
+:root{--roll:clamp(22px,4vw,56px)}
+main section:not(:first-of-type):not(.quiet),footer.label{border-radius:0;clip-path:polygon(0 var(--roll),100% 0,100% 100%,0 100%)}
+main section:not(:first-of-type):not(.quiet):nth-of-type(even){clip-path:polygon(0 0,100% var(--roll),100% 100%,0 100%)}
+.ribbon-clip+section,.m-test+section,.quiet+section{clip-path:none!important}
+footer.label{clip-path:polygon(0 var(--roll),100% 0,100% 100%,0 100%)}
+/* photos: a little crooked, straight on hover / tap */
+main figure:not(.crate),.poster,.c-photo{transition:rotate .5s var(--ease)!important}
+main figure:nth-of-type(odd):not(.crate),.c-photo:nth-of-type(odd){rotate:-1.1deg}
+main figure:nth-of-type(even):not(.crate),.c-photo:nth-of-type(even){rotate:.9deg}
+.hero3 figure{rotate:1.8deg}.quiet figure,.quiet img{rotate:none}
+main figure:hover,main figure:focus-within,main figure:active,.poster:hover,.c-photo:hover,.hero3 figure:hover,.stand figure:hover{rotate:0deg!important}
+.stand figure{box-shadow:none}
+/* experiences: one large photo, two lighter rows — not three identical cards */
+.exp3 .grid{grid-template-columns:1fr;gap:clamp(24px,3vw,44px) clamp(24px,4vw,64px)}
+@media(min-width:860px){.exp3 .grid{grid-template-columns:7fr 5fr;grid-template-rows:auto auto;align-items:start}.exp3 a.card:nth-child(1){grid-row:1/3}}
+.exp3 a.card{background:none!important;box-shadow:none!important;border-radius:0;padding:0;rotate:none!important;overflow:visible;gap:8px}
+.exp3 a.card:hover{box-shadow:none!important}
+.exp3 a.card h3,.exp3 a.card p,.exp3 a.card span.more{margin-inline:0}
+.exp3 a.card img{border-radius:3px;aspect-ratio:4/3;transition:rotate .5s var(--ease)!important}
+.exp3 a.card:nth-child(1) img{aspect-ratio:4/5;rotate:-1.2deg}
+.exp3 a.card:nth-child(2) img{rotate:1deg}.exp3 a.card:nth-child(3) img{rotate:-.8deg}
+.exp3 a.card:hover img{rotate:0deg}
+@media(min-width:860px){.exp3 a.card:nth-child(n+2){grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:22px;align-items:start}.exp3 a.card:nth-child(n+2) img{grid-row:1/5}.exp3 a.card:nth-child(n+2) h3{margin-top:0}}
+.exp3 a.card h3{font-size:clamp(1.3rem,2vw,1.7rem)}
+.exp3 a.card p{color:var(--inkd)}
+/* VDJ Mario: standing photo, spinning record */
+.sleeve .portrait{aspect-ratio:2/3;max-width:460px;margin:0}
+.sleeve .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.sleeve .disc{animation:vspin 14s linear infinite!important;background:radial-gradient(circle,#21434B 0 1.4%,var(--gold) 1.5% 33%,transparent 33.3%),repeating-radial-gradient(circle,#0d0f14 0 3px,#1b2230 4px 5px)}
+.sleeve .disc text{fill:var(--inkd)}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sleeve .disc{animation:none!important}}
+/* the curl draws itself again */
+.swoosh path{stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.5,0,.2,1)!important}
+.swoosh.in path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.swoosh path{stroke-dashoffset:0;transition:none!important}}
+.sleeve .portrait img{border:0;aspect-ratio:2/3;height:auto}.sleeve .portrait{aspect-ratio:auto;max-width:440px;margin:0}
