@@ -44,7 +44,7 @@
     tab_feed: "Feed", tab_mg: "Meet & Go", logout: "Log out", hello: "Welcome back, {n}",
     inv_h: "Invite a friend", inv_p: "Share your personal invitation link. Everyone signs up the same way (face photo, e-mail confirmation) and follows the community rules.",
     inv_share: "Share", inv_copy: "Copy link", inv_copied: "Link copied ✓", inv_msg: "Join me in the VAIGA Community! Let's go. Let's celebrate.",
-    ph_post: "Share something about our events, the music, a night out together…",
+    ph_post: "Share something about our events, the music, an outing together…",
     photo: "Photo", post_btn: "Post", posting: "Posting…",
     reply: "Reply", comment_ph: "Write a reply…", send: "Send", cancel: "Cancel",
     del: "Delete", del_q: "Delete this?", yes_del: "Yes, delete", report: "Report",
