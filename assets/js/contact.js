@@ -11,6 +11,10 @@
   var topic = new URLSearchParams(location.search).get("topic");
   // only accept a topic that exists in the list (no URL text in a selector, so a crafted link cannot break the form)
   if (topic && Array.prototype.some.call(F("topic").options, function (o) { return o.value === topic; })) F("topic").value = topic;
+  if (topic === "updates" && F("message") && !F("message").value) {   // flyer alerts: only the flyer and date of a new event, no newsletter
+    var L = 0; try { L = ["en", "pt", "es", "nl"].indexOf(localStorage.getItem("vaiga-lang") || "en"); } catch (e) {} if (L < 0) L = 0;
+    F("message").value = ["Please send me the flyer when there is a new VAIGA event.", "Enviem o cartaz quando houver um novo evento VAIGA.", "Envíenme el cartel cuando haya un nuevo evento VAIGA.", "Stuur me de flyer als er een nieuw VAIGA-evenement is."][L];
+  }
   if (topic !== null) {   // the topic is now chosen in the form: remove "?topic=…" from the address bar (besluit gebruiker 2026-11-19)
     try { var u = new URL(location.href); u.searchParams.delete("topic"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
   }
