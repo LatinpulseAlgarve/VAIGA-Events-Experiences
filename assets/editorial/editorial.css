@@ -715,3 +715,10 @@ footer{border-top:1px solid rgba(248,241,228,.2)}
 .go:not(.dark),.proto,.found .stamp,.exploring .stamp,.together,.bar:hover,.stamp-cta,.pending,.k-body .sent,.m-next,.m-how,.a-go,.ev-date,.ev-flag,.msg,.placeholder-note,.facts .i,.vc-feat .ico,.btn,#vc-app .vc-demo,#vc-app .vc-badge,#vc-app .vc-av0,.ev-chip:hover,.ev-month:hover,.ev-dd summary:hover,.skip:focus{color:#0B0B0C}
 .together .e,.m-how .e,.a-go .e{color:#0B0B0C}
 .m-test.pad{background:#8A3A18;color:#fff}
+
+/* former green pages are black now, green stays as accent */
+.together,.m-how{background:#000;color:#F8F1E4;border-top:4px solid var(--green);--navy:#F8F1E4;--sand:#0B0B0C}
+.together .e,.m-how .e{color:var(--green)}
+.together h2 .e,.together h2 .d,.m-how .d{color:#F8F1E4}
+.together .label,.m-how .label{color:var(--green)}
+.together *,.m-how *{border-color:rgba(248,241,228,.3)}
