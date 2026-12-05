@@ -78,3 +78,21 @@
   .pf .k-body .shout{text-align:left}
   .pf .k-body :is(.msg-box,.robot-box,.robot-st,.msg){text-align:left}
 }
+
+/* plan page: tidier text */
+.pf-two h2 .d,.pf-sec.pad h2 .d{overflow-wrap:normal;hyphens:manual;word-break:normal}
+.pf-sec.pad .pf-two h2 .d{font-size:clamp(1.6rem,3.1vw,3.4rem);line-height:1}
+.pf-list li{display:grid;gap:6px;padding:20px 0}
+.pf-list li b{display:block;font-size:clamp(1.05rem,1.6vw,1.4rem);line-height:1.15}
+.pf-list li span{font-size:1.05rem;line-height:1.5}
+.pf-grid p,.pf-list span,.k-body aside p,.n-how li p{font-size:1.05rem;line-height:1.5}
+.pf-grid h3{overflow-wrap:normal;hyphens:manual}
+.pf .k-head h1 .d{overflow-wrap:normal;hyphens:manual}
+@media(max-width:899px){
+  .pf .k-head h1 .d,.pf .k-head h1 .e{display:block;text-align:center}
+  .pf .k-head h1 .e{margin-top:.1em}
+  .pf-list li{justify-items:center;text-align:center}
+  .pf-list li span{max-width:34ch}
+  .pf-grid li{justify-items:center;text-align:center}
+  .pf-two .e{margin-left:auto;margin-right:auto}
+}
