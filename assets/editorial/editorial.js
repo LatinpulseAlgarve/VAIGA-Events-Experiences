@@ -159,7 +159,7 @@
     var items = [["Porto", T.rb1], [T.rbS[lang], T.rb2], [ING_ALGARVE[lang], T.rb3]]; box.textContent = "";
     for (var half = 0; half < 2; half++) {
       var part = el("span", "half");
-      for (var r = 0; r < (calm ? 1 : 2); r++) items.forEach(function (it) { part.appendChild(el("span", "", it[0])); part.appendChild(el("em", "", it[1][lang])); });
+      for (var r = 0; r < 2; r++) items.forEach(function (it) { part.appendChild(el("span", "", it[0])); part.appendChild(el("em", "", it[1][lang])); });
       box.appendChild(part);
     }
   }
