@@ -83,3 +83,4 @@
 - Partners-pagina (besluit gebruiker 2026-12-05): in verhouding en rustig: één kolombreedte (max 1120 px), standfoto's in één rij gelijk, geen doorgestreepte kop, geknoppte sponsor-knop (v11-blok in theme.css).
 - Tekstgrootte (besluit gebruiker 2026-12-05: "nu een bril nodig"): lopende tekst minimaal ca. 1.1rem, uitleg-blokken (zoals Vai + Ga) groot; kleine labels niet kleiner dan .85rem (v12-blok).
 - Header laptop (besluit gebruiker 2026-12-05): menu- en taalknop groter (min. 52 px hoog, 1.1rem).
+- Voorpagina dates (besluit gebruiker 2026-12-05): onder de datumbalk van de Latinova-poster staat geen extra tekst (Ritmos do Mundo / Muralhas de Faro staan al op de poster).
