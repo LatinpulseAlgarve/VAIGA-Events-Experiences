@@ -420,3 +420,7 @@ main h2 .one,main h2 .d.one{white-space:normal!important;overflow-wrap:anywhere}
 @media(max-width:599px){.line,.needle,.small-link,.tip{display:flex!important;justify-content:center;width:fit-content;margin-inline:auto}}
 .k-body form,.k-body>div{max-width:720px}
 .legal-doc{overflow-x:auto}.legal-doc table{min-width:560px}
+
+/* v15 – tekstverfijning 2026-12-05: intro-alinea's en slotregel */
+.next>.lead,.journal>.lead,.exp3 .in>.lead{max-width:62ch;margin:14px 0 26px}
+.end .close-line{max-width:62ch;margin:28px 0 0;text-align:left;font-weight:600;line-height:1.5}
