@@ -59,7 +59,7 @@ Are you part of the Latin scene? An artist, entrepreneur, creator or cultural en
     if (skip.indexOf(key) >= 0) continue;
     var ev = { id: "festa-retro-" + key, title: "Festa Retro 80's & 90's – VDJ Mario On Tour", category: "retro", date: key,
       image: "assets/img/events/festa-retro-v3-1080.jpg", imageSmall: "assets/img/events/festa-retro-v3-320.jpg", flyer: true,
-      description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 80s & 90s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's have fun!" };
+      description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 80s & 90s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's celebrate!" };
     for (var k in dates[key] || {}) ev[k] = dates[key][k];
     window.VAIGA_EVENTS.push(ev);
     n++;

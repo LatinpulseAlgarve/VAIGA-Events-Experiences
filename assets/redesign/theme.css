@@ -892,3 +892,16 @@ main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
 @media(max-width:700px){.ev-join-list:not(#x){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ev-join-list li:not(#x):not(#y){margin:0;max-width:none;transform:none;width:auto;justify-self:stretch}
 @media(max-width:700px){.ev-join-list li:last-child:not(#x):not(#y){width:calc((100% - 12px)/2);justify-self:center}}
+
+/* v136 (2026-12-06): event page on the phone only (up to 700 px): two clear blocks with their own colour.
+   Block 1 = about the event (soft sage), block 2 = "Would you like to be part of ..." (deep blue). Laptop stays as it was. */
+@media(max-width:700px){
+  .ev-body.pad:has(.ev-join){padding-bottom:0}
+  .ev-main>.ev-about,.ev-main>.ev-join{margin-inline:calc(-1 * var(--pad));padding:34px var(--pad);gap:14px}
+  .ev-main>.ev-about{margin-top:14px;background:var(--euc);color:#173F50;--navy:#173F50;--ink:#173F50;--text:#173F50}
+  .ev-main>.ev-about .ev-h,.ev-main>.ev-about .ev-desc{color:#173F50}
+  .ev-main>.ev-join{margin-top:0;padding-top:44px;padding-bottom:56px;background:#173F50;color:var(--cream);--navy:var(--cream);--ink:var(--cream);--text:var(--cream)}
+  .ev-main>.ev-join .ev-h,.ev-main>.ev-join p,.ev-main>.ev-join .ev-join-cat{color:var(--cream)}
+  .ev-main>.ev-join .ev-join-list .go:not(#x){background:var(--cream);color:#173F50;border-color:var(--cream)}
+  .ev-main>.ev-join .ev-join-list .go:not(#x):hover{background:var(--gold);color:var(--inkd);border-color:var(--gold)}
+}
