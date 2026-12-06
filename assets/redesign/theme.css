@@ -564,3 +564,12 @@ body main :is(label span,.vc-card label span,.alerts-robot,.vc-face-btn span,for
 body main :is(.placeholder-note,.legal-doc td,.legal-doc th){font-size:1rem!important}
 body main :is(.pending,.small,small){font-size:.9rem!important}
 .poster a{display:block}.entry .spread a.line{grid-column:1/-1;justify-self:start;margin-top:14px}
+
+/* v69 – standfoto's: twee foto's naast elkaar, op gelijke hoogte met de tekst */
+.stand{max-width:none!important;grid-template-columns:1fr!important}
+@media(min-width:620px){.stand{grid-template-columns:1fr 1fr!important}}
+@media(min-width:860px){
+ .way-a>:not(.stand){grid-column:1!important}
+ .way-a{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important}
+ .way-a .stand{grid-column:2!important;grid-row:1/span 5;align-self:start}
+}
