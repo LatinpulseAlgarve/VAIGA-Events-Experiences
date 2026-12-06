@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vaiga.eu/</loc></url>
-  <url><loc>https://vaiga.eu/events.html</loc></url>
-  <url><loc>https://vaiga.eu/about.html</loc></url>
-  <url><loc>https://vaiga.eu/music-arena.html</loc></url>
-  <url><loc>https://vaiga.eu/concepts.html</loc></url>
-  <url><loc>https://vaiga.eu/partners.html</loc></url>
-  <url><loc>https://vaiga.eu/plan.html</loc></url>
-  <url><loc>https://vaiga.eu/community.html</loc></url>
-  <url><loc>https://vaiga.eu/community-rules.html</loc></url>
-  <url><loc>https://vaiga.eu/contact.html</loc></url>
-  <url><loc>https://vaiga.eu/live.html</loc></url>
-  <url><loc>https://vaiga.eu/privacy.html</loc></url>
-  <url><loc>https://vaiga.eu/legal.html</loc></url>
+  <url><loc>https://vaiga.eu/events</loc></url>
+  <url><loc>https://vaiga.eu/about</loc></url>
+  <url><loc>https://vaiga.eu/music-arena</loc></url>
+  <url><loc>https://vaiga.eu/concepts</loc></url>
+  <url><loc>https://vaiga.eu/partners</loc></url>
+  <url><loc>https://vaiga.eu/plan</loc></url>
+  <url><loc>https://vaiga.eu/community</loc></url>
+  <url><loc>https://vaiga.eu/community-rules</loc></url>
+  <url><loc>https://vaiga.eu/contact</loc></url>
+  <url><loc>https://vaiga.eu/live</loc></url>
+  <url><loc>https://vaiga.eu/privacy</loc></url>
+  <url><loc>https://vaiga.eu/legal</loc></url>
 </urlset>

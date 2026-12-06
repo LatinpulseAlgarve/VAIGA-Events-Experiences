@@ -177,7 +177,7 @@
   if (detail) {
     ev = all().filter(function (e) { return e.id === params.get("e"); })[0] || null;
     if (!ev) { var rm = document.createElement("meta"); rm.name = "robots"; rm.content = "noindex"; document.head.appendChild(rm); }
-    else { url = (C.siteUrl || location.origin) + "/event.html?e=" + encodeURIComponent(ev.id); head(); }
+    else { url = (C.siteUrl || location.origin) + "/event?e=" + encodeURIComponent(ev.id); head(); }
   }
   function setMeta(name, value, og) {
     var m = $(og ? 'meta[property="' + name + '"]' : 'meta[name="' + name + '"]');
