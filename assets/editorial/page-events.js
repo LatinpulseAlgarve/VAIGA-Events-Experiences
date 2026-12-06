@@ -182,7 +182,7 @@
   /* ---------- event.html ---------- */
   var detail = $("[data-event-detail]"), ev = null, url = "";
   if (detail) {
-    ev = all().filter(function (e) { return e.id === params.get("e"); })[0] || null;
+    ev = all().filter(function (e) { return e.id === (params.get("e") === "vaiga-latinova-2027-04-25" ? "latinova-2027-04-25" : params.get("e")); })[0] || null;
     if (!ev) { var rm = document.createElement("meta"); rm.name = "robots"; rm.content = "noindex"; document.head.appendChild(rm); }
     else { url = (C.siteUrl || location.origin) + "/event?e=" + encodeURIComponent(ev.id); head(); }
   }
