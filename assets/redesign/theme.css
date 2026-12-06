@@ -675,3 +675,7 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .k-head .alerts{grid-template-columns:minmax(0,440px)!important;row-gap:8px;margin-top:12px}
 .k-head .alerts>*{grid-column:1!important;grid-row:auto!important}
 .k-head .alerts>label:first-child{align-self:start}
+
+/* v93: posters on the home page link to their page */
+.retro-head{color:inherit;text-decoration:none}
+.retro-head:hover strong{text-decoration:underline;text-underline-offset:6px}

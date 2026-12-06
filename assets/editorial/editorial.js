@@ -245,7 +245,7 @@
 
   var zoom = $("#zoom"), opener = null;
   var PICS = ".shot img,.say .pic img,.wall img,.entry .shotwall,.stand img,.k-body img,.n-body img,.n-head img,.m-head img,.a-head img,.quiet img,.pane>img,.dj-teaser img,.poster img,.on-tour img,.end figure img,.p-intro img,.way-a figure img,.you figure img,.c-photo img,.p-res img,.portrait img,.crate img,.tour img";
-  function zoomable() { $$(PICS).forEach(function (i) { i.classList.add("zoomable"); i.tabIndex = 0; i.setAttribute("role", "button"); i.setAttribute("aria-haspopup", "dialog"); }); }
+  function zoomable() { $$(PICS).forEach(function (i) { if (i.closest("a")) return; i.classList.add("zoomable"); i.tabIndex = 0; i.setAttribute("role", "button"); i.setAttribute("aria-haspopup", "dialog"); }); }
   function enlarge(i) { opener = i; var big = zoom.querySelector("img"); big.src = i.dataset.full || i.src; big.alt = i.alt; zoom.showModal(); }
   $("#main").addEventListener("click", function (e) { if (e.target.classList.contains("zoomable")) enlarge(e.target); });
   $("#main").addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("zoomable")) { e.preventDefault(); enlarge(e.target); } });
