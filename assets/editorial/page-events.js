@@ -150,11 +150,11 @@
   }
   function routeLink(e) {
     var u = wayUrl(e);
-    return u ? '<a class="ev-chip ev-route" rel="noopener" href="' + u + '">' + esc(t("Navigate")) + " ↗</a>" : "";
+    return u ? '<a class="ev-chip ev-route" rel="noopener" href="' + u + '">' + esc(t("Navigate")) + "</a>" : "";
   }
   function row(e) {
     return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></div>" +
-      '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + " →</a>" + routeLink(e) + "</div></li>";
+      '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + "</a>" + routeLink(e) + "</div></li>";
   }
   function drawList() {
     var list = upcoming().filter(function (e) {
@@ -214,10 +214,10 @@
   }
   function drawDetail() {
     var titleEl = $("[data-event-title]"), metaEl = $("[data-event-meta]"), back = $("[data-event-back]");
-    if (back) back.textContent = "← " + t("Events");
+    if (back) back.textContent = t("Events");
     if (!ev) {
       titleEl.textContent = t("Event not found"); metaEl.textContent = t("This event does not exist (anymore) or the link is incomplete.");
-      detail.innerHTML = '<div class="empty ev-empty"><p>' + esc(t("Have a look at all upcoming VAIGA events.")) + '</p><a class="go" href="events.html">' + esc(t("Upcoming events")) + ' <i aria-hidden="true">↗</i></a></div>';
+      detail.innerHTML = '<div class="empty ev-empty"><p>' + esc(t("Have a look at all upcoming VAIGA events.")) + '</p><a class="go" href="events.html">' + esc(t("Upcoming events")) + '</a></div>';
       return;
     }
     var d = parseDate(ev.date), c = cat(ev.category), past = d && d < today;
@@ -229,7 +229,7 @@
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
     else if (ev.status === "cancelled") ticket = '<p class="ev-flag">' + esc(t("This event has been cancelled.")) + "</p>";
     else if (ev.status === "sold-out") ticket = '<span class="go dark" aria-disabled="true">' + esc(t("Sold out")) + "</span>";
-    else if (ev.ticketUrl) ticket = '<a class="go" href="' + esc(ev.ticketUrl) + '" target="_blank" rel="noopener">' + esc(t("Get tickets")) + ' <i aria-hidden="true">↗</i></a>';
+    else if (ev.ticketUrl) ticket = '<a class="go" href="' + esc(ev.ticketUrl) + '" target="_blank" rel="noopener">' + esc(t("Get tickets")) + '</a>';
     else ticket = ev.status === "coming-soon" ? '<span class="go dark" aria-disabled="true">' + esc(t("Tickets coming soon")) + "</span>" : "";
     var note = function (s) { return '<p class="ev-note">' + esc(t(s)) + "</p>"; };
     var h = function (s) { return '<h2 class="ev-h">' + esc(t(s)) + "</h2>"; };
@@ -237,13 +237,13 @@
     var maps = function (q) { return "https://www.google.com/maps/" + q; };
     detail.innerHTML =
       '<div class="ev-main"><figure class="ev-flyer' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" data-zoom ') : media(ev, true)) + "</figure>" +
-      (wayUrl(ev) ? '<a class="ev-way" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + " ↗</a>" : "") +
+      (wayUrl(ev) ? '<a class="ev-way" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "") +
       (ev.description ? '<div class="ev-about">' + h("About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div></div>" : "") +
       (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.practical && ev.practical.length ? h("Practical information") + '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.program || ev.lineup || ev.practical ? "" : note("The rest of the information will follow.")) +
-      (ev.join && !past && ev.status !== "cancelled" ? '<section class="ev-join"><h2 class="ev-h">' + esc(t("Would you like to help build or organise this event, or be part of it?")) + "</h2><p>" + esc(t("This event is still in its starting phase, and you are very welcome to be part of it.")) + "</p><p>" + esc(t("Musicians, singers, DJs and dancers, sponsors, a stand or a food and drink stall, a helping hand or a good idea: everyone who would like to help organise this event is welcome.")) + "</p>" + '<div class="ev-actions"><a class="go" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Tell us how you would like to join")) + ' <i aria-hidden="true">↗</i></a>' +
+      (ev.join && !past && ev.status !== "cancelled" ? '<section class="ev-join"><h2 class="ev-h">' + esc(t("Would you like to help build or organise this event, or be part of it?")) + "</h2><p>" + esc(t("This event is still in its starting phase, and you are very welcome to be part of it.")) + "</p><p>" + esc(t("Musicians, singers, DJs and dancers, sponsors, a stand or a food and drink stall, a helping hand or a good idea: everyone who would like to help organise this event is welcome.")) + "</p>" + '<div class="ev-actions"><a class="go" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Tell us how you would like to join")) + '</a>' +
         '<a class="ev-chip" href="contact.html?topic=artist' + (preview ? "&preview=1" : "") + '">' + esc(t("Musician or artist")) + '</a><a class="ev-chip" href="contact.html?topic=sponsor' + (preview ? "&preview=1" : "") + '">' + esc(t("Sponsor or partner")) + '</a><a class="ev-chip" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Stand or helping hand")) + "</a></div></section>" : "") +
       (ev.gallery && ev.gallery.length ? '<div class="ev-gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy" tabindex="0" role="button" aria-haspopup="dialog" data-zoom>'; }).join("") + "</div>" : "") + "</div>";
   }
