@@ -120,12 +120,7 @@
     return dest ? '<a class="ev-chip ev-route" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">' + esc(t("Navigate")) + " ↗</a>" : "";
   }
   function row(e) {
-    var d = parseDate(e.date), c = cat(e.category);
-    var badge = d ? "<b>" + d.getDate() + "</b><small>" + esc(fmt(d, { month: "short" }).replace(".", "")) + "</small><span>" + d.getFullYear() + "</span>" : "<b>–</b><small>[Date]</small>";
-    return '<li><a class="ev-card event" href="' + esc(link(e)) + '"><div class="ev-date">' + badge + '</div><div class="ev-info">' +
-      (c ? '<span class="label ev-tag">' + esc(catName(c)) + "</span>" : "") + '<h2 class="ev-name">' + esc(e.title) + "</h2>" +
-      "<p>" + esc(where(e)) + "</p>" + (e.start ? "<p>" + esc(timeOf(e)) + "</p>" : "") +
-      (e.status ? '<p class="ev-status">' + esc(t(STATUS[e.status] || "")) + "</p>" : "") +
+    return '<li><a class="ev-card event" href="' + esc(link(e)) + '" aria-label="' + esc(e.title) + '"><div class="ev-info">' +
       '<span class="ev-more">' + esc(t("More information")) + ' <i aria-hidden="true">↗</i></span></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></a>" + routeLink(e) + "</li>";
   }
   function drawList() {
