@@ -848,3 +848,6 @@ main a.line:not(#x):hover i{translate:5px -3px}
   .ev-detail>.ev-main>.ev-join{grid-column:2;grid-row:2/span 2;align-content:center;justify-items:start}
   .ev-detail>.ev-main>.ev-about~.ev-join{grid-row:4}
 }
+
+/* v130 (2026-12-07): no arrows on buttons */
+.go>i,.cal-link>i,.explore>i{display:none}
