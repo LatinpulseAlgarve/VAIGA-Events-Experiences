@@ -247,6 +247,7 @@ Object.assign(T, {
   foot: ["Events & Experiences", "Eventos e experiências", "Eventos y experiencias", "Events en ervaringen"],
   rb1: ["a city to read", "uma cidade para ler", "una ciudad para leer", "een stad om te lezen"], rb2: ["a rhythm across the border", "um ritmo do outro lado da fronteira", "un ritmo al otro lado de la frontera", "een ritme over de grens"], rb3: ["and wherever the story leads", "e onde a história nos levar", "y donde nos lleve la historia", "en waar het verhaal ons brengt"],
   rbS: ["Sevilla", "Sevilha", "Sevilla", "Sevilla"],
+  v6Route: ["Route to the venue","Rota até ao local","Ruta hasta el lugar","Route naar de locatie"],
   skip: ["Skip to content", "Saltar para o conteúdo", "Saltar al contenido", "Naar de inhoud"], proto: ["Design preview 14 — not the live website","Pré-visualização 14 — não é o site publicado","Vista previa 14: no es la web publicada","Ontwerpvoorbeeld 14 — niet de echte website"],
   resi: ["VAIGA Resident", "Residente VAIGA", "Residente VAIGA", "VAIGA-resident"], visit: ["Visit VDJ Mario", "Visita VDJ Mario", "Visita VDJ Mario", "Bezoek VDJ Mario"],
   disc: ["VAIGA · RESIDENT · SIDE A", "VAIGA · RESIDENTE · LADO A", "VAIGA · RESIDENTE · CARA A", "VAIGA · RESIDENT · KANT A"],

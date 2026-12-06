@@ -114,6 +114,11 @@
       '<select class="ev-month" data-month aria-label="' + esc(t("Filter by month")) + '"><option value="">' + esc(t("Any month")) + "</option>" +
       months.sort().map(function (k) { return '<option value="' + k + '"' + (k === month ? " selected" : "") + ">" + esc(fmt(new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1), { month: "long", year: "numeric" })) + "</option>"; }).join("") + "</select>";
   }
+  function routeLink(e) {
+    var place = [e.venue, e.address, e.city, e.country].filter(Boolean).join(", ");
+    var dest = (e.lat && e.lng) ? e.lat + "," + e.lng : (!e.placeholder && (e.address || e.venue) ? place : "");
+    return dest ? '<a class="ev-chip ev-route" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">' + esc(t("Navigate")) + " ↗</a>" : "";
+  }
   function row(e) {
     var d = parseDate(e.date), c = cat(e.category);
     var badge = d ? "<b>" + d.getDate() + "</b><small>" + esc(fmt(d, { month: "short" }).replace(".", "")) + "</small><span>" + d.getFullYear() + "</span>" : "<b>–</b><small>[Date]</small>";
@@ -121,7 +126,7 @@
       (c ? '<span class="label ev-tag">' + esc(catName(c)) + "</span>" : "") + '<h2 class="ev-name">' + esc(e.title) + "</h2>" +
       "<p>" + esc(where(e)) + "</p>" + (e.start ? "<p>" + esc(timeOf(e)) + "</p>" : "") +
       (e.status ? '<p class="ev-status">' + esc(t(STATUS[e.status] || "")) + "</p>" : "") +
-      '<span class="ev-more">' + esc(t("More information")) + ' <i aria-hidden="true">↗</i></span></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></a></li>";
+      '<span class="ev-more">' + esc(t("More information")) + ' <i aria-hidden="true">↗</i></span></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></a>" + routeLink(e) + "</li>";
   }
   function drawList() {
     var list = upcoming().filter(function (e) {
@@ -205,9 +210,10 @@
     detail.innerHTML =
       '<div class="ev-main"><figure class="ev-flyer' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" data-zoom ') : media(ev, true)) + "</figure>" +
       (ev.description ? h("About this event") + '<p class="ev-desc">' + esc(ev.description) + "</p>" : "") +
-      h("Programme") + (ev.program && ev.program.length ? '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : note("The programme will be announced.")) +
-      h("Artists & participants") + (ev.lineup && ev.lineup.length ? '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : note("Artists and participants will be announced.")) +
-      h("Practical information") + (ev.practical && ev.practical.length ? '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : note("Practical information will follow.")) +
+      (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
+      (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
+      (ev.practical && ev.practical.length ? h("Practical information") + '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
+      (ev.program || ev.lineup || ev.practical ? "" : note("The rest of the information will follow.")) +
       (ev.join && !past && ev.status !== "cancelled" ? '<section class="ev-join"><h2 class="ev-h">' + esc(t("Help build this event")) + "</h2><p>" + esc(t("This event is still in its starting phase, and you are very welcome to be part of it. Have a look at what is planned so far and see whether it appeals to you.")) + "</p><p>" + esc(t("Musicians, singers, DJs and dancers, sponsors, a stand or a food and drink stall, a helping hand or a good idea: everyone who would like to help organise this event is welcome.")) + "</p><p>" + esc(t("For now there is no application and no obligation. We simply get to know each other. Later, when the plans become firm, we will ask for a clear yes or no, from you and from us.")) + '</p><div class="ev-actions"><a class="go" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Tell us how you would like to join")) + ' <i aria-hidden="true">↗</i></a>' +
         '<a class="ev-chip" href="contact.html?topic=artist' + (preview ? "&preview=1" : "") + '">' + esc(t("Musician or artist")) + '</a><a class="ev-chip" href="contact.html?topic=sponsor' + (preview ? "&preview=1" : "") + '">' + esc(t("Sponsor or partner")) + '</a><a class="ev-chip" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Stand or helping hand")) + "</a></div></section>" : "") +
       (ev.gallery && ev.gallery.length ? '<div class="ev-gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy" tabindex="0" role="button" aria-haspopup="dialog" data-zoom>'; }).join("") + "</div>" : "") + "</div>" +

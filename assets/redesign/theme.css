@@ -698,3 +698,16 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .end .e,.end .label,.end em{color:#9A4A2D}
 .end p,.end li{color:var(--inkd)}
 .end .bar,.end .go.dark{background:#173F50;color:var(--cream)}
+
+/* v98: route-knop onder posters en in de eventlijst */
+.next .route{margin:14px 0 0}
+.ev-route{margin:8px 0 0}
+
+/* v99: logo opvallend, knoppen in de kop rustig */
+body .mast .logo img{height:auto;width:min(46vw,190px)}
+body .mast .lang-btn,body .mast .menu-btn{background:transparent;color:#173F50;border:1.5px solid rgba(23,63,80,.45);font-size:.9rem;font-weight:600;min-height:40px;padding:8px 14px}
+body .mast .menu-btn:hover,body .mast .lang-btn:hover{background:rgba(23,63,80,.08)}
+@media(min-width:900px){
+  body .mast .logo img{width:auto;height:58px}
+  body .mast .lang-btn,body .mast .menu-btn{font-size:1rem;min-height:44px;padding:8px 20px}
+}
