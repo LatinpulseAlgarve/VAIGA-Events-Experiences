@@ -599,3 +599,5 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
  .m-what figure{grid-column:2!important;grid-row:1/span 3;margin:0!important;max-width:none!important}
 }
 .m-test+.m-head{padding-top:clamp(28px,4vw,56px)}
+.alerts .lead{margin:6px 0 14px}
+.end .alerts{margin-top:28px}
