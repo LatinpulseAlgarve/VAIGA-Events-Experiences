@@ -4,6 +4,13 @@
   var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var img = function (src) { var i = new Image(); i.src = src; i.alt = ""; return i; };
+  /* clean address (owner request 2026-12-06): no ".html" in the address bar, query (?e=...) and #anchor stay.
+     GitHub Pages serves vaiga.eu/event?e=x as event.html. Only the address bar changes. */
+  try {
+    var p0 = location.pathname, p1 = p0.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    if (p1 !== p0 && location.protocol !== "file:" && window.history && history.replaceState)
+      history.replaceState(history.state, "", p1 + location.search + location.hash);
+  } catch (e) {}
   var calm = true; // motion off site-wide (owner request 2026-12-05); only the video moves
   var CODES = ["en", "pt", "es", "nl"], lang = 0, filter = "all", openEntry = -1, picked = ["architecture", "music"];
   var KEYS = ["music", "food", "culture", "art", "nature", "play", "architecture", "history"];
