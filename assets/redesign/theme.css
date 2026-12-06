@@ -966,3 +966,18 @@ main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
 .next .ag-date span{font-weight:700;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-lt)}
 .next a.explore:not(#x){align-self:stretch;justify-content:center;margin-top:20px;padding:18px 28px;border-radius:999px;border:0;background:#70A83B;color:#0F2E3C;font:800 1.15rem/1.2 var(--b);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 20px rgba(0,0,0,.28)}
 .next a.explore:not(#x):hover,.next a.explore:not(#x):focus-visible{background:var(--cream);color:#0F2E3C;border:0}
+
+/* v144 (2026-12-07): Discovery Journal in the style of the journal card: cream-to-sage ground, numbered serif rows with thin green lines, solid green badges (Discovered / Exploring), outlined badge (Imagined), dark petrol button */
+section.journal.pad:not(#x){background:linear-gradient(135deg,#FBF8E8 0%,#F3EBDD 48%,#DCE8D6 100%)}
+section.journal:not(#x) .label{color:#9A4A2D;letter-spacing:.06em;font-weight:700}
+section.journal:not(#x) h2 .d{color:#173F50}
+section.journal:not(#x) h2 .e{display:block;font-family:"Fraunces",Georgia,serif!important;font-style:italic!important;font-weight:600;color:#173F50;margin-top:10px}
+section.journal:not(#x) .entries{border-top:1.5px solid #3F6B4A;max-width:none}
+section.journal:not(#x) .entry{border-bottom:1.5px solid #3F6B4A}
+section.journal:not(#x) .entry>button{padding:16px 0}
+section.journal:not(#x) .entry .no{font-family:"Fraunces",Georgia,serif!important;font-style:italic!important;font-weight:500!important;color:#2E6B3A!important}
+section.journal:not(#x) .entry .name,section.journal:not(#x) .entry.imagined:not(.open) .name{font-family:"Fraunces",Georgia,serif!important;font-weight:700!important;letter-spacing:0!important;color:#173F50!important;-webkit-text-stroke:0!important;white-space:normal}
+section.journal:not(#x) .entry .stamp{border:1.5px solid #173F50!important;border-style:solid!important;border-radius:8px;padding:6px 18px;font-weight:700;letter-spacing:.12em;color:#173F50!important;background:transparent!important}
+section.journal:not(#x) .entry.found .stamp,section.journal:not(#x) .entry.exploring .stamp{background:#9CCC5A!important;border-color:#9CCC5A!important}
+section.journal:not(#x) a.tip:not(#y){background:#173F50;color:#fff;border-radius:6px;text-decoration:none;padding:18px 32px}
+section.journal:not(#x) a.tip:not(#y):hover,section.journal:not(#x) a.tip:not(#y):focus-visible{background:#0F2E3C;color:#fff}
