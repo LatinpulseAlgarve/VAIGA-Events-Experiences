@@ -785,8 +785,9 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
   .ev-detail>.ev-main{display:contents}
   .ev-detail>.ev-main>*{grid-column:1/-1}
   .ev-detail>.ev-main>.ev-flyer{grid-column:1;grid-row:1/span 4;max-width:none}
-  .ev-detail>.ev-main>.ev-h:first-of-type{grid-column:2;grid-row:2;margin-top:0}
-  .ev-detail>.ev-main>.ev-desc{grid-column:2;grid-row:3;margin:0;max-width:none}
+  .ev-detail>.ev-main>.ev-about{grid-column:2;grid-row:2/span 2;display:grid;gap:18px;justify-items:start}
+  .ev-detail>.ev-main>.ev-about>.ev-h{margin-top:0}
+  .ev-detail>.ev-main>.ev-about>.ev-desc{margin:0;max-width:none}
   .ev-detail>.ev-side{grid-column:2;grid-row:3;position:static}
 }
 .ev-desc p{margin:0 0 .6em;line-height:1.5;white-space:pre-line}.ev-desc p:last-child{margin-bottom:0}
@@ -821,3 +822,10 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 .journal .entry>button,.journal .entry .no,.journal .entry .name,.journal .entry.imagined .name,.journal .entry.imagined:not(.open) .name,.journal .entry.imagined>button:hover .name,.journal .entry.imagined .stamp,.journal .entry .spread,.journal .entry .spread dt,.journal .entry .spread dd,.journal .entry .spread p,.journal .entry .spread a.line,.journal .entry .plate,.journal .entry .plate .cap,.journal .entry .cap{color:#124A78!important}
 .journal .entry{border-bottom-color:#124A78}
 .journal .entry>button:hover .name,.journal .entry>button:focus-visible .name{color:#0C3557!important}
+
+/* v127 (2026-12-07): events list "Explore event" button under each poster; event page "Show me the way" button */
+.ev-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.ev-btns .ev-route{margin:0}
+.ev-explore,.ev-way{display:inline-block;font:800 .95rem/1.2 var(--d,Manrope,sans-serif);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--cream);background:#173F50;border:3px solid #173F50;padding:12px 18px;border-radius:3px}
+.ev-explore:hover,.ev-explore:focus-visible,.ev-way:hover,.ev-way:focus-visible{background:#70A83B;border-color:#70A83B;color:#173F50}
+@media(max-width:600px){.ev-btns{justify-content:center}}
