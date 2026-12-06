@@ -643,3 +643,8 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .k-head .alerts>label:first-child{color:#173F50}
 .k-head .alerts input[type=email]{background:#fff;border-color:#173F50}
 @media(max-width:859px){.k-head:has(.alerts){grid-template-columns:1fr}.k-head .alerts{grid-column:1;grid-row:auto;margin-top:20px}}
+
+/* v85 – flyer-aanvraag ook onderaan het Dates-blok (links) */
+.next .alerts{margin-top:28px;max-width:440px;justify-self:start}
+.next .alerts>label:first-child{color:#F3EBDD}
+.next .alerts input[type=email]{background:#fff;border-color:#173F50}
