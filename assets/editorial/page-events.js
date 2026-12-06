@@ -99,7 +99,7 @@
     return mediaImg(e, big);
   }
   function mediaImg(e, big) {
-    if (e.image) return '<img src="' + esc(big ? e.image : (e.imageSmall || e.image)) + '" alt="' + esc(e.title) + '" loading="' + (big ? "eager" : "lazy") + '" decoding="async" width="' + (e.flyer ? 640 : 800) + '" height="' + (e.flyer ? 640 : 600) + '">';
+    if (e.image) return '<img' + (e.flyer && !big ? ' class="ev-pimg"' : "") + ' src="' + esc(big || e.flyer ? e.image : (e.imageSmall || e.image)) + '" alt="' + esc(e.title) + '" loading="' + (big ? "eager" : "lazy") + '" decoding="async" width="' + (e.flyer ? 640 : 800) + '" height="' + (e.flyer ? 640 : 600) + '">';
     return '<div class="ev-ph"><span class="label">' + esc(e.placeholder ? "[" + t("Event photo") + "]" : t("Photo coming soon")) + "</span></div>";
   }
 
