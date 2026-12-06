@@ -555,3 +555,11 @@ body .hero3 h1+.lead{margin-top:24px!important}
 body .hero3 .lead{hyphens:none!important;-webkit-hyphens:none!important}
 @media(min-width:900px){body .statement{max-width:none!important;width:max-content}}
 body .statement{white-space:pre-line}
+
+/* v66 – één tekstgrootte op alle pagina's: lopende tekst 18–19 px, labels minimaal 13–14 px */
+html{font-size:104.5%}
+body main :is(.rest p,.b-lead p,.c-cols p,.liner,.stand-more,.pf-text p,.vc-hint,.vc-feat p,.legal-doc p,.legal-doc li,.ev-info p,.ev-status,.long,.close-line,.legend,.m-own p,aside p){font-size:1.15rem!important;line-height:1.6!important}
+body main :is(.styles li,.slot span,.tags li){font-size:.85rem!important}
+body main :is(label span,.vc-card label span,.alerts-robot,.vc-face-btn span,form label>span){font-size:.9rem!important}
+body main :is(.placeholder-note,.legal-doc td,.legal-doc th){font-size:1rem!important}
+body main :is(.pending,.small,small){font-size:.9rem!important}
