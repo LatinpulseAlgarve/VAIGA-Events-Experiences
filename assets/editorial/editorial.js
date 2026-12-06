@@ -281,3 +281,16 @@
   function settle() { refit(); var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.id !== "main") t.scrollIntoView(); }
   document.fonts.ready.then(settle);
 })();
+
+/* Festa Retro flyer on the home page: next date (every 2nd Saturday, from January 2027) printed on the flyer */
+(function () {
+  var img = document.querySelector('.poster img[src*="festa-retro"]'); if (!img) return;
+  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = new Date(2027, 0, 1), d = null;
+  for (var i = 0; i < 24 && !d; i++) { var f = new Date(now.getFullYear(), now.getMonth() + i, 1), c = new Date(f.getFullYear(), f.getMonth(), 8 + (13 - f.getDay()) % 7); if (c >= today && c >= from) d = c; }
+  if (!d) return;
+  var lg = 0; try { lg = ["en", "pt", "es", "nl"].indexOf((localStorage.getItem("vaiga-lang") || "en").slice(0, 2)); } catch (x) {} if (lg < 0) lg = 0;
+  var loc = ["en-GB", "pt-PT", "es-ES", "nl-NL"][lg], w = document.createElement("span"), s = document.createElement("span"), b = document.createElement("b");
+  w.className = "fl-wrap"; s.className = "fl-date"; b.textContent = d.toLocaleDateString(loc, { weekday: "long" });
+  s.appendChild(b); s.appendChild(document.createTextNode(" " + d.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" })));
+  img.parentNode.insertBefore(w, img); w.appendChild(img); w.appendChild(s);
+})();

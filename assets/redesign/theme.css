@@ -746,3 +746,9 @@ main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
 
 /* v103: foto-zin op twee regels ("Events where" / "everyone is welcome.") en iets meer naar links */
 main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!important;right:auto!important;max-width:none!important}
+
+/* v104: datum + dag op elke Festa Retro-flyer */
+.fl-wrap{position:relative;display:block}
+.fl-wrap img{display:block;width:100%;height:auto}
+.fl-date{position:absolute;left:0;right:0;top:0;padding:.45em .6em;background:#B75C3B;color:#fff;text-align:center;font:700 clamp(.95rem,3.2vw,1.35rem)/1.2 Manrope,sans-serif;letter-spacing:.01em}
+.fl-date b{text-transform:capitalize;font-weight:800}

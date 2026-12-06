@@ -71,7 +71,15 @@
   function where(e) { return [e.venue, e.city].filter(Boolean).join(" · ") || t("Location to be announced"); }
   function timeOf(e) { return e.start ? e.start + (e.end ? " – " + e.end : "") : ""; }
 
+  function stamp(e) {
+    var d = e.category === "retro" && e.flyer ? parseDate(e.date) : null;
+    return d ? '<span class="fl-date"><b>' + esc(fmt(d, { weekday: "long" })) + "</b> " + esc(fmt(d, { day: "numeric", month: "long", year: "numeric" })) + "</span>" : "";
+  }
   function media(e, big) {
+    if (e.image && stamp(e)) return '<span class="fl-wrap">' + mediaImg(e, big) + stamp(e) + "</span>";
+    return mediaImg(e, big);
+  }
+  function mediaImg(e, big) {
     if (e.image) return '<img src="' + esc(big ? e.image : (e.imageSmall || e.image)) + '" alt="' + esc(e.title) + '" loading="' + (big ? "eager" : "lazy") + '" decoding="async" width="' + (e.flyer ? 640 : 800) + '" height="' + (e.flyer ? 640 : 600) + '">';
     return '<div class="ev-ph"><span class="label">' + esc(e.placeholder ? "[" + t("Event photo") + "]" : t("Photo coming soon")) + "</span></div>";
   }
