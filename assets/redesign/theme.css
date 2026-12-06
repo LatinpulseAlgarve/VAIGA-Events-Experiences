@@ -533,3 +533,6 @@ main .quiet p{top:auto!important;bottom:clamp(18px,3.5vw,48px)!important;left:va
 .end .two figure{margin-top:0!important}
 .end h2{margin-bottom:clamp(14px,2vw,26px)!important}
 .end .two>div>*:first-child{margin-top:0!important}
+
+/* v60 – slogan in expressief Fraunces cursief */
+main .quiet p.e,main .quiet p{font-family:"Fraunces",var(--d),Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:clamp(2rem,5.2vw,4.6rem)!important;line-height:1.05!important;letter-spacing:-.02em!important;max-width:11em!important}
