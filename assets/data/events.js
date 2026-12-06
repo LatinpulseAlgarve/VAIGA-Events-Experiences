@@ -39,13 +39,7 @@ We are currently scouting for exciting Latin musicians, DJs, performers, Latin f
 
 From live music and dance to authentic flavours, art, lifestyle and inspiring encounters – LATINOVA creates a space where cultures connect, talent gets discovered and new collaborations can grow.
 
-Are you part of the Latin scene? An artist, entrepreneur, creator or cultural enthusiast? We'd love to hear from you.
-
-Let's bring the Latin spirit to Faro!
-
-One culture. Many talents. Endless connections.
-
-VAIGA! Let's go, let's celebrate.`,
+Are you part of the Latin scene? An artist, entrepreneur, creator or cultural enthusiast? We'd love to hear from you.`,
     status: "provisional", join: true }
 ];
 
