@@ -617,3 +617,6 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .m-head h1 .d{display:block!important}.m-head h1 .d+.d{margin-left:0}
 .m-head{padding-bottom:0!important}
 @media(min-width:860px){.m-what figure{margin-top:calc(-1 * clamp(150px,13vw,190px))!important;position:relative;z-index:1}}
+
+/* v81 – Music Arena: uitlegblok iets lager, ruimte onder de slogan (niet lager dan de foto) */
+@media(min-width:860px){.m-what .label{margin-top:16px!important}}
