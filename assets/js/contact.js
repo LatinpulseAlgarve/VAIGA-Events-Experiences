@@ -111,9 +111,19 @@
       fd.append("message", body);
       if (C.formGateway && cbRobot) fd.append("cf-turnstile-response", tsTok);   // checked by the gateway with Cloudflare
       fetch(sendTo, { method: "POST", headers: { "Accept": "application/json" }, body: fd })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || (j && (j.success === false || j.success === "false"))) { var x = new Error(); x.robot = j && j.error === "robot"; throw x; } }); })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || (j && (j.success === false || j.success === "false"))) { var x = new Error(); x.robot = j && j.error === "robot"; x.code = (j && j.error) || ("http_" + r.status); throw x; } }); })
         .then(function () { f.reset(); tsStop(); show("ok", "Thank you! Your message has been sent. We will get back to you as soon as possible."); })
-        .catch(function (x) { tsStop(); show("err", x && x.robot ? RB.need : "Sending did not work. Please try again later" + (C.email ? " or e-mail " + C.email : "") + "."); })
+        .catch(function (x) {
+          tsStop();
+          if (x && x.robot) { show("err", RB.need); return; }
+          // the message stays in the form; offer to send it from the visitor's own e-mail program instead (never lose a request)
+          show("err", "Sending did not work" + (x && x.code ? " (" + x.code + ")" : " (no connection)") + ". Your message is still here. Please try again" + (C.email ? ", or send it by e-mail instead:" : "."));
+          if (C.email) {
+            var a = document.createElement("a"); a.className = "small-link"; a.textContent = "Open my e-mail program with this message";
+            a.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+            var pe = msg.querySelector(".msg"); if (pe) { pe.appendChild(document.createTextNode(" ")); pe.appendChild(a); }
+          }
+        })
         .then(function () { btn.disabled = false; });
       return;
     }
