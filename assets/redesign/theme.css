@@ -821,3 +821,7 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 .journal .entry>button,.journal .entry .no,.journal .entry .name,.journal .entry.imagined .name,.journal .entry.imagined:not(.open) .name,.journal .entry.imagined>button:hover .name,.journal .entry.imagined .stamp,.journal .entry .spread,.journal .entry .spread dt,.journal .entry .spread dd,.journal .entry .spread p,.journal .entry .spread a.line,.journal .entry .plate,.journal .entry .plate .cap,.journal .entry .cap{color:#124A78!important}
 .journal .entry{border-bottom-color:#124A78}
 .journal .entry>button:hover .name,.journal .entry>button:focus-visible .name{color:#0C3557!important}
+
+/* v128: Work with us: titels en uitleg in hetzelfde VAIGA-blauw als het Discovery Journal (#124A78); bij hover op de donkere balk crème */
+.who strong,.who span{color:#124A78!important}
+.who a:hover strong,.who a:hover span,.who a:focus-visible strong,.who a:focus-visible span{color:var(--cream)!important}
