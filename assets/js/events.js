@@ -153,7 +153,7 @@
     return;
   }
   var d = parseDate(ev.date), cat = V.cat(ev.category), past = d && d < today;
-  var url = (C.siteUrl || location.origin) + "/event.html?e=" + encodeURIComponent(ev.id);
+  var url = (C.siteUrl || location.origin) + "/event?e=" + encodeURIComponent(ev.id);
   var time = ev.start ? esc(ev.start) + (ev.end ? " – " + esc(ev.end) : "") : "";
   var place = [ev.venue, ev.address, ev.city, ev.country].filter(Boolean).join(", ");
   // route destination: exact coordinates (lat/lng in events.js) if given, otherwise the address; none for placeholder events
