@@ -636,3 +636,10 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
  .m-what>div{grid-row:4!important}
  .m-what figure{grid-row:1/span 4!important}
 }
+
+/* v84 – agenda: flyer-aanvraag rechtsboven naast de kop */
+.k-head:has(.alerts){display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);column-gap:clamp(28px,5vw,80px);align-items:start}
+.k-head .alerts{grid-column:2;grid-row:1/span 2;margin-top:0;max-width:none;width:100%}
+.k-head .alerts>label:first-child{color:#173F50}
+.k-head .alerts input[type=email]{background:#fff;border-color:#173F50}
+@media(max-width:859px){.k-head:has(.alerts){grid-template-columns:1fr}.k-head .alerts{grid-column:1;grid-row:auto;margin-top:20px}}
