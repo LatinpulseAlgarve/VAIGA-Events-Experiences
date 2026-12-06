@@ -711,3 +711,7 @@ body .mast .menu-btn:hover,body .mast .lang-btn:hover{background:rgba(23,63,80,.
   body .mast .logo img{width:auto;height:58px}
   body .mast .lang-btn,body .mast .menu-btn{font-size:1rem;min-height:44px;padding:8px 20px}
 }
+
+/* Zin op de foto kleiner, zodat de foto meer opvalt (besluit gebruiker 2026-12-07) */
+main .quiet p.e,main .quiet p{font-size:clamp(1.25rem,3vw,2.5rem)!important;line-height:1.15!important;max-width:18em!important;font-weight:500!important}
+main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
