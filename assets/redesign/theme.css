@@ -1035,3 +1035,28 @@ section.journal:not(#x) h2 .d{position:relative;display:block;padding-bottom:.18
 section.journal:not(#x) h2 .d::after{content:"";position:absolute;left:0;bottom:0;width:var(--ul,3.8em);height:.2em;min-height:12px;background:url("swoosh-green.svg") no-repeat 0 50%/100% 100%;pointer-events:none}
 section.journal:not(#x) h2 .e{font-size:clamp(1.6rem,3.4vw,2.8rem);margin-top:6px}
 @media(max-width:600px){section.journal:not(#x) h2 .d::after{display:none}}
+
+/* v149 (2026-12-07): Music Arena "Who can join the fun?": six calm cards (icon, line, title, text, small swoosh in the card colour); no photos, no movement */
+section.m-for:not(#x){background:#F3EBDD!important;gap:28px}
+section.m-for:not(#x) .mf-head{display:grid;justify-items:center;gap:10px;text-align:center}
+section.m-for:not(#x) .mf-head,section.m-for:not(#x) .mf-head *{text-align:center!important;hyphens:none!important;-webkit-hyphens:none!important}
+section.m-for:not(#x) .mf-head h2{margin:0;font-weight:800;color:var(--grn)}
+section.m-for:not(#x) .mf-hsw{width:min(260px,60%);height:12px;display:block}
+section.m-for:not(#x) .mf-hsw path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round}
+section.m-for:not(#x) .m-all{margin:4px 0 0;max-width:46ch;font-style:italic;font-size:clamp(1.1rem,2.2vw,1.4rem);line-height:1.45;color:var(--grn)}
+section.m-for:not(#x) .mf-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+section.m-for:not(#x) .mf-grid li{--ac:#2A6079;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:20px 18px 14px;border:1.5px solid rgba(23,63,80,.18);border-radius:16px;background:var(--cream);min-width:0}
+section.m-for:not(#x) .mf-grid li.c2{--ac:#70A83B}
+section.m-for:not(#x) .mf-grid li.c3,section.m-for:not(#x) .mf-grid li.c5{--ac:#B75C3B}
+section.m-for:not(#x) .mf-grid li.c4{--ac:#173F50}
+section.m-for:not(#x) .mf-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+section.m-for:not(#x) .mf-iw{box-sizing:content-box;width:46px;padding-right:14px;margin-right:14px;border-right:2px solid var(--ac);display:grid;place-items:center;align-self:stretch}
+section.m-for:not(#x) .mf-ic{width:46px;height:46px;fill:none;stroke:var(--ac);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+section.m-for:not(#x) .mf-grid h3{margin:0;font-family:var(--d);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.15;color:var(--grn)}
+section.m-for:not(#x) .mf-grid p{margin:0;max-width:none;font-size:1.05rem;line-height:1.5;color:var(--inkd)}
+section.m-for:not(#x) .mf-sw{width:100%;height:10px;display:block;opacity:.6}
+section.m-for:not(#x) .mf-sw path{fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round}
+section.m-for:not(#x) .mf-grid li,section.m-for:not(#x) .mf-grid li *{text-align:left!important;hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:break-word}
+@media(min-width:700px){section.m-for:not(#x) .mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){section.m-for:not(#x) .mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){section.m-for:not(#x) .mf-grid li{padding:16px 12px 12px}section.m-for:not(#x) .mf-iw{width:36px;padding-right:10px;margin-right:10px}section.m-for:not(#x) .mf-ic{width:36px;height:36px}}
