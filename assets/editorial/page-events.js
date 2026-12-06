@@ -144,6 +144,7 @@
       months.sort().map(function (k) { return '<option value="' + k + '"' + (k === month ? " selected" : "") + ">" + esc(fmt(new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1), { month: "long", year: "numeric" })) + "</option>"; }).join("") + "</select>";
   }
   function wayUrl(e) {
+    if (e.hideRoute) return ""; // route-knop tijdelijk verborgen (zet hideRoute weg in events.js om terug te zetten)
     var place = [e.venue, e.address, e.city, e.country].filter(Boolean).join(", ");
     var dest = (e.lat && e.lng) ? e.lat + "," + e.lng : (!e.placeholder && (e.address || e.venue) ? place : "");
     return dest ? "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(dest) : "";

@@ -28,7 +28,7 @@
    =================================================================== */
 window.VAIGA_EVENTS = [
   { id: "latinova-2027-04-25", url: "event.latinova-2027-04-25.html", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",
-    venue: "Muralhas de Faro", city: "Faro", country: "Portugal",
+    venue: "Muralhas de Faro", city: "Faro", country: "Portugal", hideRoute: true,
     image: "assets/img/events/latinova-poster-v2-1080.jpg", imageSmall: "assets/img/events/latinova-poster-v2-320.jpg", flyer: true,
     descTitle: "LATINOVA",
     description: `Where Latin culture meets music, people & opportunity.
