@@ -816,3 +816,8 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 .ev-card.event .ev-pimg,.ev-card.event .ev-thumb:has(.ev-pimg){display:block;width:100%;height:auto;border:0!important;outline:0!important;box-shadow:none!important}
 .ev-list>li:has(.ev-pimg){display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 @media(max-width:600px){.ev-list>li:has(.ev-pimg){align-items:center}}
+
+/* v127: Discovery Journal: namen (Muralhas, Porto, Sevilla ...), nummers, labels en de teksten die na het klikken openen in het VAIGA-blauw van het logo (#124A78) */
+.journal .entry>button,.journal .entry .no,.journal .entry .name,.journal .entry.imagined .name,.journal .entry.imagined:not(.open) .name,.journal .entry.imagined>button:hover .name,.journal .entry.imagined .stamp,.journal .entry .spread,.journal .entry .spread dt,.journal .entry .spread dd,.journal .entry .spread p,.journal .entry .spread a.line,.journal .entry .plate,.journal .entry .plate .cap,.journal .entry .cap{color:#124A78!important}
+.journal .entry{border-bottom-color:#124A78}
+.journal .entry>button:hover .name,.journal .entry>button:focus-visible .name{color:#0C3557!important}
