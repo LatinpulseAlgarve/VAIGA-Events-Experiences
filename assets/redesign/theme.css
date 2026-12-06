@@ -620,3 +620,10 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 
 /* v81 – Music Arena: uitlegblok iets lager, ruimte onder de slogan (niet lager dan de foto) */
 @media(min-width:860px){.m-what .label{margin-top:16px!important}}
+
+/* v82 – Music Arena: tekst eindigt nooit onder de onderkant van de foto; smalle laptop = foto onder de tekst */
+@media(min-width:860px){.m-what .label{margin-top:clamp(4px,.9vw,14px)!important}}
+@media(min-width:860px) and (max-width:1279px){
+ .m-what{grid-template-columns:1fr!important}
+ .m-what figure{grid-column:1!important;grid-row:auto!important;margin:24px 0 0!important;max-width:620px!important}
+}
