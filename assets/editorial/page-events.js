@@ -25,6 +25,8 @@
     "Event concepts:": ["Conceitos de evento:", "Conceptos de evento:", "Eventconcepten:"],
     "Choose event concepts": ["Escolher conceitos de evento", "Elegir conceptos de evento", "Kies eventconcepten"],
     "Navigate": ["Navegar", "Navegar", "Navigeren"],
+    "Explore event": ["Explorar evento", "Explorar evento", "Bekijk event"],
+    "Show me the way": ["Mostra-me o caminho", "Muéstrame el camino", "Wijs me de weg"],
     "+ Add to calendar": ["+ Adicionar ao calendário", "+ Añadir al calendario", "+ Aan agenda toevoegen"],
     "Share…": ["Partilhar…", "Compartir…", "Delen…"],
     "Event": ["Evento", "Evento", "Evenement"],
@@ -141,13 +143,18 @@
       '<select class="ev-month" data-month aria-label="' + esc(t("Filter by month")) + '"><option value="">' + esc(t("Any month")) + "</option>" +
       months.sort().map(function (k) { return '<option value="' + k + '"' + (k === month ? " selected" : "") + ">" + esc(fmt(new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1), { month: "long", year: "numeric" })) + "</option>"; }).join("") + "</select>";
   }
-  function routeLink(e) {
+  function wayUrl(e) {
     var place = [e.venue, e.address, e.city, e.country].filter(Boolean).join(", ");
     var dest = (e.lat && e.lng) ? e.lat + "," + e.lng : (!e.placeholder && (e.address || e.venue) ? place : "");
-    return dest ? '<a class="ev-chip ev-route" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">' + esc(t("Navigate")) + " ↗</a>" : "";
+    return dest ? "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(dest) : "";
+  }
+  function routeLink(e) {
+    var u = wayUrl(e);
+    return u ? '<a class="ev-chip ev-route" rel="noopener" href="' + u + '">' + esc(t("Navigate")) + " ↗</a>" : "";
   }
   function row(e) {
-    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></div>" + routeLink(e) + "</li>";
+    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></div>" +
+      '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + " →</a>" + routeLink(e) + "</div></li>";
   }
   function drawList() {
     var list = upcoming().filter(function (e) {
@@ -230,7 +237,11 @@
     var maps = function (q) { return "https://www.google.com/maps/" + q; };
     detail.innerHTML =
       '<div class="ev-main"><figure class="ev-flyer' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" data-zoom ') : media(ev, true)) + "</figure>" +
-      (ev.description ? h("About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" : "") +
+      (function () {
+        var w = wayUrl(ev), d = ev.description ? h("About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" : "";
+        var btn = w ? '<a class="ev-way" rel="noopener" href="' + w + '">' + esc(t("Show me the way")) + " ↗</a>" : "";
+        return d || btn ? '<div class="ev-about">' + d + btn + "</div>" : "";
+      })() +
       (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.practical && ev.practical.length ? h("Practical information") + '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
