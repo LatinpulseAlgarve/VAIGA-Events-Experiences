@@ -698,3 +698,7 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .end .e,.end .label,.end em{color:#9A4A2D}
 .end p,.end li{color:var(--inkd)}
 .end .bar,.end .go.dark{background:#173F50;color:var(--cream)}
+
+/* v98: route-knop onder posters en in de eventlijst */
+.next .route{margin:14px 0 0}
+.ev-route{margin:8px 0 0}
