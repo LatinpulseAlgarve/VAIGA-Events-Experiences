@@ -580,3 +580,9 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .m-head .m-tag .e{margin-top:0!important}
 .m-what figure{margin:32px 0 0;grid-column:1/-1}.m-what figure img{width:100%;height:auto;display:block}
 .m-what figure{max-width:620px}
+
+/* v72 – standfoto's: foto met de dame onder de twee andere, links en rechts verticaal gelijk */
+.stand{grid-template-columns:1fr 1fr!important}
+.stand-lead,.stand-row{display:contents}
+.stand .stand-lady{grid-column:1/-1!important;width:100%!important}
+@media(max-width:619px){.stand{grid-template-columns:1fr!important}}
