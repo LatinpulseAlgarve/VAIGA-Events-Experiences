@@ -786,6 +786,7 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
   .ev-detail>.ev-main>*{grid-column:1/-1}
   .ev-detail>.ev-main>.ev-flyer{grid-column:1;grid-row:1/span 4;max-width:none}
   .ev-detail>.ev-main>.ev-about{grid-column:2;grid-row:2/span 2;display:grid;gap:18px;justify-items:start}
+  .ev-detail>.ev-main>.ev-way{grid-column:1;grid-row:5;justify-self:start}
   .ev-detail>.ev-main>.ev-about>.ev-h{margin-top:0}
   .ev-detail>.ev-main>.ev-about>.ev-desc{margin:0;max-width:none}
   .ev-detail>.ev-side{grid-column:2;grid-row:3;position:static}

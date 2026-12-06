@@ -237,11 +237,8 @@
     var maps = function (q) { return "https://www.google.com/maps/" + q; };
     detail.innerHTML =
       '<div class="ev-main"><figure class="ev-flyer' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" data-zoom ') : media(ev, true)) + "</figure>" +
-      (function () {
-        var w = wayUrl(ev), d = ev.description ? h("About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" : "";
-        var btn = w ? '<a class="ev-way" rel="noopener" href="' + w + '">' + esc(t("Show me the way")) + " ↗</a>" : "";
-        return d || btn ? '<div class="ev-about">' + d + btn + "</div>" : "";
-      })() +
+      (wayUrl(ev) ? '<a class="ev-way" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + " ↗</a>" : "") +
+      (ev.description ? '<div class="ev-about">' + h("About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div></div>" : "") +
       (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.practical && ev.practical.length ? h("Practical information") + '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
