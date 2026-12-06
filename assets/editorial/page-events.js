@@ -218,6 +218,22 @@
       var s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
     }
   }
+  // "Be part of" block of an event (event field join: true): intro, one button per category, closing line
+  function joinBlock() {
+    var q = preview ? "&preview=1" : "";
+    var items = [
+      ["MUSICIAN", "Express your interest", "artist"], ["DJ", "Express your interest", "artist"],
+      ["FOOD & DRINKS", "Join as a vendor", "partnership"], ["MARKET & PRODUCTS", "Join as an exhibitor", "partnership"],
+      ["SPONSOR", "Explore partnership", "sponsor"], ["VOLUNTEER", "Offer your help", "partnership"],
+      ["OTHER IDEAS", "Tell us more", "general"]
+    ];
+    return '<section class="ev-join"><h2 class="ev-h">' + esc(t("Would you like to be part of LATINOVA?")) + "</h2><p>" +
+      esc(t("Are you an artist, entrepreneur, food specialist or simply enthusiastic about Latin culture? Let us know what you can contribute. We are open to ideas, new encounters and collaborations!")) + "</p>" +
+      '<ul class="ev-join-list">' + items.map(function (x) {
+        return '<li><span class="ev-join-cat">' + esc(t(x[0])) + '</span><a class="go" href="contact.html?topic=' + x[2] + q + '">' + esc(t(x[1])) + "</a></li>";
+      }).join("") + "</ul><p>" + esc(t("Have something to bring to LATINOVA? We'd love to hear from you!")) + "</p></section>";
+  }
+
   function drawDetail() {
     var titleEl = $("[data-event-title]"), metaEl = $("[data-event-meta]"), back = $("[data-event-back]");
     if (back) back.textContent = t("Events");
@@ -249,8 +265,7 @@
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.practical && ev.practical.length ? h("Practical information") + '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.program || ev.lineup || ev.practical ? "" : note("The rest of the information will follow.")) +
-      (ev.join && !past && ev.status !== "cancelled" ? '<section class="ev-join"><h2 class="ev-h">' + esc(t("Would you like to help build or organise this event, or be part of it?")) + "</h2><p>" + esc(t("This event is still in its starting phase, and you are very welcome to be part of it.")) + "</p><p>" + esc(t("Musicians, singers, DJs and dancers, sponsors, a stand or a food and drink stall, a helping hand or a good idea: everyone who would like to help organise this event is welcome.")) + "</p>" + '<div class="ev-actions"><a class="go" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Tell us how you would like to join")) + '</a>' +
-        '<a class="ev-chip" href="contact.html?topic=artist' + (preview ? "&preview=1" : "") + '">' + esc(t("Musician or artist")) + '</a><a class="ev-chip" href="contact.html?topic=sponsor' + (preview ? "&preview=1" : "") + '">' + esc(t("Sponsor or partner")) + '</a><a class="ev-chip" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Stand or helping hand")) + "</a></div></section>" : "") +
+      (ev.join && !past && ev.status !== "cancelled" ? joinBlock() : "") +
       (ev.gallery && ev.gallery.length ? '<div class="ev-gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy" tabindex="0" role="button" aria-haspopup="dialog" data-zoom>'; }).join("") + "</div>" : "") + "</div>";
   }
   if (detail) {

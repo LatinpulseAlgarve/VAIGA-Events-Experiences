@@ -40,7 +40,7 @@ We are currently scouting for exciting Latin musicians, DJs, performers, Latin f
 From live music and dance to authentic flavours, art, lifestyle and inspiring encounters – LATINOVA creates a space where cultures connect, talent gets discovered and new collaborations can grow.
 
 Are you part of the Latin scene? An artist, entrepreneur, creator or cultural enthusiast? We'd love to hear from you.`,
-    status: "provisional" }
+    status: "provisional", join: true }
 ];
 
 /* Festa Retro: every second Saturday of the month, from January 2027; the next 12 dates appear by themselves.
