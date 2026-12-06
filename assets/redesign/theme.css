@@ -715,3 +715,18 @@ body .mast .menu-btn:hover,body .mast .lang-btn:hover{background:rgba(23,63,80,.
 /* Zin op de foto kleiner, zodat de foto meer opvalt (besluit gebruiker 2026-12-07) */
 main .quiet p.e,main .quiet p{font-size:clamp(1.25rem,3vw,2.5rem)!important;line-height:1.15!important;max-width:18em!important;font-weight:500!important}
 main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
+
+/* Niets afgesneden op telefoon en tablet (besluit gebruiker 2026-12-07): lange kopjes breken af, tabellen passen in beeld */
+@media(max-width:900px){
+  .entry .name,.who strong,.resident .d,.p-res .d,.one{white-space:normal!important;overflow-wrap:break-word;hyphens:auto}
+  main h1,main h2,main h3,main p,main li,main a,main span{overflow-wrap:break-word}
+  .legal-doc table{min-width:0!important;width:100%;table-layout:fixed;font-size:.8rem}
+  .legal-doc th,.legal-doc td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto}
+}
+@media(max-width:700px){
+  .legal-doc table,.legal-doc tbody,.legal-doc tr,.legal-doc td{display:block;width:100%}
+  .legal-doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .legal-doc tr{border:2px solid var(--grn,#173F50);margin:0 0 14px;padding:4px 0}
+  .legal-doc td{border:0;padding:6px 12px;font-size:.95rem;hyphens:none;overflow-wrap:break-word}
+  .legal-doc td[data-label]::before{content:attr(data-label);display:block;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#8F4128}
+}
