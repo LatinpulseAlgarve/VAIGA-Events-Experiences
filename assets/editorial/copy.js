@@ -120,6 +120,8 @@ const Q = {
 /* Version 3 wording: partner experience and resident DJ. [English, Português, Español, Nederlands].
    PT, ES and NL were written by Claude and still need a native-speaker check. */
 Object.assign(T, {
+  abH1a: ["Two languages.","Duas línguas.","Dos idiomas.","Twee talen."],
+  abH1b: ["One invitation.","Um convite.","Una invitación.","Eén uitnodiging."],
   abHi: ["Olá, hallo, hello, hola! How nice that you're here.","Olá, hallo, hello, hola! Que bom teres vindo.","¡Olá, hallo, hello, hola! Qué bien que estés aquí.","Olá, hallo, hello, hola! Wat leuk dat je er bent."],
   abVai: ["Portuguese for “go”.","Em português: põe-te a caminho.","En portugués significa «ve».","Portugees voor ‘ga’."],
   abGa: ["Dutch for “go”.","Em neerlandês quer dizer “vai”.","En neerlandés significa «ve».","Gewoon Nederlands: kom in beweging."],
