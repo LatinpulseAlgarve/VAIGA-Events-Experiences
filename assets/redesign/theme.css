@@ -994,3 +994,10 @@ section.journal:not(#x) .entry .spread .plate{display:none}
 section.journal:not(#x) .entry .spread{grid-template-columns:minmax(0,1fr)}
 section.journal:not(#x) .entry .spread dd{max-width:60ch}
 @media(max-width:600px){section.journal:not(#x) .entry .spread dd{max-width:none}}
+
+/* v147 (2026-12-07): Discovery Journal: opening a row no longer depends on animating grid rows (not reliable in every browser): closed = hidden, open = shown with a short fade */
+section.journal:not(#x) .entry>button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+section.journal:not(#x) .entry .body{display:none;visibility:visible;transition:none;grid-template-rows:none}
+section.journal:not(#x) .entry.open .body{display:block;animation:jOpen .45s ease both}
+section.journal:not(#x) .entry .body>div{overflow:visible}
+@keyframes jOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
