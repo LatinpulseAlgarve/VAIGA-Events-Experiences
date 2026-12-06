@@ -905,3 +905,17 @@ main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
   .ev-main>.ev-join .ev-join-list .go:not(#x){background:var(--cream);color:#173F50;border-color:var(--cream)}
   .ev-main>.ev-join .ev-join-list .go:not(#x):hover{background:var(--gold);color:var(--inkd);border-color:var(--gold)}
 }
+
+/* v139 (2026-12-06): Latinova "be part of" cards: category, headline, short text and one button per card */
+.ev-join-list{align-items:stretch}
+.ev-join-list li:not(#x){grid-template-rows:auto auto 1fr auto;text-align:left;align-content:start;row-gap:8px;padding:18px 16px;border:1px solid rgba(243,235,221,.35);border-radius:6px}
+.ev-join-cat:not(#x){justify-content:flex-start;text-align:left;font-weight:800;letter-spacing:.04em}
+.ev-join-cat i{font-style:normal;margin-right:6px}
+.ev-join-list li h3{margin:0;font-size:1.15rem;line-height:1.25}
+.ev-join-list li p{margin:0;font-size:1rem;line-height:1.5}
+.ev-join-list .go:not(#x){min-height:48px;height:auto;align-self:end;margin-top:8px}
+@media(max-width:700px){
+  .ev-join-list:not(#x){grid-template-columns:1fr}
+  .ev-join-list li:last-child:not(#x):not(#y){width:auto;justify-self:stretch;grid-column:auto}
+}
+.ev-join-sub{margin:0}

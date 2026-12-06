@@ -222,15 +222,18 @@
   function joinBlock() {
     var q = preview ? "&preview=1" : "";
     var items = [
-      ["MUSICIAN", "Express your interest", "lat_musician"], ["DJ", "Express your interest", "lat_dj"],
-      ["FOOD & DRINKS", "Join as a vendor", "lat_food"], ["MARKET & PRODUCTS", "Join as an exhibitor", "lat_market"],
-      ["SPONSOR", "Explore partnership", "lat_sponsor"], ["VOLUNTEER", "Offer your help", "lat_volunteer"],
-      ["OTHER IDEAS", "Tell us more", "lat_other"]
+      ["\uD83C\uDFA4", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Express your interest", "lat_musician"],
+      ["\uD83C\uDFA7", "DJ", "Bring your rhythm to LATINOVA", "Are you a DJ with a passion for Latin and international music? Get in touch.", "Express your interest", "lat_dj"],
+      ["\uD83C\uDF7D", "FOOD & DRINKS", "Share your flavours", "Restaurants, food trucks, caterers and creative food concepts are welcome.", "Join as a food vendor", "lat_food"],
+      ["\uD83D\uDECD", "MARKET & PRODUCTS", "Show what you have to offer", "Handmade products, crafts, local brands and unique creations.", "Join as an exhibitor", "lat_market"],
+      ["\uD83E\uDD1D", "SPONSOR", "Let's create something together", "Support LATINOVA and become part of an international cultural initiative.", "Explore partnership", "lat_sponsor"],
+      ["\uD83D\uDE4C", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
+      ["\uD83D\uDCA1", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
-    return '<section class="ev-join"><h2 class="ev-h">' + esc(t("Would you like to be part of LATINOVA?")) + "</h2><p>" +
-      esc(t("Let us know what you can contribute. We are open to ideas, new encounters and collaborations!")) + "</p>" +
+    return '<section class="ev-join"><h2 class="ev-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="ev-join-sub"><b>' + esc(t("Many talents. Many cultures. One meeting place.")) + "</b></p><p>" +
+      esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share, there's a place for you at LATINOVA.")) + "</p>" +
       '<ul class="ev-join-list">' + items.map(function (x) {
-        return '<li><span class="ev-join-cat">' + esc(t(x[0])) + '</span><a class="go" href="contact.html?topic=' + x[2] + q + '">' + esc(t(x[1])) + "</a></li>";
+        return '<li><span class="ev-join-cat"><i aria-hidden="true">' + x[0] + "</i> " + esc(t(x[1])) + "</span><h3>" + esc(t(x[2])) + "</h3><p>" + esc(t(x[3])) + '</p><a class="go" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
       }).join("") + "</ul></section>";
   }
 
