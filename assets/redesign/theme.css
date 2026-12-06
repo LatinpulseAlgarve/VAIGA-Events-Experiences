@@ -981,3 +981,10 @@ section.journal:not(#x) .entry .stamp{border:1.5px solid #173F50!important;borde
 section.journal:not(#x) .entry.found .stamp,section.journal:not(#x) .entry.exploring .stamp{background:#9CCC5A!important;border-color:#9CCC5A!important}
 section.journal:not(#x) a.tip:not(#y){background:#173F50;color:#fff;border-radius:6px;text-decoration:none;padding:18px 32px}
 section.journal:not(#x) a.tip:not(#y):hover,section.journal:not(#x) a.tip:not(#y):focus-visible{background:#0F2E3C;color:#fff}
+
+/* v100 (2026-12-07): logo in de kop ca. 10% kleiner, meer ruimte tussen logo, scheidingslijn en slogan; menu ongewijzigd */
+body .mast .logo img{width:min(41.4vw,171px)}
+@media(min-width:900px){
+  body .mast .logo img{width:auto;height:52px}
+  body .statement{margin-left:30px!important;padding-left:30px!important}
+}
