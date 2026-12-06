@@ -11,6 +11,11 @@
    - FORM_ENDPOINT     (type Secret, optional): FormSubmit address; default https://formsubmit.co/ajax/info@vaiga.eu.
                        Better later: the random FormSubmit alias (from the FormSubmit e-mail) so bots cannot post
                        to FormSubmit directly with the e-mail address.
+   - RESEND_API_KEY    (Secret, optional): if set together with FROM_ADDRESS, the message is mailed straight through Resend
+                       (the same mail service as vaiga-alerts; no FormSubmit needed). Recommended: FormSubmit often refuses
+                       requests that come from a server (error "send_failed").
+   - FROM_ADDRESS      (Text, optional): sender, e.g. "VAIGA Website <events@vaiga.eu>" (address set up with Resend)
+   - MAIL_TO           (Text, optional): where messages go; default info@vaiga.eu
    Nothing is stored by this Worker. */
 
 const ALLOWED_ORIGINS = ["https://vaiga.eu", "https://www.vaiga.eu"];
@@ -74,15 +79,30 @@ export default {
       if (typeof v === "string" && v.length) out.append(k, v.slice(0, 8000));
     }
     if (!out.get("email") || !out.get("message")) return reply(400, { success: false, error: "missing" }, okOrigin);
+    // 2a. preferred: Resend (when configured)
+    if (env.RESEND_API_KEY && env.FROM_ADDRESS) {
+      const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const msg = String(out.get("message") || "");
+      const payload = { from: env.FROM_ADDRESS, to: [env.MAIL_TO || "info@vaiga.eu"], subject: String(out.get("_subject") || "[VAIGA] Message").replace(/[\r\n]+/g, " ").slice(0, 200), html: "<div style=\"font:16px/1.55 Arial,sans-serif;white-space:pre-wrap\">" + esc(msg) + "</div>", text: msg };
+      const rt = String(out.get("email") || "");
+      if (/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(rt)) payload.reply_to = rt;
+      try {
+        const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { "Authorization": "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        if (!r.ok) { console.log("resend failed", r.status, await r.text().catch(() => "")); return reply(502, { success: false, error: "send_failed" }, okOrigin); }
+      } catch (e) { return reply(502, { success: false, error: "send_failed" }, okOrigin); }
+      return reply(200, { success: true }, okOrigin);
+    }
+    // 2b. fallback: FormSubmit
     try {
       const r = await fetch(env.FORM_ENDPOINT || DEFAULT_ENDPOINT, {
         method: "POST",
         headers: { "Accept": "application/json", "Origin": "https://vaiga.eu", "Referer": "https://vaiga.eu/contact.html" },
         body: out
       });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.success === false || j.success === "false") return reply(502, { success: false, error: "send_failed" }, okOrigin);
-    } catch (e) { return reply(502, { success: false, error: "send_failed" }, okOrigin); }
+      const t = await r.text().catch(() => "");
+      let j = {}; try { j = JSON.parse(t); } catch (e) {}
+      if (!r.ok || j.success === false || j.success === "false") { console.log("formsubmit failed", r.status, t.slice(0, 300)); return reply(502, { success: false, error: "send_failed" }, okOrigin); }
+    } catch (e) { console.log("formsubmit error", String(e)); return reply(502, { success: false, error: "send_failed" }, okOrigin); }
     return reply(200, { success: true }, okOrigin);
   }
 };

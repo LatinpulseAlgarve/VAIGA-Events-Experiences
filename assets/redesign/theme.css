@@ -723,3 +723,8 @@ main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
   .end .two>figure{order:2;margin:20px 0!important}
   .end .two>div>a{order:3;align-self:center}
 }
+
+/* v102: foutmelding in formulieren is duidelijk een fout (niet groen/geel zoals een succesmelding) */
+.msg.err{background:#F6E3DA!important;color:#6B2A14!important;border:2px solid #B75C3B!important}
+.msg.err *{color:#6B2A14!important}
+.msg.err a{text-decoration:underline;font-weight:700}
