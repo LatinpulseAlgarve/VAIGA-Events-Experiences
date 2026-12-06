@@ -230,7 +230,7 @@
     var maps = function (q) { return "https://www.google.com/maps/" + q; };
     detail.innerHTML =
       '<div class="ev-main"><figure class="ev-flyer' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" data-zoom ') : media(ev, true)) + "</figure>" +
-      (ev.description ? h("About this event") + '<p class="ev-desc">' + esc(ev.description) + "</p>" : "") +
+      (ev.description ? h("About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" : "") +
       (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.practical && ev.practical.length ? h("Practical information") + '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
