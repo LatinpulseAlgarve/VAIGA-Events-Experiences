@@ -661,3 +661,12 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 @media(max-width:859px){.k-head .alerts{grid-template-columns:1fr}.k-head .alerts>*{grid-column:1!important;grid-row:auto!important}}
 /* v89 – flyer-vak uit het Dates-blok verwijderd (blijft op de agenda en onderaan de homepage) */
 /* v90 */
+
+/* v91 – agenda: flyer-vak compacter (tekst links dicht bij elkaar, vakken rechts dicht bij elkaar) */
+.k-head .alerts{row-gap:6px}
+.k-head .alerts>label:first-child{align-self:end}
+.k-head .alerts>.lead{align-self:start;margin:0}
+.k-head .alerts-ts:empty{display:none}
+.k-head .alerts-st{min-height:0}
+.k-head .alerts .go{margin-top:6px}
+.k-head:has(.alerts){padding-bottom:28px!important}
