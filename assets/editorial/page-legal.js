@@ -89,6 +89,13 @@
     var code = CODES[lang];
     if (!docs.some(function (d) { return d.getAttribute("data-doc-lang") === code; })) code = "en";
     docs.forEach(function (d) { d.hidden = d.getAttribute("data-doc-lang") !== code; });
+    // every table cell gets its column name, so that on a phone the rows can stand under each other (nothing cut off)
+    Array.prototype.forEach.call(document.querySelectorAll(".legal-doc table"), function (tb) {
+      var heads = Array.prototype.map.call(tb.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+      Array.prototype.forEach.call(tb.querySelectorAll("tbody tr"), function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, i) { if (heads[i]) td.setAttribute("data-label", heads[i]); });
+      });
+    });
     var h = location.hash && location.hash.slice(1);
     if (h) { var t = [].filter.call(document.querySelectorAll('[id="' + h.replace(/"/g, "") + '"]'), function (n) { return !n.closest("[hidden]"); })[0]; if (t) t.scrollIntoView(); }
   }
