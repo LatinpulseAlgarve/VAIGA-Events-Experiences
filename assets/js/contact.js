@@ -37,10 +37,10 @@
   if (tsKey && sendWrap) {
     var rb = document.createElement("div");
     rb.className = "robot-box";
-    rb.innerHTML = '<label class="check"><input type="checkbox" name="not_robot" value="1"> <span><span>' + V.esc(RB.robot) + '</span> *</span></label><p class="robot-st" aria-live="polite"></p><div class="robot-ts"></div>';
+    rb.innerHTML = '<p class="robot-st" aria-live="polite"></p><div class="robot-ts"></div>';
     f.insertBefore(rb, msg && msg.parentNode === f ? msg : sendWrap);
   }
-  var cbRobot = f.querySelector('input[name="not_robot"]');
+  var robotOn = !!f.querySelector(".robot-ts");
   function tsStatus(t) { var st = f.querySelector(".robot-st"); if (st) st.textContent = t || ""; }
   function tsLoad(done) {
     if (window.turnstile) { done(); return; }
@@ -60,7 +60,6 @@
         tsId = window.turnstile.render(el, {
           sitekey: tsKey, theme: "dark", appearance: "interaction-only", language: (document.documentElement.lang || "en").slice(0, 2),
           callback: function (t) {
-            if (!cbRobot || !cbRobot.checked) { tsTok = ""; return; }
             tsTok = t; tsStatus(RB.ok);
             // a "still running" note from an early send must not stay on screen; and a send that was waiting for the check goes out now
             if (pending) { pending = false; msg.innerHTML = ""; f.dispatchEvent(new Event("submit", { cancelable: true })); }
@@ -75,15 +74,13 @@
   }
   function tsStop() {
     tsTok = ""; pending = false; tsStatus("");
-    if (cbRobot) cbRobot.checked = false;
     try { if (tsId !== null && window.turnstile) window.turnstile.reset(tsId); } catch (x) {}
   }
-  function preload() { if (preloaded || !tsKey) return; preloaded = true; tsLoad(function () {}); }
+  function preload() { if (preloaded || !robotOn) return; preloaded = true; tsStart(); }   // one Cloudflare check only: starts when the visitor begins the form (invisible; a box shows only if Cloudflare needs one)
   f.addEventListener("focusin", preload); f.addEventListener("touchstart", preload, { passive: true });
-  if (cbRobot) cbRobot.addEventListener("change", function () { msg.innerHTML = ""; if (cbRobot.checked) tsStart(); else tsStop(); });
   function robotOk() {
-    if (!cbRobot) return true;                       // no key configured: no check
-    if (!cbRobot.checked) { show("err", RB.need); return false; }
+    if (!robotOn) return true;                       // no key configured: no check
+    preload();
     if (!tsTok) { if (tsFailed) { show("err", RB.load); } else { pending = true; show("ok", RB.wait); } return false; }
     return true;
   }
@@ -117,7 +114,7 @@
       fd.append("_captcha", "false");
       fd.append("name", name); fd.append("email", email); fd.append("phone", phone);
       fd.append("message", body);
-      if (C.formGateway && cbRobot) fd.append("cf-turnstile-response", tsTok);   // checked by the gateway with Cloudflare
+      if (C.formGateway && robotOn) fd.append("cf-turnstile-response", tsTok);   // checked by the gateway with Cloudflare
       fetch(sendTo, { method: "POST", headers: { "Accept": "application/json" }, body: fd })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || (j && (j.success === false || j.success === "false"))) { var x = new Error(); x.robot = j && j.error === "robot"; x.code = (j && j.error) || ("http_" + r.status); throw x; } }); })
         .then(function () { f.reset(); tsStop(); show("ok", "Thank you! Your message has been sent. We will get back to you as soon as possible."); })
