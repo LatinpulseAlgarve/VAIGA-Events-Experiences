@@ -228,7 +228,7 @@
       ["OTHER IDEAS", "Tell us more", "lat_other"]
     ];
     return '<section class="ev-join"><h2 class="ev-h">' + esc(t("Would you like to be part of LATINOVA?")) + "</h2><p>" +
-      esc(t("Are you an artist, entrepreneur, food specialist or simply enthusiastic about Latin culture? Let us know what you can contribute. We are open to ideas, new encounters and collaborations!")) + "</p>" +
+      esc(t("Let us know what you can contribute. We are open to ideas, new encounters and collaborations!")) + "</p>" +
       '<ul class="ev-join-list">' + items.map(function (x) {
         return '<li><span class="ev-join-cat">' + esc(t(x[0])) + '</span><a class="go" href="contact.html?topic=' + x[2] + q + '">' + esc(t(x[1])) + "</a></li>";
       }).join("") + "</ul></section>";
