@@ -659,3 +659,4 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .k-head .alerts>.lead{grid-column:1;grid-row:2;margin:0}
 .k-head .alerts>:not(label:first-child):not(.lead){grid-column:2}
 @media(max-width:859px){.k-head .alerts{grid-template-columns:1fr}.k-head .alerts>*{grid-column:1!important;grid-row:auto!important}}
+/* v89 – flyer-vak uit het Dates-blok verwijderd (blijft op de agenda en onderaan de homepage) */
