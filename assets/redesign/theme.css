@@ -679,3 +679,11 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 /* v93: posters on the home page link to their page */
 .retro-head{color:inherit;text-decoration:none}
 .retro-head:hover strong{text-decoration:underline;text-underline-offset:6px}
+
+/* v94: Vai + Ga explanation closer together */
+.a-words{gap:6px}
+.a-words>div{gap:0}
+.a-words>div .d,.a-words p.d{line-height:1!important}
+.a-words i{line-height:.9!important}
+.a-words .a-sum{margin-top:10px;padding-top:18px}
+@media(min-width:900px){.a-words{column-gap:clamp(12px,2vw,28px)}}
