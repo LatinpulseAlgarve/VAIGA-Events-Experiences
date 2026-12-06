@@ -1123,3 +1123,27 @@ section.together:not(#x) .tg-iw{width:100%!important}
 .k-head .alerts.cal .go{border-radius:999px!important;color:#fff!important;background:#5F9A2E!important}
 .k-head .alerts.cal .go:hover{background:#4D7C22!important}
 .k-head .alerts.cal .cal-title{margin-inline:auto}
+
+/* Music Arena: blok "How to book" (voorbeeld gebruiker 2026-12-07) */
+.m-book{--navy:#173F50;--sand:#FBF7EF;--ink:#173F50;--text:#173F50;--line:#70A83B;--acc:#9A4A2D;--terra:#9A4A2D;--green:#4D7C22;color:#173F50;background:#FBF7EF;border-block:3px solid #70A83B}
+.m-book .label{color:#9A4A2D;text-transform:uppercase;letter-spacing:.04em;font-weight:800;display:flex;align-items:center;gap:22px;margin:0 0 28px}
+.m-book .label::after{content:"";flex:1;height:3px;background:#70A83B}
+.mb-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.m-book h2.d{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;margin:0 0 18px;color:#173F50}
+.m-book .mb-arena{color:#B75C3B}
+.m-book .mb-sub{font:800 clamp(1.25rem,2.4vw,1.9rem)/1.25 var(--b,inherit);margin:0 0 20px;color:#173F50}
+.m-book .mb-p{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.6;max-width:36em;margin:0 0 30px;color:#29251F}
+.mb-btns{display:flex;flex-wrap:wrap;gap:16px}
+.mb-b{display:inline-flex;align-items:center;gap:14px;padding:16px 28px;border-radius:999px;font-weight:800;font-size:1.15rem;text-decoration:none;min-height:58px;border:2px solid #173F50;color:#173F50;background:transparent;transition:background .25s,color .25s,transform .25s}
+.mb-b svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mb-b .mb-arr{width:18px;height:18px}
+.mb-go{background:#4D8F14;border-color:#4D8F14;color:#fff;box-shadow:0 6px 16px rgba(23,63,80,.2)}
+.mb-go:hover{background:#3F7810;border-color:#3F7810;transform:translateY(-2px)}
+.mb-more:hover{background:#173F50;color:#FBF7EF}
+.mb-list{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.mb-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;align-items:start}
+.mb-list svg{width:56px;height:56px;fill:none;stroke:#4D8F14;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mb-list h3{font-size:clamp(1.3rem,2vw,1.7rem);margin:0 0 6px;color:#173F50}
+.mb-list p{margin:0;font-size:1.15rem;line-height:1.45;color:#29251F}
+@media(min-width:900px){.mb-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}.mb-list{border-left:2px solid #B75C3B;padding-left:44px;align-content:center}}
+@media(max-width:599px){.mb-b{width:100%;justify-content:center}}
