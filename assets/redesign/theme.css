@@ -748,14 +748,29 @@ main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
 main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!important;right:auto!important;max-width:none!important}
 
 /* v104: datum + dag op elke Festa Retro-flyer */
-/* v110: Festa Retro-flyer in hetzelfde kader als Latinova: logo links, datum rechts, flyer ongemoeid eronder */
-.fl-wrap{display:block;background:#FCF0E0;padding:3% 3% 3%}
-.fl-wrap>img{display:block;width:100%;height:auto}
-.fl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:3%}
-.fl-logo{display:block;width:34%!important;max-width:150px;height:auto!important;border-radius:0!important;filter:none!important}
-.fl-date{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:.2em .6em .3em;background:#F4BE2C;border:2px solid #0A2A47;text-align:center;line-height:1.05;font-family:Manrope,sans-serif;box-sizing:border-box}
-.fl-date,.fl-date *{color:#0A2A47!important;text-shadow:none!important}
-.fl-date small,.fl-date em{font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.fl-date b{font-size:1.8rem;font-weight:800;line-height:1.05}
-@media(min-width:900px){.fl-date small,.fl-date em{font-size:.72rem}.fl-date b{font-size:2.2rem}}
-.fl-wrap .fl-logo{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;object-fit:contain!important;aspect-ratio:auto!important}
+/* v112: Festa Retro-flyer in precies dezelfde opzet als de Latinova-flyer (kader, logo, datum, titel, foto, groen vak, locatie) */
+.rf{display:block;position:relative;width:100%;aspect-ratio:1;container-type:inline-size;background:#FCF0E0;border:1.7cqw solid #0A2A47;box-sizing:border-box;overflow:hidden;font-family:Manrope,sans-serif;color:#0A2A47;line-height:1.1}
+.rf,.rf *{text-shadow:none!important}.rf-date,.rf-date *{color:#0A2A47!important}.rf-place,.rf-place b{color:#FCF0E0!important}.rf-place i{color:#cfe0e6!important}.rf-day{color:#FCF0E0!important}.rf-green{color:#0A2A47!important}.rf-tag{color:#B75C3B!important}
+.rf>*{position:absolute;display:block;box-sizing:border-box}
+.rf-logo{left:5.8cqw;top:4.8cqw;width:25cqw;height:6.6cqw;background:url(../img/logo-brand.svg) left center/contain no-repeat}
+.rf-date{left:72.6cqw;top:4.3cqw;width:20.8cqw;height:14.4cqw;background:#F4BE2C;border:.6cqw solid #0A2A47;text-align:center;padding-top:.6cqw}
+.rf-date b{display:block;font-size:8.6cqw;font-weight:800;line-height:1}
+.rf-date em{display:block;font-style:normal;font-size:1.75cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:.5cqw}
+.rf-day{left:72.6cqw;top:19.2cqw;width:20.8cqw;height:3.4cqw;background:#0A2A47;color:#FCF0E0;text-align:center;font:800 1.5cqw/3.4cqw Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.rf-title{left:5.5cqw;top:22cqw;font-size:16.6cqw;font-weight:800;letter-spacing:-.04em;white-space:nowrap;line-height:1}
+.rf-pic{left:5cqw;top:43.5cqw;width:41.4cqw;height:41.4cqw;border:.6cqw solid #0A2A47;background:#000 center/cover no-repeat}
+.rf-green{left:49.6cqw;top:43.5cqw;width:45.4cqw;height:20.6cqw;background:#70B52C;border:.6cqw solid #0A2A47;padding:6.4cqw 3cqw;font-size:7.4cqw;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.rf-tag{left:49.6cqw;top:72.6cqw;font:800 2cqw Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B75C3B;white-space:nowrap}
+.rf-place{left:49.6cqw;top:77cqw;width:45.4cqw;height:10.8cqw;background:#0A2A47;color:#FCF0E0;padding:2.4cqw 3cqw}
+.rf-place b{display:block;font-size:3cqw;font-weight:700;line-height:1.1}
+.rf-place i{display:block;font-style:normal;font:500 2cqw Manrope,sans-serif;color:#cfe0e6;margin-top:.8cqw}
+.rf-foot,.rf-url{top:91.6cqw;font:800 1.9cqw Manrope,sans-serif;letter-spacing:.07em;white-space:nowrap}
+.rf-foot{left:5cqw}.rf-url{right:5cqw}
+.ev-list>li{justify-self:stretch!important;width:100%}.ev-card.event{width:100%}.ev-card .ev-thumb{min-width:0}
+/* v117: Festa Retro-flyer in de lijst zonder omlijsting: alleen de flyer, groot */
+.ev-card.event:has(.rf){display:block!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;translate:none!important;max-width:560px}
+.ev-card.event:has(.rf) .ev-info{display:none}
+.ev-card.event:has(.rf) .ev-thumb{max-width:none;background:none!important;border:0!important;padding:0!important;width:100%}
+.ev-list>li:has(.rf){display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media(max-width:600px){.ev-list>li:has(.rf){align-items:center}}
+.rf{border-color:#0A2A47!important;opacity:1!important;filter:none!important}.rf-date,.rf-pic,.rf-green{border-color:#0A2A47!important}

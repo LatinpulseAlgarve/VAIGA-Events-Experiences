@@ -71,12 +71,18 @@
   function where(e) { return [e.venue, e.city].filter(Boolean).join(" · ") || t("Location to be announced"); }
   function timeOf(e) { return e.start ? e.start + (e.end ? " – " + e.end : "") : ""; }
 
-  function stamp(e) {
-    var d = e.category === "retro" && e.flyer ? parseDate(e.date) : null;
-    return d ? '<span class="fl-head"><img class="fl-logo" src="assets/img/logo-brand.svg" alt="VAIGA" width="120" height="32"><span class="fl-date"><small>' + esc(fmt(d, { weekday: "long" })) + "</small><b>" + d.getDate() + "</b><em>" + esc(fmt(d, { month: "long", year: "numeric" })) + "</em></span></span>" : "";
+  /* Festa Retro: the same flyer design as Latinova, built per date (date + location filled in) */
+  function retroFlyer(e) {
+    var d = parseDate(e.date), v = [e.venue, e.city].filter(Boolean);
+    return '<span class="rf" role="img" aria-label="' + esc(e.title + ", " + longDate(d)) + '"><span class="rf-logo"></span>' +
+      '<span class="rf-date"><b>' + d.getDate() + "</b><em>" + esc(fmt(d, { month: "long", year: "numeric" })) + '</em></span><span class="rf-day">' + esc(fmt(d, { weekday: "long" })) + "</span>" +
+      '<span class="rf-title">Festa Retro</span><span class="rf-pic" style="background-image:url(' + esc(e.image) + ')"></span>' +
+      '<span class="rf-green">80\u2019s &amp; 90\u2019s</span><span class="rf-tag">' + esc(t("Vinyl")) + " \u00b7 " + esc(t("Dance")) + " \u00b7 " + esc(t("Joy")) + "</span>" +
+      '<span class="rf-place"><b>' + esc(v[0] || t("Location to be announced")) + "</b>" + (v[1] ? "<i>" + esc(v.slice(1).join(" \u00b7 ")) + "</i>" : "") + "</span>" +
+      '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
   }
   function media(e, big) {
-    if (e.image && stamp(e)) return '<span class="fl-wrap">' + stamp(e) + mediaImg(e, big) + "</span>";
+    if (e.image && e.category === "retro" && e.flyer && parseDate(e.date)) return retroFlyer(e);
     return mediaImg(e, big);
   }
   function mediaImg(e, big) {
