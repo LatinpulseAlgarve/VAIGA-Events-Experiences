@@ -27,10 +27,10 @@
      Cloudflare Turnstile checks in the background (privacy-friendly, no Google, no tracking cookies).
      The token is verified on the server by the form gateway (config.formGateway, Cloudflare Worker
      tools/cloudflare-worker/vaiga-forms.js); without a gateway it only stops bots in the browser. ---------- */
-  var tsKey = C.turnstileSiteKey || "", tsId = null, tsTok = "", tsFailed = false;
+  var tsKey = C.turnstileSiteKey || "", tsId = null, tsTok = "", tsFailed = false, pending = false, preloaded = false;
   var RB = {
     robot: "I am not a robot", busy: "Checking…", ok: "Checked ✓", click: "Tick the box below to finish the check.",
-    need: "Please confirm that you are not a robot.", wait: "One moment: the check is still running.",
+    need: "Please confirm that you are not a robot.", wait: "One moment: the check is still running. Your message is sent automatically as soon as it is done.",
     load: "The \"I am not a robot\" check could not load. Check your connection and reload the page."
   };
   var sendWrap = f.querySelector('button[type="submit"]') && f.querySelector('button[type="submit"]').parentNode;
@@ -59,24 +59,32 @@
         if (tsId !== null) { window.turnstile.reset(tsId); return; }
         tsId = window.turnstile.render(el, {
           sitekey: tsKey, theme: "dark", appearance: "interaction-only", language: (document.documentElement.lang || "en").slice(0, 2),
-          callback: function (t) { if (!cbRobot || !cbRobot.checked) { tsTok = ""; return; } tsTok = t; tsStatus(RB.ok); },
+          callback: function (t) {
+            if (!cbRobot || !cbRobot.checked) { tsTok = ""; return; }
+            tsTok = t; tsStatus(RB.ok);
+            // a "still running" note from an early send must not stay on screen; and a send that was waiting for the check goes out now
+            if (pending) { pending = false; msg.innerHTML = ""; f.dispatchEvent(new Event("submit", { cancelable: true })); }
+            else if (msg.querySelector(".msg")) msg.innerHTML = "";
+          },
           "before-interactive-callback": function () { tsStatus(RB.click); },
           "expired-callback": function () { tsStop(); },
-          "error-callback": function () { tsTok = ""; tsStatus(RB.load); }
+          "error-callback": function () { tsTok = ""; pending = false; tsStatus(RB.load); }
         });
       } catch (x) { tsStatus(RB.load); }
     });
   }
   function tsStop() {
-    tsTok = ""; tsStatus("");
+    tsTok = ""; pending = false; tsStatus("");
     if (cbRobot) cbRobot.checked = false;
     try { if (tsId !== null && window.turnstile) window.turnstile.reset(tsId); } catch (x) {}
   }
+  function preload() { if (preloaded || !tsKey) return; preloaded = true; tsLoad(function () {}); }
+  f.addEventListener("focusin", preload); f.addEventListener("touchstart", preload, { passive: true });
   if (cbRobot) cbRobot.addEventListener("change", function () { msg.innerHTML = ""; if (cbRobot.checked) tsStart(); else tsStop(); });
   function robotOk() {
     if (!cbRobot) return true;                       // no key configured: no check
     if (!cbRobot.checked) { show("err", RB.need); return false; }
-    if (!tsTok) { show("err", tsFailed ? RB.load : RB.wait); return false; }
+    if (!tsTok) { if (tsFailed) { show("err", RB.load); } else { pending = true; show("ok", RB.wait); } return false; }
     return true;
   }
 
