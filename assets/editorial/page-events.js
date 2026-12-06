@@ -17,6 +17,8 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "(date provisional)": ["(data provisória)", "(fecha provisional)", "(datum onder voorbehoud)"],
+    "Practical information will follow.": ["A informação prática será divulgada em breve.", "La información práctica llegará pronto.", "Praktische informatie volgt."],
     "Filter by category": ["Filtrar por categoria", "Filtrar por categoría", "Filter op categorie"],
     "Filter by month": ["Filtrar por mês", "Filtrar por mes", "Filter op maand"],
     "Event concepts:": ["Conceitos de evento:", "Conceptos de evento:", "Eventconcepten:"],
@@ -188,7 +190,7 @@
     var time = timeOf(ev), place = [ev.venue, ev.address, ev.city, ev.country].filter(Boolean).join(", ");
     var dest = (ev.lat && ev.lng) ? ev.lat + "," + ev.lng : (!ev.placeholder && (ev.address || ev.venue) ? place : "");
     titleEl.textContent = ev.title;
-    metaEl.textContent = [catName(c), d ? longDate(d) : "[Date]", ev.city].filter(Boolean).join(" · ");
+    metaEl.textContent = [catName(c), d ? longDate(d) : "[Date]", ev.city].filter(Boolean).join(" · ") + (ev.status === "provisional" ? " " + t("(date provisional)") : "");
     var ticket;
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
     else if (ev.status === "cancelled") ticket = '<p class="ev-flag">' + esc(t("This event has been cancelled.")) + "</p>";
@@ -204,7 +206,7 @@
       (ev.description ? h("About this event") + '<p class="ev-desc">' + esc(ev.description) + "</p>" : "") +
       h("Programme") + (ev.program && ev.program.length ? '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : note("The programme will be announced.")) +
       h("Artists & participants") + (ev.lineup && ev.lineup.length ? '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : note("Artists and participants will be announced.")) +
-      h("Practical information") + (ev.practical && ev.practical.length ? '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : note("Practical information (access, parking, dress code) will follow.")) +
+      h("Practical information") + (ev.practical && ev.practical.length ? '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : note("Practical information will follow.")) +
       (ev.gallery && ev.gallery.length ? '<div class="ev-gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy" tabindex="0" role="button" aria-haspopup="dialog" data-zoom>'; }).join("") + "</div>" : "") + "</div>" +
       '<aside class="ev-side"><ul class="facts">' +
       fact("Date", esc(longDate(d))) + (time ? fact("Time", esc(time)) : "") +
