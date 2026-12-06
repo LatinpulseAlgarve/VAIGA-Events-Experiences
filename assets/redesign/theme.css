@@ -775,20 +775,6 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 @media(max-width:600px){.ev-list>li:has(.rf){align-items:center}}
 .rf{border-color:#0A2A47!important;opacity:1!important;filter:none!important}.rf-date,.rf-pic,.rf-green{border-color:#0A2A47!important}
 
-/* v119 (2026-12-07): "Next up" in the Dates section of the home page */
-.nextup-wrap{margin:0 0 clamp(24px,3vw,40px)}
-.nextup{display:grid;gap:6px;max-width:560px;padding:20px 24px;border-left:4px solid var(--gold-lt);background:rgba(251,247,238,.08);color:var(--cream);text-decoration:none;border-radius:3px}
-.nextup .nu-label{font:800 .85rem/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt)}
-.nextup .nu-title{font:700 clamp(1.5rem,3vw,2.1rem)/1.15 "Fraunces",Georgia,serif;color:var(--cream)}
-.nextup .nu-line{font-size:1.1rem;color:var(--cream)}
-.nextup .nu-go{margin-top:8px;font-weight:800;color:var(--gold-lt)}
-.nextup:hover .nu-go,.nextup:focus-visible .nu-go{text-decoration:underline;text-underline-offset:5px}
-/* v120: Work with us: de vier titels (Places, Artists, Companies, Municipalities) in blauwe letters */
-.who strong{color:#1F6B88!important}
-.who a:hover strong,.who a:focus-visible strong{color:var(--cream)!important}
-/* v121: Festa Retro-flyer: rand precies zo dik als de Latinova-flyer (1,67% van de breedte).
-   cqw op het element zelf rekent naar de bovenliggende container en gaf een te dikke rand; de rand zit nu in een laag binnen de flyer. */
-.rf{border:0!important}
-.rf::before{content:"";position:absolute;inset:0;border:1.67cqw solid #0A2A47;box-sizing:border-box;pointer-events:none;z-index:3}
-/* v121: onderdelen vanaf de buitenrand gemeten, zoals in de Latinova-flyer (de rand telt mee) */
-.rf>*{translate:1.67cqw 1.67cqw}.rf>.rf-url{translate:-1.67cqw 1.67cqw}
+/* v120 (2026-12-07): Dates = "Next up" (next event flyer) and "Featured event" (Latinova flyer), each with a fixed label */
+.next .ag-label{font:700 clamp(1.4rem,2.4vw,1.9rem)/1.1 "Fraunces",Georgia,serif;color:var(--cream);margin:0 0 16px}
+.next .poster a{display:block}
