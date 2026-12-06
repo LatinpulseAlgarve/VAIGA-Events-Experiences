@@ -11,4 +11,5 @@
   var a = document.createElement("a"); a.href = "event.html?e=" + encodeURIComponent(next.id);
   var i = document.createElement("img"); i.src = next.image; i.alt = "Poster: " + next.title; i.loading = "lazy";
   a.appendChild(i); host.appendChild(a);
+  var l = document.getElementById("nextup-link"); if (l) l.href = a.href;
 })();
