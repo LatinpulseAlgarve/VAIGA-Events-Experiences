@@ -81,8 +81,21 @@
       '<span class="rf-place"><b>' + esc(v[0] || t("Location to be announced")) + "</b>" + (v[1] ? "<i>" + esc(v.slice(1).join(" \u00b7 ")) + "</i>" : "") + "</span>" +
       '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
   }
+  /* Every other event with a photo: the same flyer design as Latinova (thin blue frame, logo, date, title, photo, green box, place) */
+  function eventFlyer(e) {
+    var d = parseDate(e.date), v = [e.venue, e.city].filter(Boolean), c = cat(e.category);
+    var parts = String(e.title || "").split(/\s[\u2013\u2014-]\s/), name = parts[0] || e.title || "", sub = e.subtitle || parts.slice(1).join(" \u2013 ") || (c && c.name) || "";
+    var size = Math.max(7, Math.min(16.6, 118 / Math.max(name.length, 1)));
+    return '<span class="rf" role="img" aria-label="' + esc(e.title + ", " + longDate(d)) + '"><span class="rf-logo"></span>' +
+      '<span class="rf-date"><b>' + d.getDate() + "</b><em>" + esc(fmt(d, { month: "long", year: "numeric" })) + '</em></span><span class="rf-day">' + esc(fmt(d, { weekday: "long" })) + "</span>" +
+      '<span class="rf-title" style="font-size:' + size.toFixed(1) + 'cqw">' + esc(name) + '</span><span class="rf-pic" style="background-image:url(' + esc(e.image) + ')"></span>' +
+      '<span class="rf-green" style="' + (sub.length > 12 ? "font-size:5.6cqw;padding-top:5cqw" : "font-size:7.4cqw") + '">' + esc(sub) + "</span>" +
+      '<span class="rf-place"><b>' + esc(v[0] || t("Location to be announced")) + "</b>" + (v[1] ? "<i>" + esc(v.slice(1).join(" \u00b7 ")) + "</i>" : "") + "</span>" +
+      '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
+  }
   function media(e, big) {
     if (e.image && e.category === "retro" && e.flyer && parseDate(e.date)) return retroFlyer(e);
+    if (e.image && !e.flyer && parseDate(e.date)) return eventFlyer(e);
     return mediaImg(e, big);
   }
   function mediaImg(e, big) {
