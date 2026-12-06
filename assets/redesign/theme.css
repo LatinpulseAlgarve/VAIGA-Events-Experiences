@@ -988,3 +988,9 @@ body .mast .logo img{width:min(41.4vw,171px)}
   body .mast .logo img{width:auto;height:52px}
   body .statement{margin-left:30px!important;padding-left:30px!important}
 }
+
+/* v146 (2026-12-07): Discovery Journal: open rows show text only (the empty "Not yet photographed" boxes were squeezed into a thin column on phones); text spans the row, centred on phone */
+section.journal:not(#x) .entry .spread .plate{display:none}
+section.journal:not(#x) .entry .spread{grid-template-columns:minmax(0,1fr)}
+section.journal:not(#x) .entry .spread dd{max-width:60ch}
+@media(max-width:600px){section.journal:not(#x) .entry .spread dd{max-width:none}}
