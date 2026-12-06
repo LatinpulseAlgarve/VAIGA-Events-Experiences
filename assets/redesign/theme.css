@@ -471,3 +471,14 @@ a:not(.go):not(.btn):not(.card):not(.bar):hover{text-decoration-color:var(--gree
 @media(min-width:760px){.exp3 .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .exp3 a.card,.exp3 a.card:nth-child(n){display:block!important;grid-row:auto!important;border-top:2px solid var(--green-brand);padding-top:14px}
 .exp3 a.card h3{margin:0 0 6px}
+
+/* ================= v51 (2026-12-06): calm and plain: no tilt, slants, hollow letters or drop shadows ================= */
+main figure,main .poster,.c-photo,.hero3 figure,.next .poster,.retro-head img,.next .retro-head img,.next .dates li,.exp3 a.card,.stand figure,.stand-shoe,.stand-jewellery,.stamp-cta,.menu-pic,.ribbon,.filters button,.chips button{rotate:none!important;scale:none!important;box-shadow:none!important;transform:none}
+main figure:hover,.poster:hover,.c-photo:hover,.retro-head img:hover,.next .retro-head img:hover,.next .dates li:hover,.exp3 a.card:hover,.filters button:hover,.chips button:hover{rotate:none!important;scale:none!important;box-shadow:none!important}
+main section,footer.label{clip-path:none!important;border-radius:0!important;margin-top:0!important}
+main section:not(:first-of-type):not(.quiet){padding-top:clamp(40px,5.5vw,76px)}
+main figure img,.hero3 figure,.next .poster,.retro-head img,.next .retro-head img{border-radius:3px}
+.swoosh{display:none}
+.entry.imagined .name,.imagined .name,.entry.imagined:not(.open) .name{color:var(--navy)!important;-webkit-text-stroke:0!important;opacity:.7}
+main section:not(.quiet) p.e{font-family:var(--b)!important;font-style:normal!important;font-weight:600!important;letter-spacing:0}
+main p.first{font-family:var(--b)!important;font-style:normal!important;font-weight:500!important}

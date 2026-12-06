@@ -53,40 +53,40 @@ const SAY = [
 /* Discovery journal. Only owner-confirmed facts; everything else is clearly an idea or an open question. */
 const JOURNAL = [
   { s: "found", n: ["Muralhas de Faro"], a: [
-    ["City walls are not where you expect to dance.", "Muralhas não são onde se espera dançar.", "Una muralla no es donde uno espera bailar.", "Stadsmuren zijn niet waar je verwacht te dansen."],
-    ["Still to be written, with people who know it.", "Ainda por escrever, com quem o conhece.", "Aún por escribir, con quienes lo conocen.", "Nog te schrijven, samen met mensen die het kennen."]] },
+    ["The city walls of Faro, the planned setting for VAIGA Latinova.", "As muralhas de Faro, o cenário previsto para a VAIGA Latinova.", "Las murallas de Faro, el escenario previsto para VAIGA Latinova.", "De stadsmuren van Faro, de geplande locatie voor VAIGA Latinova."],
+    ["A historic wall is an unusual place for a Latin music event. The date, 25 April 2027, is provisional.", "Uma muralha histórica é um lugar pouco comum para um evento de música latina. A data, 25 de abril de 2027, é provisória.", "Una muralla histórica es un lugar poco habitual para un evento de música latina. La fecha, 25 de abril de 2027, es provisional.", "Een historische muur is een ongewone plek voor een Latijns muziekevenement. De datum, 25 april 2027, is onder voorbehoud."]]},
   { s: "exploring", n: ["Porto"], a: [
-    ["A city we want to read street by street.", "Uma cidade que queremos ler rua a rua.", "Una ciudad que queremos leer calle a calle.", "Een stad die we straat voor straat willen lezen."],
-    ["We are still looking for the place that tells it.", "Ainda procuramos o lugar que a conte.", "Aún buscamos el lugar que la cuente.", "We zoeken nog de plek die het verhaal vertelt."],
-    ["Open. That is the exciting part.", "Em aberto. É essa a parte boa.", "Abierto. Esa es la parte emocionante.", "Nog open. Dat is het spannende."]] },
+    ["A city we would like to get to know better.", "Uma cidade que gostaríamos de conhecer melhor.", "Una ciudad que nos gustaría conocer mejor.", "Een stad die we beter willen leren kennen."],
+    ["We are looking for the right venue and the right people there.", "Procuramos o lugar certo e as pessoas certas.", "Buscamos el lugar adecuado y a las personas adecuadas.", "We zoeken de juiste locatie en de juiste mensen."],
+    ["Still open. Suggestions are welcome.", "Ainda em aberto. Sugestões são bem-vindas.", "Aún abierto. Se agradecen sugerencias.", "Nog open. Suggesties zijn welkom."]]},
   { s: "exploring", n: ["Sevilla"], a: [
-    ["Across a border, with a rhythm of its own.", "Do outro lado da fronteira, com um ritmo próprio.", "Al otro lado de la frontera, con ritmo propio.", "Over de grens, met een eigen ritme."],
-    ["We are still looking for the place that tells it.", "Ainda procuramos o lugar que a conte.", "Aún buscamos el lugar que la cuente.", "We zoeken nog de plek die het verhaal vertelt."],
-    ["Open. Suggestions are very welcome.", "Em aberto. Sugestões são muito bem-vindas.", "Abierto. Se agradecen sugerencias.", "Nog open. Suggesties zijn welkom."]] },
+    ["A city across the border with its own musical tradition.", "Uma cidade do outro lado da fronteira, com tradição musical própria.", "Una ciudad al otro lado de la frontera, con tradición musical propia.", "Een stad over de grens met een eigen muziektraditie."],
+    ["We are still looking for a venue.", "Ainda procuramos um espaço.", "Aún buscamos un local.", "We zoeken nog een locatie."],
+    ["Still open. Suggestions are welcome.", "Ainda em aberto. Sugestões são bem-vindas.", "Aún abierto. Se agradecen sugerencias.", "Nog open. Suggesties zijn welkom."]]},
   { s: "imagined", n: ["A piano in an unexpected room", "Um piano num sítio inesperado", "Un piano en un sitio inesperado", "Een piano op een onverwachte plek"], a: [
-    ["A concert in a room that was not built for one.", "Um concerto numa sala que não foi feita para isso.", "Un concierto en una sala que no se hizo para eso.", "Een concert in een ruimte die daar niet voor gebouwd is."],
-    ["We are looking for the room, and for the pianist.", "Procuramos a sala e o pianista.", "Buscamos la sala y al pianista.", "We zoeken de ruimte en de pianist."],
-    ["A small evening where people mostly listen.", "Uma noite pequena em que as pessoas sobretudo ouvem.", "Una noche pequeña en la que la gente sobre todo escucha.", "Een kleine avond waarop mensen vooral luisteren."]] },
+    ["A concert in a room that is not normally used for concerts.", "Um concerto numa sala que normalmente não é usada para concertos.", "Un concierto en una sala que normalmente no se usa para conciertos.", "Een concert in een ruimte die normaal niet voor concerten wordt gebruikt."],
+    ["We still need to find the room and the pianist.", "Ainda precisamos de encontrar a sala e o pianista.", "Aún tenemos que encontrar la sala y al pianista.", "We moeten nog de ruimte en de pianist vinden."],
+    ["A small evening where the focus is on listening.", "Uma noite pequena em que o foco é ouvir.", "Una noche pequeña en la que lo importante es escuchar.", "Een kleine avond waarop luisteren centraal staat."]]},
   { s: "imagined", n: ["A meal built around one local product", "Uma refeição à volta de um produto local", "Una comida en torno a un producto local", "Een maaltijd rond één lokaal product"], a: [
-    ["Someone makes it well, and few people know.", "Alguém faz isto bem e poucos sabem.", "Alguien lo hace bien y pocos lo saben.", "Iemand maakt het goed en weinig mensen weten het."],
-    ["We have not met the producer yet.", "Ainda não conhecemos o produtor.", "Aún no conocemos al productor.", "We hebben de producent nog niet ontmoet."],
-    ["Everyone at the table tastes the same thing, and talks about it.", "Todos à mesa provam o mesmo e falam sobre isso.", "Todos en la mesa prueban lo mismo y hablan de ello.", "Iedereen aan tafel proeft hetzelfde en praat erover."]] },
+    ["A meal built around one local product and the person who makes it.", "Uma refeição à volta de um produto local e de quem o faz.", "Una comida en torno a un producto local y a quien lo hace.", "Een maaltijd rond één lokaal product en de maker ervan."],
+    ["We have not found the producer yet.", "Ainda não encontrámos o produtor.", "Aún no hemos encontrado al productor.", "We hebben de producent nog niet gevonden."],
+    ["One table, one product, everyone tasting the same thing.", "Uma mesa, um produto, todos a provar o mesmo.", "Una mesa, un producto, todos probando lo mismo.", "Eén tafel, één product, iedereen proeft hetzelfde."]]},
   { s: "imagined", n: ["Artists from different scenes", "Artistas de cenas diferentes", "Artistas de escenas distintas", "Artiesten uit verschillende werelden"], a: [
-    ["A DJ and a band, or a poet and a producer, who have never shared a stage.", "Um DJ e uma banda, ou um poeta e um produtor, que nunca partilharam um palco.", "Un DJ y una banda, o un poeta y un productor, que nunca han compartido escenario.", "Een dj en een band, of een dichter en een producer, die nooit samen op een podium stonden."],
-    ["We are looking for people who would say yes.", "Procuramos quem diga que sim.", "Buscamos a quien diga que sí.", "We zoeken mensen die ja zeggen."],
-    ["An evening none of them could do alone.", "Uma noite que nenhum faria sozinho.", "Una noche que ninguno haría solo.", "Een avond die geen van hen alleen kon maken."]] },
+    ["Two artists from different scenes on one stage, for example a DJ and a band.", "Dois artistas de cenas diferentes no mesmo palco, por exemplo um DJ e uma banda.", "Dos artistas de escenas distintas en un mismo escenario, por ejemplo un DJ y una banda.", "Twee artiesten uit verschillende werelden op één podium, bijvoorbeeld een dj en een band."],
+    ["We are looking for artists who would like to try it.", "Procuramos artistas que queiram experimentar.", "Buscamos artistas que quieran probarlo.", "We zoeken artiesten die het willen proberen."],
+    ["An evening that neither of them could do alone.", "Uma noite que nenhum faria sozinho.", "Una noche que ninguno podría hacer solo.", "Een avond die geen van beiden alleen kan maken."]]},
   { s: "imagined", n: ["The old factory", "A velha fábrica", "La vieja fábrica", "De oude fabriek"], a: [
-    ["High windows, rough floors, a long echo.", "Janelas altas, chão áspero, um longo eco.", "Ventanales altos, suelo áspero, un largo eco.", "Hoge ramen, ruwe vloeren, een lange echo."],
-    ["Whoever worked there knows it. We want to hear it.", "Quem lá trabalhou conhece-a. Queremos ouvir.", "Quien trabajó allí la conoce. Queremos oírlo.", "Wie er werkte kent het. Dat willen we horen."],
-    ["What if the machines' hall became the instrument?", "E se a sala das máquinas fosse o instrumento?", "¿Y si la nave de las máquinas fuera el instrumento?", "Wat als de machinehal het instrument werd?"]] },
+    ["An old industrial building with a large open floor.", "Um velho edifício industrial com um grande espaço aberto.", "Un viejo edificio industrial con un gran espacio abierto.", "Een oud industrieel gebouw met een grote open vloer."],
+    ["We would like to hear from people who worked there.", "Gostaríamos de ouvir quem lá trabalhou.", "Nos gustaría hablar con quienes trabajaron allí.", "We horen graag van mensen die er gewerkt hebben."],
+    ["An event that uses the building as it is.", "Um evento que usa o edifício tal como está.", "Un evento que usa el edificio tal como está.", "Een evenement dat het gebouw gebruikt zoals het is."]]},
   { s: "imagined", n: ["The forgotten house", "A casa esquecida", "La casa olvidada", "Het vergeten huis"], a: [
-    ["Closed shutters and a courtyard behind them.", "Portadas fechadas e um pátio por trás.", "Contraventanas cerradas y un patio detrás.", "Gesloten luiken met een binnenplaats erachter."],
-    ["Who sat here last?", "Quem se sentou aqui por último?", "¿Quién se sentó aquí por última vez?", "Wie zat hier het laatst?"],
-    ["One experience in which every room tells something else.", "Uma experiência em que cada sala conta outra coisa.", "Una experiencia en la que cada habitación cuenta otra cosa.", "Eén ervaring waarin elke kamer iets anders vertelt."]] },
+    ["A closed house with a courtyard.", "Uma casa fechada com um pátio.", "Una casa cerrada con un patio.", "Een gesloten huis met een binnenplaats."],
+    ["We do not know its history yet.", "Ainda não conhecemos a sua história.", "Aún no conocemos su historia.", "We kennen de geschiedenis nog niet."],
+    ["An event with a different programme in each room.", "Um evento com um programa diferente em cada sala.", "Un evento con un programa distinto en cada sala.", "Een evenement met in elke kamer een ander programma."]]},
   { s: "imagined", n: ["The hidden garden", "O jardim escondido", "El jardín escondido", "De verborgen tuin"], a: [
-    ["You walk past the gate a hundred times.", "Passa-se cem vezes pelo portão.", "Se pasa cien veces por la puerta.", "Je loopt honderd keer langs het hek."],
-    ["Someone planted it for a reason.", "Alguém o plantou por alguma razão.", "Alguien lo plantó por alguna razón.", "Iemand heeft hem met een reden geplant."],
-    ["A long table, one record player, nightfall.", "Uma mesa comprida, um gira-discos, o anoitecer.", "Una mesa larga, un tocadiscos, el anochecer.", "Een lange tafel, één platenspeler, de avondval."]] }
+    ["A walled garden that most people walk past.", "Um jardim murado por onde a maioria passa sem reparar.", "Un jardín amurallado junto al que casi todos pasan de largo.", "Een ommuurde tuin waar de meeste mensen langs lopen."],
+    ["We do not know who looks after it.", "Não sabemos quem cuida dele.", "No sabemos quién lo cuida.", "We weten niet wie ervoor zorgt."],
+    ["A long table and music in the evening.", "Uma mesa comprida e música ao fim do dia.", "Una mesa larga y música al atardecer.", "Een lange tafel en muziek aan het eind van de dag."]]}
 ];
 
 const ING = {
