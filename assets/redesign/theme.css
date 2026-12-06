@@ -1139,7 +1139,7 @@ section.together:not(#x) .tg-iw{width:100%!important}
 .mb-b .mb-arr{width:18px;height:18px}
 .mb-go{background:#4D8F14;border-color:#4D8F14;color:#fff;box-shadow:0 6px 16px rgba(23,63,80,.2)}
 .mb-go:hover{background:#3F7810;border-color:#3F7810;transform:translateY(-2px)}
-.mb-more:hover{background:#173F50;color:#FBF7EF}
+
 .mb-list{list-style:none;margin:0;padding:0;display:grid;gap:30px}
 .mb-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;align-items:start}
 .mb-list svg{width:56px;height:56px;fill:none;stroke:#4D8F14;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
