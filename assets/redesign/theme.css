@@ -698,3 +698,51 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .end .e,.end .label,.end em{color:#9A4A2D}
 .end p,.end li{color:var(--inkd)}
 .end .bar,.end .go.dark{background:#173F50;color:var(--cream)}
+
+/* v98: route-knop onder posters en in de eventlijst */
+.next .route{margin:14px 0 0}
+.ev-route{margin:8px 0 0}
+
+/* v99: logo opvallend, knoppen in de kop rustig */
+body .mast .logo img{height:auto;width:min(46vw,190px)}
+body .mast .lang-btn,body .mast .menu-btn{background:transparent;color:#173F50;border:1.5px solid rgba(23,63,80,.45);font-size:.9rem;font-weight:600;min-height:40px;padding:8px 14px}
+body .mast .menu-btn:hover,body .mast .lang-btn:hover{background:rgba(23,63,80,.08)}
+@media(min-width:900px){
+  body .mast .logo img{width:auto;height:58px}
+  body .mast .lang-btn,body .mast .menu-btn{font-size:1rem;min-height:44px;padding:8px 20px}
+}
+
+/* Zin op de foto kleiner, zodat de foto meer opvalt (besluit gebruiker 2026-12-07) */
+main .quiet p.e,main .quiet p{font-size:clamp(1.25rem,3vw,2.5rem)!important;line-height:1.15!important;max-width:18em!important;font-weight:500!important}
+main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
+
+/* Niets afgesneden op telefoon en tablet (besluit gebruiker 2026-12-07): lange kopjes breken af, tabellen passen in beeld */
+@media(max-width:900px){
+  .entry .name,.who strong,.resident .d,.p-res .d,.one{white-space:normal!important;overflow-wrap:break-word;hyphens:auto}
+  main h1,main h2,main h3,main p,main li,main a,main span{overflow-wrap:break-word}
+  .legal-doc table{min-width:0!important;width:100%;table-layout:fixed;font-size:.8rem}
+  .legal-doc th,.legal-doc td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto}
+}
+@media(max-width:700px){
+  .legal-doc table,.legal-doc tbody,.legal-doc tr,.legal-doc td{display:block;width:100%}
+  .legal-doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .legal-doc tr{border:2px solid var(--grn,#173F50);margin:0 0 14px;padding:4px 0}
+  .legal-doc td{border:0;padding:6px 12px;font-size:.95rem;hyphens:none;overflow-wrap:break-word}
+  .legal-doc td[data-label]::before{content:attr(data-label);display:block;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#8F4128}
+}
+/* v100: telefoon, slotblok: eerst de tekst, dan de foto, dan de knop */
+@media(max-width:899px){
+  .end .two{display:flex!important;flex-direction:column}
+  .end .two>div{display:contents}
+  .end .two>div>p{order:1}
+  .end .two>figure{order:2;margin:20px 0!important}
+  .end .two>div>a{order:3;align-self:center}
+}
+
+/* v102: foutmelding in formulieren is duidelijk een fout (niet groen/geel zoals een succesmelding) */
+.msg.err{background:#F6E3DA!important;color:#6B2A14!important;border:2px solid #B75C3B!important}
+.msg.err *{color:#6B2A14!important}
+.msg.err a{text-decoration:underline;font-weight:700}
+
+/* v103: foto-zin op twee regels ("Events where" / "everyone is welcome.") en iets meer naar links */
+main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!important;right:auto!important;max-width:none!important}
