@@ -852,7 +852,7 @@ window.VAIGA_TRANSLATIONS = {
   "More dates available": ["Mais datas disponíveis", "Más fechas disponibles", "Meer data beschikbaar"],
   "All dates": ["Todas as datas", "Todas las fechas", "Alle data"],
   "Would you like to be part of LATINOVA?": ["Quer fazer parte do LATINOVA?", "¿Quieres formar parte de LATINOVA?", "Wil jij deel uitmaken van LATINOVA?"],
-  "Are you an artist, entrepreneur, food specialist or simply enthusiastic about Latin culture? Let us know what you can contribute. We are open to ideas, new encounters and collaborations!": ["É artista, empreendedor, especialista em gastronomia ou simplesmente entusiasta da cultura latina? Diga-nos o que pode contribuir. Estamos abertos a ideias, novos encontros e colaborações!", "¿Eres artista, emprendedor, especialista en gastronomía o simplemente apasionado de la cultura latina? Cuéntanos qué puedes aportar. ¡Estamos abiertos a ideas, nuevos encuentros y colaboraciones!", "Ben je artiest, ondernemer, food specialist of gewoon enthousiast over de Latin cultuur? Laat ons weten wat je kunt bijdragen. We staan open voor ideeën, nieuwe ontmoetingen en samenwerkingen!"],
+  "Let us know what you can contribute. We are open to ideas, new encounters and collaborations!": ["Diga-nos o que pode contribuir. Estamos abertos a ideias, novos encontros e colaborações!", "Cuéntanos qué puedes aportar. ¡Estamos abiertos a ideas, nuevos encuentros y colaboraciones!", "Laat ons weten wat je kunt bijdragen. We staan open voor ideeën, nieuwe ontmoetingen en samenwerkingen!"],
   "MUSICIAN": ["MÚSICO", "MÚSICO", "MUZIKANT"],
   "DJ": ["DJ", "DJ", "DJ"],
   "FOOD & DRINKS": ["COMIDA E BEBIDA", "COMIDA Y BEBIDA", "ETEN & DRINKEN"],
