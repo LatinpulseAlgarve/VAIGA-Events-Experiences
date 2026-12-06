@@ -728,3 +728,6 @@ main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
 .msg.err{background:#F6E3DA!important;color:#6B2A14!important;border:2px solid #B75C3B!important}
 .msg.err *{color:#6B2A14!important}
 .msg.err a{text-decoration:underline;font-weight:700}
+
+/* v103: foto-zin op twee regels ("Events where" / "everyone is welcome.") en iets meer naar links */
+main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!important;right:auto!important;max-width:none!important}
