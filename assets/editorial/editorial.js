@@ -290,7 +290,9 @@
   if (!d) return;
   var lg = 0; try { lg = ["en", "pt", "es", "nl"].indexOf((localStorage.getItem("vaiga-lang") || "en").slice(0, 2)); } catch (x) {} if (lg < 0) lg = 0;
   var loc = ["en-GB", "pt-PT", "es-ES", "nl-NL"][lg], w = document.createElement("span"), s = document.createElement("span"), b = document.createElement("b");
-  w.className = "fl-wrap"; s.className = "fl-date"; b.textContent = d.toLocaleDateString(loc, { weekday: "long" });
-  s.appendChild(b); s.appendChild(document.createTextNode(" " + d.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" })));
+  w.className = "fl-wrap"; s.className = "fl-date"; b.textContent = d.getDate();
+  var sm = document.createElement("small"), em = document.createElement("em");
+  sm.textContent = d.toLocaleDateString(loc, { weekday: "short" }).replace(".", ""); em.textContent = d.toLocaleDateString(loc, { month: "short", year: "numeric" }).replace(".", "");
+  s.appendChild(sm); s.appendChild(b); s.appendChild(em);
   img.parentNode.insertBefore(w, img); w.appendChild(img); w.appendChild(s);
 })();

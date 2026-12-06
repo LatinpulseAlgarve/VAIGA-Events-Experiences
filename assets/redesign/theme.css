@@ -750,5 +750,8 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 /* v104: datum + dag op elke Festa Retro-flyer */
 .fl-wrap{position:relative;display:block}
 .fl-wrap img{display:block;width:100%;height:auto}
-.fl-date{position:absolute;left:0;right:0;top:0;padding:.45em .6em;background:#B75C3B;color:#fff;text-align:center;font:700 clamp(.95rem,3.2vw,1.35rem)/1.2 Manrope,sans-serif;letter-spacing:.01em}
-.fl-date b{text-transform:capitalize;font-weight:800}
+.fl-date{position:absolute;left:3%;top:3%;width:22%;min-width:58px;padding:.25em 0 .3em;background:#F4BE2C;color:#0A2A47;border:2px solid #0A2A47;text-align:center;font-family:Manrope,sans-serif;line-height:1.05;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
+.fl-date small,.fl-date em{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fl-date b{font-size:1.9rem;font-weight:800;line-height:1.05}
+@media(min-width:900px){.fl-date small,.fl-date em{font-size:.75rem}.fl-date b{font-size:2.3rem}}
+.fl-date,.fl-date *{color:#0A2A47!important;text-shadow:none!important}

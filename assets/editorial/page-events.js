@@ -73,7 +73,7 @@
 
   function stamp(e) {
     var d = e.category === "retro" && e.flyer ? parseDate(e.date) : null;
-    return d ? '<span class="fl-date"><b>' + esc(fmt(d, { weekday: "long" })) + "</b> " + esc(fmt(d, { day: "numeric", month: "long", year: "numeric" })) + "</span>" : "";
+    return d ? '<span class="fl-date"><small>' + esc(fmt(d, { weekday: "short" }).replace(".", "")) + "</small><b>" + d.getDate() + "</b><em>" + esc(fmt(d, { month: "short", year: "numeric" }).replace(".", "")) + "</em></span>" : "";
   }
   function media(e, big) {
     if (e.image && stamp(e)) return '<span class="fl-wrap">' + mediaImg(e, big) + stamp(e) + "</span>";
