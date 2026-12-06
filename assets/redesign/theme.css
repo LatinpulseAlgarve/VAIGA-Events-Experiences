@@ -783,3 +783,6 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 .nextup .nu-line{font-size:1.1rem;color:var(--cream)}
 .nextup .nu-go{margin-top:8px;font-weight:800;color:var(--gold-lt)}
 .nextup:hover .nu-go,.nextup:focus-visible .nu-go{text-decoration:underline;text-underline-offset:5px}
+/* v120: Work with us: de vier titels (Places, Artists, Companies, Municipalities) in blauwe letters */
+.who strong{color:#1F6B88!important}
+.who a:hover strong,.who a:focus-visible strong{color:var(--cream)!important}
