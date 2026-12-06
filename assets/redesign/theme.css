@@ -829,3 +829,7 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 .ev-explore,.ev-way{display:inline-block;font:800 .95rem/1.2 var(--d,Manrope,sans-serif);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--cream);background:#173F50;border:3px solid #173F50;padding:12px 18px;border-radius:3px}
 .ev-explore:hover,.ev-explore:focus-visible,.ev-way:hover,.ev-way:focus-visible{background:#70A83B;border-color:#70A83B;color:#173F50}
 @media(max-width:600px){.ev-btns{justify-content:center}}
+
+/* v128: Work with us: titels en uitleg in hetzelfde VAIGA-blauw als het Discovery Journal (#124A78); bij hover op de donkere balk crème */
+.who strong,.who span{color:#124A78!important}
+.who a:hover strong,.who a:hover span,.who a:focus-visible strong,.who a:focus-visible span{color:var(--cream)!important}
