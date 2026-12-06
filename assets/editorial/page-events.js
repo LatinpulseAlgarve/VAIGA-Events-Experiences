@@ -17,6 +17,7 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "Subject to change": ["Sujeito a alterações", "Sujeto a cambios", "Onder voorbehoud"],
     "(date provisional)": ["(data provisória)", "(fecha provisional)", "(datum onder voorbehoud)"],
     "Practical information will follow.": ["A informação prática será divulgada em breve.", "La información práctica llegará pronto.", "Praktische informatie volgt."],
     "Filter by category": ["Filtrar por categoria", "Filtrar por categoría", "Filter op categorie"],
@@ -211,7 +212,7 @@
         '<a class="ev-chip" href="contact.html?topic=artist' + (preview ? "&preview=1" : "") + '">' + esc(t("Musician or artist")) + '</a><a class="ev-chip" href="contact.html?topic=sponsor' + (preview ? "&preview=1" : "") + '">' + esc(t("Sponsor or partner")) + '</a><a class="ev-chip" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Stand or helping hand")) + "</a></div></section>" : "") +
       (ev.gallery && ev.gallery.length ? '<div class="ev-gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy" tabindex="0" role="button" aria-haspopup="dialog" data-zoom>'; }).join("") + "</div>" : "") + "</div>" +
       '<aside class="ev-side"><ul class="facts">' +
-      fact("Date", esc(longDate(d))) + (time ? fact("Time", esc(time)) : "") +
+      fact("Date", esc(longDate(d)) + (ev.status === "provisional" ? '<br><em class="ev-prov">' + esc(t("Subject to change")) + "</em>" : "")) + (time ? fact("Time", esc(time)) : "") +
       fact("Location", place ? esc(place) : ev.placeholder ? "[Venue]" : esc(t("Location to be announced"))) +
       (ev.price ? fact("Price", esc(ev.price)) : "") + (ev.status ? fact("Status", esc(t(STATUS[ev.status] || ev.status))) : "") + "</ul>" +
       '<div class="ev-actions">' + (dest ? '<a class="ev-chip" rel="noopener" href="' + maps("dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(dest)) + '">' + esc(t("Navigate")) + "</a>" : "") +

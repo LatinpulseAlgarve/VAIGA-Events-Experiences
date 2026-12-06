@@ -2,6 +2,9 @@
    Builds on editorial.css (variables, .k-head, .label, .go). */
 .ev-body{background:var(--sand2);min-width:0}
 .ev-body.pad{padding-top:clamp(40px,6vw,90px)}
+/* the flyer comes first: the heading stays for screen readers and search engines only (besluit gebruiker 2026-12-07) */
+.ev-dhead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0}
+.ev-prov{font-style:italic;color:var(--terra-ink)}
 .ev-dhead h1 .d{font-size:clamp(2rem,6.4vw,6.4rem);overflow-wrap:anywhere;line-height:1}
 .ev-dhead .label a{text-underline-offset:5px}
 .ev-links{display:flex;flex-wrap:wrap;gap:16px}
