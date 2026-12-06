@@ -536,3 +536,22 @@ main .quiet p{top:auto!important;bottom:clamp(18px,3.5vw,48px)!important;left:va
 
 /* v60 – slogan in expressief Fraunces cursief */
 main .quiet p.e,main .quiet p{font-family:"Fraunces",var(--d),Georgia,serif!important;font-style:italic!important;font-weight:600!important;font-size:clamp(2rem,5.2vw,4.6rem)!important;line-height:1.05!important;letter-spacing:-.02em!important;max-width:11em!important}
+
+/* v62 – verfijning: Lato voor lopende tekst, logo + slogan als één geheel (alle pagina's, akkoord gebruiker) */
+@font-face{font-family:"Lato";src:url(fonts/lato-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url(fonts/lato-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+body{--b:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--b);font-weight:400}
+body main p,body main li{font-family:var(--b);font-weight:400;font-size:1.15rem;line-height:1.6}
+body .hero3 .lead,body .hero3 .lead+.lead{font-size:1.15rem!important;line-height:1.6!important;font-weight:400!important;color:#2E2D2B!important;max-width:36em;margin-top:0!important;margin-bottom:1em}
+body .hero3 .lead:first-of-type{margin-top:22px!important}
+body .hero3 .lead:last-of-type{margin-bottom:28px}
+body .exp3 p,body .journal p,body .quiet+.journal li{color:#2E2D2B}
+body .mast{justify-content:flex-start;gap:0}
+body .mast .tools{margin-left:auto}
+@media(min-width:900px){
+ body .statement{margin:0 0 0 16px!important;padding:2px 0 2px 16px;border-left:1px solid #B75C3B;font-size:15px;line-height:1.3;letter-spacing:.06em;font-weight:700;color:#9A4A2D;max-width:9.5em;align-self:center}
+}
+body .hero3 h1+.lead{margin-top:24px!important}
+body .hero3 .lead{hyphens:none!important;-webkit-hyphens:none!important}
+@media(min-width:900px){body .statement{max-width:none!important;width:max-content}}
+body .statement{white-space:pre-line}
