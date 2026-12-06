@@ -1001,3 +1001,37 @@ section.journal:not(#x) .entry .body{display:none;visibility:visible;transition:
 section.journal:not(#x) .entry.open .body{display:block;animation:jOpen .45s ease both}
 section.journal:not(#x) .entry .body>div{overflow:visible}
 @keyframes jOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* v148 (2026-12-07): Music Arena: top of page as in the example (title, tagline, text left, group photo right, two buttons, four features) */
+.mh{background:var(--cream,#F3EBDD)!important;color:#29251F;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:clamp(20px,3vw,40px)!important;padding-bottom:12px!important}
+.mh h1{font-family:"Fraunces",Georgia,serif;font-weight:800;color:#173F50;font-size:clamp(2.6rem,6vw,4.6rem)!important;line-height:1.02;margin:0}
+.mh h1 .mh-a{color:#B75C3B}
+.mh .mh-tag{font:italic 600 clamp(1.3rem,2.4vw,1.9rem)/1.2 "Fraunces",Georgia,serif;color:#173F50;margin:8px 0 0}
+.mh .mh-line{display:block;width:min(330px,70%);height:14px;margin:2px 0 22px 34%}
+.mh .mh-line path{fill:none;stroke:#70A83B;stroke-width:5;stroke-linecap:round}
+.mh .mh-lab{color:#9A4A2D;text-transform:uppercase;letter-spacing:.04em;font-weight:800;margin:0 0 4px}
+.mh h2{font-family:"Fraunces",Georgia,serif;font-weight:800;color:#173F50;font-size:clamp(1.6rem,3vw,2.3rem)!important;line-height:1.1;margin:0 0 14px}
+.mh p{max-width:62ch}
+.mh .mh-btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px}
+.mh .mh-btns a{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:999px;font:800 1.1rem/1 "Manrope",sans-serif;text-decoration:none}
+.mh .mh-btns svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mh .mh-go{background:#2E7D1E;color:#fff}.mh .mh-go:hover,.mh .mh-go:focus-visible{background:#245F18}
+.mh .mh-see{border:2px solid #173F50;color:#173F50;background:transparent}.mh .mh-see:hover,.mh .mh-see:focus-visible{background:#173F50;color:#fff}
+.mh .mh-photo{margin:0}.mh .mh-photo img{width:100%;height:auto;display:block;border-radius:18px}
+.mh .mh-feat{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.mh .mh-feat li{display:flex;gap:16px;align-items:flex-start}
+.mh .mh-feat svg{flex:none;width:52px;height:52px;fill:none;stroke:#2E7D1E;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mh .mh-feat h3{font-family:"Fraunces",Georgia,serif;font-weight:800;color:#173F50;font-size:1.35rem;margin:0 0 4px}
+.mh .mh-feat p{margin:0;font-size:1.05rem}
+@media(min-width:900px){
+  .mh{grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:clamp(28px,4vw,64px);align-items:start}
+  .mh .mh-photo{align-self:start}
+  .mh .mh-feat{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px}
+  .mh .mh-feat li+li{border-left:1px solid rgba(183,92,59,.45);padding-left:22px}
+}
+@media(max-width:599px){.mh .mh-line{margin-left:0}.mh .mh-btns a{width:100%;justify-content:center}}
+.mh-sw{display:block;width:min(1000px,92%);height:auto;margin:0 auto;background:var(--cream,#F3EBDD)}
+.mh-sw path{stroke:#70A83B;stroke-width:6;fill:none;stroke-linecap:round}
+.mh h2{font-size:clamp(1.5rem,2.5vw,2.15rem)!important}
+.mh .mh-tag{font-size:clamp(1.4rem,2.6vw,2.1rem)}
+.mh .mh-line{margin-left:10%}
