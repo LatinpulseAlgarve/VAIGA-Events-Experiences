@@ -601,3 +601,14 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .m-test+.m-head{padding-top:clamp(28px,4vw,56px)}
 .alerts .lead{margin:6px 0 14px}
 .end .alerts{margin-top:28px}
+
+/* v77 – Music Arena: compacter bovenaan; blokkleuren wisselen (geen twee gelijke blokken tegen elkaar) */
+.m-head{padding-bottom:0!important}
+.m-head .m-tag{gap:0}
+.m-what{padding-top:6px!important;gap:8px!important}
+.m-what .label{margin:0}
+.m-what h2{margin:0!important}
+.m-play{background:#D5DFD0!important}
+.m-for{background:#F3EBDD!important}
+.m-what{align-content:start!important;row-gap:10px!important}.m-head{padding-bottom:12px!important}
+@media(min-width:860px){.m-what{grid-template-rows:auto auto auto 1fr!important}.m-what figure{grid-row:1/span 4!important}}
