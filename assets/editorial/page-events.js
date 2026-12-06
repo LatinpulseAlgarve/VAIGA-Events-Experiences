@@ -69,7 +69,7 @@
   function cat(id) { return (window.VAIGA_CATEGORIES || []).filter(function (c) { return c.id === id; })[0] || null; }
   function catName(c) { return c ? t(c.name) : ""; }
   var STATUS = { "on-sale": "Tickets on sale", "coming-soon": "Tickets soon", "sold-out": "Sold out", "cancelled": "Cancelled", "provisional": "Provisional date" };
-  function link(e) { return "event.html?e=" + encodeURIComponent(e.id) + (preview ? "&preview=1" : ""); }
+  function link(e) { if (e.url) return e.url + (preview ? "?preview=1" : ""); return "event.html?e=" + encodeURIComponent(e.id) + (preview ? "&preview=1" : ""); }
   function where(e) { return [e.venue, e.city].filter(Boolean).join(" · ") || t("Location to be announced"); }
   function timeOf(e) { return e.start ? e.start + (e.end ? " – " + e.end : "") : ""; }
 
@@ -182,9 +182,12 @@
   /* ---------- event.html ---------- */
   var detail = $("[data-event-detail]"), ev = null, url = "";
   if (detail) {
-    ev = all().filter(function (e) { return e.id === (params.get("e") === "vaiga-latinova-2027-04-25" ? "latinova-2027-04-25" : params.get("e")); })[0] || null;
+    var eventId = params.get("e") === "vaiga-latinova-2027-04-25" ? "latinova-2027-04-25" : params.get("e");
+    var pm = location.pathname.match(/\/event\.([a-z0-9-]+?)(?:\.html)?$/);
+    if (!eventId && pm) eventId = pm[1];
+    ev = all().filter(function (e) { return e.id === eventId; })[0] || null;
     if (!ev) { var rm = document.createElement("meta"); rm.name = "robots"; rm.content = "noindex"; document.head.appendChild(rm); }
-    else { url = (C.siteUrl || location.origin) + "/event?e=" + encodeURIComponent(ev.id); head(); }
+    else { url = (C.siteUrl || location.origin) + (ev.url ? "/" + ev.url.replace(/\.html$/, "") : "/event?e=" + encodeURIComponent(ev.id)); head(); }
   }
   function setMeta(name, value, og) {
     var m = $(og ? 'meta[property="' + name + '"]' : 'meta[name="' + name + '"]');
