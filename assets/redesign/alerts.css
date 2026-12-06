@@ -8,3 +8,11 @@
 .alerts-st.bad{color:#F2B7A3}
 .alerts .go{justify-self:start;cursor:pointer;border:0}
 @media(max-width:600px){.alerts{margin-inline:auto;text-align:center}.alerts>label:first-child{text-align:center!important}.alerts-cb{justify-content:center}.alerts .go{justify-self:center}}
+
+/* Home hero, phone only: photo first, the two buttons below it (user request 2026-12-06) */
+@media(max-width:599px){
+  .hero3 .in{display:flex;flex-direction:column;gap:0}
+  .hero3 .in>div{display:contents}
+  .hero3 figure{order:1;margin-top:28px;width:calc(100% - 14px);align-self:flex-start}
+  .hero3 .cta{order:2;margin-top:32px}
+}
