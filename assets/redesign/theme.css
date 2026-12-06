@@ -840,3 +840,11 @@ main a.line:not(#x):hover i{translate:5px -3px}
 /* v128: Work with us: titels en uitleg in hetzelfde VAIGA-blauw als het Discovery Journal (#124A78); bij hover op de donkere balk crème */
 .who strong,.who span{color:#124A78!important}
 .who a:hover strong,.who a:hover span,.who a:focus-visible strong,.who a:focus-visible span{color:var(--cream)!important}
+
+/* v129 (2026-12-07): "Show me the way" is a small button; the join text stands free next to the poster (no box) */
+.ev-way{font-size:.78rem;letter-spacing:.06em;padding:8px 14px;border-width:2px;width:auto;justify-self:start}
+.ev-join{border:0;background:none;padding:0;max-width:none}
+@media(min-width:900px){
+  .ev-detail>.ev-main>.ev-join{grid-column:2;grid-row:2/span 2;align-content:center;justify-items:start}
+  .ev-detail>.ev-main>.ev-about~.ev-join{grid-row:4}
+}
