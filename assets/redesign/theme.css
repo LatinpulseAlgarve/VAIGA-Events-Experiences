@@ -808,3 +808,11 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 .journal .entry>button,.journal .entry .no,.journal .entry .name,.journal .entry.imagined .name,.journal .entry.imagined:not(.open) .name,.journal .entry.imagined>button:hover .name,.journal .entry.imagined .stamp{color:#173F50!important;-webkit-text-stroke:0!important;opacity:1!important}
 .journal .entry{border-bottom-color:#173F50}
 .journal .entry>button:hover .name,.journal .entry>button:focus-visible .name{color:#0F2E3C!important}
+
+/* v126 (2026-12-07): Latinova flyer on the events list: big poster like Festa Retro (full width, no thumbnail box) */
+.ev-card.event:has(.ev-pimg){display:block!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;translate:none!important;max-width:560px}
+.ev-card.event:has(.ev-pimg) .ev-info{display:none}
+.ev-card.event:has(.ev-pimg) .ev-thumb{max-width:none;background:none!important;border:0!important;padding:0!important;width:100%}
+.ev-card.event .ev-pimg,.ev-card.event .ev-thumb:has(.ev-pimg){display:block;width:100%;height:auto;border:0!important;outline:0!important;box-shadow:none!important}
+.ev-list>li:has(.ev-pimg){display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media(max-width:600px){.ev-list>li:has(.ev-pimg){align-items:center}}
