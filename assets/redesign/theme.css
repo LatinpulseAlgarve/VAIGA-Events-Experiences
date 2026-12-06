@@ -500,3 +500,18 @@ main h3.d,main h3.d *{color:var(--navy)}
 .stand figure img{border-radius:6px}
 .stand-text,.stand-more,.stand-cap{max-width:var(--w,1120px)}
 .ev-card .ev-name,.ev-info p,.concept h2,.concept p{overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;white-space:normal!important}
+
+/* v57 – standfoto's onder elkaar met de tekst ernaast; oranje platenlabel; foto dichter bij "Create the unexpected" */
+.sleeve .disc{background:radial-gradient(circle,#0F2E3C 0 1.4%,#E07A2F 1.5% 33%,transparent 33.3%),repeating-radial-gradient(circle,#0d0f14 0 3px,#1b2230 4px 5px)!important}
+.sleeve .disc text{fill:#2A1405!important}
+.stand{grid-template-columns:1fr!important;max-width:560px;gap:16px!important}
+@media(min-width:860px){
+ .way-a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(28px,5vw,72px);align-items:start;align-content:start}
+ .way-a .stand{grid-column:1;grid-row:1/span 5;margin-top:0;max-width:none}
+ .way-a>:not(.stand){grid-column:2}
+ .way-a .stand-text{grid-template-columns:1fr!important;max-width:none}
+ .way-a .stand-more,.way-a .a-quote{max-width:none}
+}
+.end h2{margin-bottom:clamp(8px,1.4vw,18px)!important}
+.end .two{margin-top:0!important}
+.end .two figure{margin-top:0!important}
