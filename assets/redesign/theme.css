@@ -612,3 +612,8 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .m-for{background:#F3EBDD!important}
 .m-what{align-content:start!important;row-gap:10px!important}.m-head{padding-bottom:12px!important}
 @media(min-width:860px){.m-what{grid-template-rows:auto auto auto 1fr!important}.m-what figure{grid-row:1/span 4!important}}
+
+/* v80 – Music Arena: "Arena" onder "Music"; foto omhoog, naast kop en tekst */
+.m-head h1 .d{display:block!important}.m-head h1 .d+.d{margin-left:0}
+.m-head{padding-bottom:0!important}
+@media(min-width:860px){.m-what figure{margin-top:calc(-1 * clamp(150px,13vw,190px))!important;position:relative;z-index:1}}
