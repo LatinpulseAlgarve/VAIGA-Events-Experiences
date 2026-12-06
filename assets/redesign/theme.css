@@ -670,3 +670,8 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .k-head .alerts-st{min-height:0}
 .k-head .alerts .go{margin-top:6px}
 .k-head:has(.alerts){padding-bottom:28px!important}
+
+/* v92 – agenda: flyer-aanvraag als één compacte kolom links, direct onder "Events" */
+.k-head .alerts{grid-template-columns:minmax(0,440px)!important;row-gap:8px;margin-top:12px}
+.k-head .alerts>*{grid-column:1!important;grid-row:auto!important}
+.k-head .alerts>label:first-child{align-self:start}
