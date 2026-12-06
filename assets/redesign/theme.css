@@ -848,3 +848,9 @@ main a.line:not(#x):hover i{translate:5px -3px}
   .ev-detail>.ev-main>.ev-join{grid-column:2;grid-row:2/span 2;align-content:center;justify-items:start}
   .ev-detail>.ev-main>.ev-about~.ev-join{grid-row:4}
 }
+
+/* v130: remaining text links (explore this event, back to events) are buttons too */
+main a.explore:not(#x),main a[data-event-back]:not(#x){display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:13px 22px;border-radius:5px;background:var(--cream);color:var(--grn);border:0;font:700 1rem/1.2 var(--b);letter-spacing:0;text-transform:none;text-decoration:none;margin-top:16px}
+main a.explore:not(#x):hover,main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
+main a[data-event-back]:not(#x){background:var(--green);color:var(--btn-ink);margin-top:0}
+main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
