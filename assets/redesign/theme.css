@@ -748,10 +748,14 @@ main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
 main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!important;right:auto!important;max-width:none!important}
 
 /* v104: datum + dag op elke Festa Retro-flyer */
-.fl-wrap{position:relative;display:block}
-.fl-wrap img{display:block;width:100%;height:auto}
-.fl-date{position:absolute;left:3%;top:3%;width:22%;min-width:58px;padding:.25em 0 .3em;background:#F4BE2C;color:#0A2A47;border:2px solid #0A2A47;text-align:center;font-family:Manrope,sans-serif;line-height:1.05;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
-.fl-date small,.fl-date em{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.fl-date b{font-size:1.9rem;font-weight:800;line-height:1.05}
-@media(min-width:900px){.fl-date small,.fl-date em{font-size:.75rem}.fl-date b{font-size:2.3rem}}
+/* v110: Festa Retro-flyer in hetzelfde kader als Latinova: logo links, datum rechts, flyer ongemoeid eronder */
+.fl-wrap{display:block;background:#FCF0E0;padding:3% 3% 3%}
+.fl-wrap>img{display:block;width:100%;height:auto}
+.fl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:3%}
+.fl-logo{display:block;width:34%!important;max-width:150px;height:auto!important;border-radius:0!important;filter:none!important}
+.fl-date{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:.2em .6em .3em;background:#F4BE2C;border:2px solid #0A2A47;text-align:center;line-height:1.05;font-family:Manrope,sans-serif;box-sizing:border-box}
 .fl-date,.fl-date *{color:#0A2A47!important;text-shadow:none!important}
+.fl-date small,.fl-date em{font-style:normal;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fl-date b{font-size:1.8rem;font-weight:800;line-height:1.05}
+@media(min-width:900px){.fl-date small,.fl-date em{font-size:.72rem}.fl-date b{font-size:2.2rem}}
+.fl-wrap .fl-logo{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;object-fit:contain!important;aspect-ratio:auto!important}

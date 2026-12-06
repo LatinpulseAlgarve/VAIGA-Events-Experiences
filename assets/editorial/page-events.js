@@ -73,10 +73,10 @@
 
   function stamp(e) {
     var d = e.category === "retro" && e.flyer ? parseDate(e.date) : null;
-    return d ? '<span class="fl-date"><small>' + esc(fmt(d, { weekday: "short" }).replace(".", "")) + "</small><b>" + d.getDate() + "</b><em>" + esc(fmt(d, { month: "short", year: "numeric" }).replace(".", "")) + "</em></span>" : "";
+    return d ? '<span class="fl-head"><img class="fl-logo" src="assets/img/logo-brand.svg" alt="VAIGA" width="120" height="32"><span class="fl-date"><small>' + esc(fmt(d, { weekday: "long" })) + "</small><b>" + d.getDate() + "</b><em>" + esc(fmt(d, { month: "long", year: "numeric" })) + "</em></span></span>" : "";
   }
   function media(e, big) {
-    if (e.image && stamp(e)) return '<span class="fl-wrap">' + mediaImg(e, big) + stamp(e) + "</span>";
+    if (e.image && stamp(e)) return '<span class="fl-wrap">' + stamp(e) + mediaImg(e, big) + "</span>";
     return mediaImg(e, big);
   }
   function mediaImg(e, big) {

@@ -289,10 +289,10 @@
   for (var i = 0; i < 24 && !d; i++) { var f = new Date(now.getFullYear(), now.getMonth() + i, 1), c = new Date(f.getFullYear(), f.getMonth(), 8 + (13 - f.getDay()) % 7); if (c >= today && c >= from) d = c; }
   if (!d) return;
   var lg = 0; try { lg = ["en", "pt", "es", "nl"].indexOf((localStorage.getItem("vaiga-lang") || "en").slice(0, 2)); } catch (x) {} if (lg < 0) lg = 0;
-  var loc = ["en-GB", "pt-PT", "es-ES", "nl-NL"][lg], w = document.createElement("span"), s = document.createElement("span"), b = document.createElement("b");
-  w.className = "fl-wrap"; s.className = "fl-date"; b.textContent = d.getDate();
-  var sm = document.createElement("small"), em = document.createElement("em");
-  sm.textContent = d.toLocaleDateString(loc, { weekday: "short" }).replace(".", ""); em.textContent = d.toLocaleDateString(loc, { month: "short", year: "numeric" }).replace(".", "");
-  s.appendChild(sm); s.appendChild(b); s.appendChild(em);
-  img.parentNode.insertBefore(w, img); w.appendChild(img); w.appendChild(s);
+  var loc = ["en-GB", "pt-PT", "es-ES", "nl-NL"][lg], w = document.createElement("span"), h = document.createElement("span"), lo = document.createElement("img"), s = document.createElement("span");
+  function part(tag, txt) { var n = document.createElement(tag); n.textContent = txt; s.appendChild(n); }
+  w.className = "fl-wrap"; h.className = "fl-head"; s.className = "fl-date"; lo.className = "fl-logo"; lo.src = "assets/img/logo-brand.svg"; lo.alt = "VAIGA"; lo.width = 120; lo.height = 32;
+  part("small", d.toLocaleDateString(loc, { weekday: "long" })); part("b", d.getDate()); part("em", d.toLocaleDateString(loc, { month: "long", year: "numeric" }));
+  h.appendChild(lo); h.appendChild(s);
+  img.parentNode.insertBefore(w, img); w.appendChild(h); w.appendChild(img);
 })();
