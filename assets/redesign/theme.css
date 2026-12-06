@@ -692,3 +692,9 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 @media(min-width:900px){.next .agenda{grid-template-columns:1fr 1fr!important}.next .agenda>*{padding-top:0!important}}
 .next .agenda>article{display:block}
 .next .agenda .dates{margin-top:18px;grid-template-columns:1fr}
+/* v97 (2026-12-07): "Create the unexpected" is a light section (cream), so it does not merge with the dark Dates block above it */
+.end{--navy:#173F50;--sand:var(--sandc);--sand2:#E5DAC4;--ink:var(--inkd);--text:var(--inkd);--paper:#EAE0CC;--paper-2:var(--sandc);--muted:#4A4238;--line:rgba(23,63,80,.28);--green:var(--grn);--btn-ink:var(--cream);--acc:#9A4A2D;--terra:#9A4A2D;--terra-ink:#9A4A2D;color:var(--inkd);background:var(--sandc)}
+.end h1,.end h2,.end h3,.end .d{color:#173F50}
+.end .e,.end .label,.end em{color:#9A4A2D}
+.end p,.end li{color:var(--inkd)}
+.end .bar,.end .go.dark{background:#173F50;color:var(--cream)}
