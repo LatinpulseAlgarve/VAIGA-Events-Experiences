@@ -11,5 +11,7 @@
   var a = document.createElement("a"); a.href = "event.html?e=" + encodeURIComponent(next.id);
   var i = document.createElement("img"); i.src = next.image; i.alt = "Poster: " + next.title; i.loading = "lazy";
   a.appendChild(i); host.appendChild(a);
+  var dd = document.getElementById("nextup-date"), dt = parse(next.date);
+  if (dd && dt) { var b = document.createElement("b"); b.textContent = dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); dd.appendChild(b); if (next.start) { var sp = document.createElement("span"); sp.textContent = next.start + (next.end ? " – " + next.end : ""); dd.appendChild(sp); } dd.hidden = false; }
   var l = document.getElementById("nextup-link"); if (l) l.href = a.href;
 })();
