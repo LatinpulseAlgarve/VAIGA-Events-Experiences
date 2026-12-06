@@ -219,21 +219,33 @@
     }
   }
   // "Be part of" block of an event (event field join: true): intro, one button per category, closing line
+  var ICONS = {
+    mic: '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+    dj: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>',
+    food: '<path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6M17 3c-2 2-3 5-3 8h3v10"/>',
+    market: '<path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-4h4v4"/>',
+    hands: '<path d="m11 17 2 2a1 1 0 1 0 3-3M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/>',
+    people: '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20v-2.5a5.5 5.5 0 0 1 11 0V20zM1.5 18v-1.5a3.5 3.5 0 0 1 4-3.4M22.5 18v-1.5a3.5 3.5 0 0 0-4-3.4"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/>'
+  };
   function joinBlock() {
     var q = preview ? "&preview=1" : "";
     var items = [
-      ["\uD83C\uDFA4", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Express your interest", "lat_musician"],
-      ["\uD83C\uDFA7", "DJ", "Bring your rhythm to LATINOVA", "Are you a DJ with a passion for Latin and international music? Get in touch.", "Express your interest", "lat_dj"],
-      ["\uD83C\uDF7D", "FOOD & DRINKS", "Share your flavours", "Restaurants, food trucks, caterers and creative food concepts are welcome.", "Join as a food vendor", "lat_food"],
-      ["\uD83D\uDECD", "MARKET & PRODUCTS", "Show what you have to offer", "Handmade products, crafts, local brands and unique creations.", "Join as an exhibitor", "lat_market"],
-      ["\uD83E\uDD1D", "SPONSOR", "Let's create something together", "Support LATINOVA and become part of an international cultural initiative.", "Explore partnership", "lat_sponsor"],
-      ["\uD83D\uDE4C", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
-      ["\uD83D\uDCA1", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
+      ["mic", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Express your interest", "lat_musician"],
+      ["dj", "DJ", "Bring your rhythm to LATINOVA", "Are you a DJ with a passion for Latin and international music? Get in touch.", "Express your interest", "lat_dj"],
+      ["food", "FOOD & DRINKS", "Share your flavours", "Restaurants, food trucks, caterers and creative food concepts are welcome.", "Join as a food vendor", "lat_food"],
+      ["market", "MARKET & PRODUCTS", "Show what you have to offer", "Handmade products, crafts, local brands and unique creations.", "Join as an exhibitor", "lat_market"],
+      ["hands", "SPONSOR", "Let's create something together", "Support LATINOVA and become part of an international cultural initiative.", "Explore partnership", "lat_sponsor"],
+      ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
+      ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
-    return '<section class="ev-join"><h2 class="ev-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="ev-join-sub"><b>' + esc(t("Many talents. Many cultures. One meeting place.")) + "</b></p><p>" +
+    return '<section class="ev-join"><h2 class="ev-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2>' +
+      '<svg class="ev-swoosh" viewBox="0 0 300 14" aria-hidden="true" focusable="false"><path d="M3 10C70 3 170 2 297 8" fill="none" stroke="#70A83B" stroke-width="5" stroke-linecap="round"/></svg>' +
+      '<p class="ev-join-sub"><b>' + esc(t("Many talents. Many cultures. One meeting place.")) + "</b></p><p>" +
       esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share, there's a place for you at LATINOVA.")) + "</p>" +
       '<ul class="ev-join-list">' + items.map(function (x) {
-        return '<li><span class="ev-join-cat"><i aria-hidden="true">' + x[0] + "</i> " + esc(t(x[1])) + "</span><h3>" + esc(t(x[2])) + "</h3><p>" + esc(t(x[3])) + '</p><a class="go" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
+        return '<li><svg class="ev-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x[0]] + "</svg>" +
+          '<h3 class="ev-join-cat">' + esc(t(x[1])) + '</h3><p><b>' + esc(t(x[2])) + "</b> " + esc(t(x[3])) + '</p><a class="go" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
       }).join("") + "</ul></section>";
   }
 
@@ -260,14 +272,15 @@
     var h = function (s) { return '<h2 class="ev-h">' + esc(t(s)) + "</h2>"; };
     var fact = function (k, v) { return '<li><span class="label">' + esc(t(k)) + "</span><span>" + v + "</span></li>"; };
     var maps = function (q) { return "https://www.google.com/maps/" + q; };
+    var showJoin = !!(ev.join && !past && ev.status !== "cancelled");
     detail.innerHTML =
-      '<div class="ev-main"><figure class="ev-flyer' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" data-zoom ') : media(ev, true)) + "</figure>" +
+      '<div class="ev-main' + (showJoin ? " has-join" : "") + '"><figure class="ev-flyer' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" data-zoom ') : media(ev, true)) + "</figure>" +
       (wayUrl(ev) ? '<a class="ev-way" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "") +
-      (ev.description ? '<div class="ev-about">' + h(ev.descTitle || "About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div></div>" : "") +
+      (ev.description && !showJoin ? '<div class="ev-about">' + h(ev.descTitle || "About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div></div>" : "") +
       (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.practical && ev.practical.length ? h("Practical information") + '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
-      (ev.join && !past && ev.status !== "cancelled" ? joinBlock() : "") +
+      (showJoin ? joinBlock() : "") +
       (ev.gallery && ev.gallery.length ? '<div class="ev-gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy" tabindex="0" role="button" aria-haspopup="dialog" data-zoom>'; }).join("") + "</div>" : "") + "</div>";
   }
   if (detail) {

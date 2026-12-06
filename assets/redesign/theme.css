@@ -919,3 +919,37 @@ main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
   .ev-join-list li:last-child:not(#x):not(#y){width:auto;justify-self:stretch;grid-column:auto}
 }
 .ev-join-sub{margin:0}
+
+/* v141 (2026-12-06): Latinova page layout: poster on the left, heading + 4+3 cards on the right (own menu and footer stay) */
+.ev-join .ev-h{text-transform:uppercase;font-size:clamp(1.9rem,3.4vw,3.1rem);line-height:1.04;margin:0;color:#173F50}
+.ev-swoosh{display:block;width:min(300px,70%);height:14px;margin:-2px 0 6px}
+.ev-join .ev-join-sub b{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.25rem,2vw,1.6rem);color:#173F50}
+.ev-join-list:not(#x){display:flex;flex-wrap:wrap;justify-content:center;gap:14px;list-style:none;padding:0;margin:10px 0 0;width:100%}
+.ev-join-list li:not(#x):not(#y){display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;text-align:center;row-gap:10px;flex:0 0 calc((100% - 14px)/2);box-sizing:border-box;width:auto;max-width:none;margin:0;padding:20px 14px 16px;background:#FBF6EA;color:#173F50;border:0;border-radius:18px;box-shadow:0 6px 18px rgba(23,63,80,.12)}
+.ev-ic{width:46px;height:46px;color:#124A78}
+.ev-join-list li h3.ev-join-cat:not(#x){margin:0;display:block;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.2rem;letter-spacing:0;text-align:center;color:#173F50;line-height:1.15}
+.ev-join-list li h3.ev-join-cat::after{content:"";display:block;width:46px;height:3px;border-radius:3px;background:#70A83B;margin:7px auto 0}
+.ev-join-list li p:not(#x){margin:0;font-size:.98rem;line-height:1.45;color:#173F50;text-align:center}
+.ev-join-list li p b{font-weight:700}
+.ev-join-list li .go:not(#x):not(#y){width:100%;justify-self:stretch;box-sizing:border-box;min-height:52px;height:auto;align-self:end;margin:6px 0 0;padding:10px 14px;border:0;border-radius:999px;background:#123B4D;color:#F3EBDD;font-size:.86rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.15}
+.ev-join-list li .go:not(#x):not(#y)::after{content:"\203A";font-size:1.3em;line-height:1}
+.ev-join-list li .go:not(#x):not(#y):hover{background:#70A83B;color:#173F50}
+@media(max-width:599px){.ev-join-list li:not(#x):not(#y){flex-basis:100%}}
+.ev-main.has-join>.ev-join:not(#x){background:none;color:#173F50;margin-inline:0;padding:30px 0 20px;--navy:#173F50;--ink:#173F50;--text:#173F50}
+.ev-main.has-join>.ev-join .ev-h:not(#x),.ev-main.has-join>.ev-join>p:not(#x){color:#173F50}
+.ev-main.has-join>.ev-join>p:not(#x){margin:6px 0 0}
+.ev-body.pad:has(.has-join){padding-bottom:24px}
+@media(min-width:900px){
+  .ev-detail:has(>.ev-main.has-join){display:block}
+  .ev-detail>.ev-main.has-join{display:grid;grid-template-columns:minmax(0,clamp(300px,34%,470px)) minmax(0,1fr);column-gap:clamp(28px,3.5vw,56px);align-items:start;grid-template-rows:auto 1fr}
+  .ev-detail>.ev-main.has-join>*{grid-column:auto}
+  .ev-detail>.ev-main.has-join>.ev-flyer{grid-column:1;grid-row:1;max-width:none}
+  .ev-detail>.ev-main.has-join>.ev-way{grid-column:1;grid-row:2}
+  .ev-detail>.ev-main.has-join>.ev-join:not(#x){grid-column:2;grid-row:1/span 2;padding-top:0;align-content:start;justify-items:start}
+  .ev-join-list li:not(#x):not(#y){flex-basis:calc((100% - 14px)/2)}
+}
+@media(min-width:1100px){.ev-join-list li:not(#x):not(#y){flex-basis:calc((100% - 28px)/3)}}
+@media(min-width:1360px){.ev-join-list li:not(#x):not(#y){flex-basis:calc((100% - 42px)/4)}}
+.ev-join-list li p b{display:block;margin-bottom:4px}
+.ev-join-list li p:not(#x){font-size:.94rem}
+.ev-join-list li .go:not(#x):not(#y){font-size:.8rem}
