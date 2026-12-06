@@ -856,3 +856,13 @@ main a[data-event-back]:not(#x){background:var(--green);color:var(--btn-ink);mar
 main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
 /* v131 (2026-12-07): no arrows on buttons */
 .go>i,.cal-link>i,.explore>i{display:none}
+
+/* v131: event page - when there is a description next to the poster, the "help build this event" block sits under the poster */
+@media(min-width:900px){
+  .ev-detail:has(.ev-about){grid-template-rows:auto auto 1fr auto auto}
+  .ev-detail:has(.ev-about)>.ev-main>.ev-flyer{grid-row:1}
+  .ev-detail:has(.ev-about)>.ev-main>.ev-way{grid-row:2}
+  .ev-detail:has(.ev-about)>.ev-main>.ev-about{grid-row:1/span 3}
+  .ev-detail:has(.ev-about)>.ev-side{grid-row:4}
+  .ev-detail>.ev-main>.ev-about~.ev-join{grid-column:1/-1;grid-row:5;align-content:start}
+}
