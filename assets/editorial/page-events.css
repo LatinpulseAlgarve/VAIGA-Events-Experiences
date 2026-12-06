@@ -98,6 +98,10 @@
 @media(max-width:599px){
   .ev-card :is(h2,p,span,li){text-align:center;margin-left:auto;margin-right:auto}
 }
-.ev-join-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.ev-join-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ev-join-list .go{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;box-sizing:border-box}
+@media(max-width:700px){.ev-join-list{grid-template-columns:repeat(2,1fr)}}
 .ev-join-list li{display:grid;gap:6px;align-content:start}
 .ev-join-cat{font-size:.85rem;font-weight:700;letter-spacing:.06em}
+.ev-join-list li{grid-template-rows:auto 1fr;justify-items:stretch}
+@media(max-width:700px){.ev-join-list li:last-child{grid-column:1/-1}}
