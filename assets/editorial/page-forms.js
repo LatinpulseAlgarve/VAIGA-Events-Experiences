@@ -73,10 +73,6 @@
       } else { fig.className = "slot"; fig.appendChild(el("span", "", "Photo coming soon")); }
       var txt = el("div", "txt");
       txt.appendChild(el("h2", "d", c.name));
-      if (c.byline && C[c.byline.urlKey]) {
-        var by = el("p", "by"), a = el("a", "", c.byline.name); a.href = C[c.byline.urlKey]; a.target = "_blank"; a.rel = "noopener";
-        by.appendChild(a); txt.appendChild(by);
-      }
       if (c.styles && c.styles.length) { var ul = el("ul", "styles"); c.styles.forEach(function (s) { ul.appendChild(el("li", "", s)); }); txt.appendChild(ul); }
       txt.appendChild(el("p", "long", c.long));
       var go = el("a", "line"), href = c.link && c.link.url ? c.link.url : c.id === "music-arena" ? "music-arena.html" : "events.html?cat=" + encodeURIComponent(c.id);

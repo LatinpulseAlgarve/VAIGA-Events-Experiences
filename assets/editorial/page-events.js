@@ -88,7 +88,7 @@
   var sel = (params.get("cat") || "").split(",").filter(function (id) { return id && cat(id); });
   var group = GROUPS.some(function (g) { return g[0] === params.get("group"); }) ? params.get("group") : "";
   var month = /^\d{4}-\d{2}$/.test(params.get("month") || "") ? params.get("month") : "";
-  var box = $("[data-events]"), holder = $("[data-filters]");
+  var box = $("[data-events]"), holder = null;
 
   function syncUrl() {
     var u = new URL(location.href);
@@ -261,7 +261,7 @@
     var i = CODES.indexOf(window.VAIGA_LANG || stored); lang = i < 0 ? 0 : i;
     staticTexts();
     var pb = $("#ev-preview"); if (pb) pb.textContent = t("PREVIEW MODE – placeholder events are shown to demonstrate the layout. They are not real. Remove ?preview=1 from the address to see the real site.");
-    if (box && holder) { buildFilters(); drawList(); }
+    if (box) { drawList(); }
     if (detail) drawDetail();
   }
   render();

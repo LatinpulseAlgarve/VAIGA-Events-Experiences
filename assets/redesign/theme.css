@@ -489,3 +489,14 @@ main h3.d,main h3.d *{color:var(--navy)}
 .view[data-view="legal"] .msg{background:var(--cream)!important;border:0!important;border-left:4px solid var(--green-brand)!important;padding:12px 16px;font-weight:500!important}
 .view[data-view="legal"] .placeholder-note{background:rgba(112,168,59,.18)!important;border:1px dashed var(--green-brand)!important}
 .view[data-view="events"] .go,.view[data-view="event"] .go{border-radius:5px}
+
+/* v56 – geen afgesneden foto's of teksten; rustige standfoto's; tekst en foto's in dezelfde breedte */
+.hero3 figure,.stand figure,.stand .stand-lady,.exp3 a.card img,.sleeve .portrait,.quiet,.end figure,.p-intro figure,.you figure,.c-photo,.p-res figure,.pf-c figure,.a-grid figure,.dj-teaser figure{aspect-ratio:auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;rotate:0deg!important}
+.hero3 figure img,.stand figure img,.exp3 a.card img,.sleeve .portrait img,.quiet img,.end figure img,.p-intro figure img,.you figure img,.c-photo img,.p-res figure img,.pf-c figure img,.a-grid img,.way-b .you img,.ev-thumb:not(.flyer) img,.ev-flyer:not(.flyer) img{position:static!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;object-fit:contain!important;display:block}
+.quiet img{translate:none!important;scale:none!important}
+.stand{display:grid!important;grid-template-columns:1fr!important;gap:18px!important;align-items:start!important;grid-auto-rows:auto!important;max-width:var(--w,1120px)}
+@media(min-width:760px){.stand{grid-template-columns:repeat(3,1fr)!important}}
+.stand figure{border-radius:6px;background:transparent}
+.stand figure img{border-radius:6px}
+.stand-text,.stand-more,.stand-cap{max-width:var(--w,1120px)}
+.ev-card .ev-name,.ev-info p,.concept h2,.concept p{overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;white-space:normal!important}
