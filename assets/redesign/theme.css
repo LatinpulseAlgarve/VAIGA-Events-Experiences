@@ -648,3 +648,6 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .next .alerts{margin-top:28px;max-width:440px;justify-self:start}
 .next .alerts>label:first-child{color:#F3EBDD}
 .next .alerts input[type=email]{background:#fff;border-color:#173F50}
+
+/* v87 – link naar de volledige agenda onder de kop van Dates */
+.next .cal-link{display:inline-flex;margin:6px 0 22px}
