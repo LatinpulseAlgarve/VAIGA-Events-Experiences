@@ -836,3 +836,6 @@ main a.line:not(#x) span,main a.needle:not(#x) span{text-decoration:none!importa
 main a.line:not(#x):hover,main a.small-link:not(#x):hover,main a.needle:not(#x):hover,main a.tip:not(#x):hover{background:var(--gold);color:var(--inkd)}
 main a.line:not(#x) i,main a.needle:not(#x) i{font-size:1em;transition:translate .35s ease}
 main a.line:not(#x):hover i{translate:5px -3px}
+/* v128: Work with us: titels en uitleg in hetzelfde VAIGA-blauw als het Discovery Journal (#124A78); bij hover op de donkere balk crème */
+.who strong,.who span{color:#124A78!important}
+.who a:hover strong,.who a:hover span,.who a:focus-visible strong,.who a:focus-visible span{color:var(--cream)!important}
