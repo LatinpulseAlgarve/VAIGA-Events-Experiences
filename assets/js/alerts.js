@@ -2,7 +2,9 @@
    No newsletter. Double opt-in. Sends to the Cloudflare Worker `vaiga-alerts` (tools/cloudflare-worker/vaiga-alerts.js);
    "I am not a robot" = Cloudflare Turnstile (same widget as the contact form), checked on the server. */
 (function () {
-  var f = document.getElementById("alerts-form"); if (!f) return;
+  var forms = document.querySelectorAll("form.alerts"); if (!forms.length) return;
+  for (var n = 0; n < forms.length; n++) setup(forms[n]);
+  function setup(f) {
   var C = window.VAIGA_CONFIG || window.VAIGA || {}, url = C.alertsUrl || "https://vaiga-alerts.latinpulse.workers.dev", key = C.turnstileSiteKey || "0x4AAAAAAGHanVHArxDxXnK8";
   var CODES = ["en", "pt", "es", "nl"];
   var TX = {
@@ -62,4 +64,5 @@
   });
   var lab = f.querySelector(".alerts-robot"); if (lab) { lab.textContent = t("robot"); }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-lang],.lang")) setTimeout(function () { if (lab) lab.textContent = t("robot"); }, 50); });
+}
 })();
