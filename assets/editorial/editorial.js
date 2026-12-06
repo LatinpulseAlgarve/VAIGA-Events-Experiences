@@ -89,7 +89,6 @@
       var shot = { "Porto": "assets/editorial/img/porto.jpg", "The Algarve": "assets/editorial/img/tavira.jpg" }[e.n[0]];
       if (shot) { var w = img(shot); w.className = "shotwall"; w.alt = e.n[0] === "The Algarve" ? "Tavira, seen from above" : e.n[0]; spread.appendChild(w); }
       else if (e.n[0] !== "Muralhas de Faro") spread.appendChild(plate(name.split(" ").pop()));
-      if (e.n[0] === "Muralhas de Faro") { var more = el("a", "line", ["More about VAIGA Latinova", "Mais sobre a VAIGA Latinova", "Más sobre VAIGA Latinova", "Meer over VAIGA Latinova"][lang] + " ↗"); more.href = "event.html?e=vaiga-latinova-2027-04-25"; spread.appendChild(more); }
       inner.appendChild(spread); body.appendChild(inner); li.appendChild(b); li.appendChild(body); list.appendChild(li);
       b.onclick = function () {
         setTimeout(fitOne, 0);

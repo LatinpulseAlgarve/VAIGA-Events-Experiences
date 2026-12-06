@@ -120,8 +120,7 @@
     return dest ? '<a class="ev-chip ev-route" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">' + esc(t("Navigate")) + " ↗</a>" : "";
   }
   function row(e) {
-    return '<li><a class="ev-card event" href="' + esc(link(e)) + '" aria-label="' + esc(e.title) + '"><div class="ev-info">' +
-      '<span class="ev-more">' + esc(t("More information")) + ' <i aria-hidden="true">↗</i></span></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></a>" + routeLink(e) + "</li>";
+    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></div>" + routeLink(e) + "</li>";
   }
   function drawList() {
     var list = upcoming().filter(function (e) {
