@@ -16,3 +16,6 @@
   .hero3 figure{order:1;margin-top:28px;width:calc(100% - 14px);align-self:flex-start}
   .hero3 .cta{order:2;margin-top:32px}
 }
+
+/* Home order: hero (linen) → What we do (soft sage) → Dates (deep teal) → photo. Alternating tones, no long same-coloured block. */
+.exp3{background:var(--euc,#D5DFD0)}
