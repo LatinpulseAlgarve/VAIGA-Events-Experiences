@@ -478,7 +478,14 @@ main figure:hover,.poster:hover,.c-photo:hover,.retro-head img:hover,.next .retr
 main section,footer.label{clip-path:none!important;border-radius:0!important;margin-top:0!important}
 main section:not(:first-of-type):not(.quiet){padding-top:clamp(40px,5.5vw,76px)}
 main figure img,.hero3 figure,.next .poster,.retro-head img,.next .retro-head img{border-radius:3px}
-.swoosh{display:none}
 .entry.imagined .name,.imagined .name,.entry.imagined:not(.open) .name{color:var(--navy)!important;-webkit-text-stroke:0!important;opacity:.7}
 main section:not(.quiet) p.e{font-family:var(--b)!important;font-style:normal!important;font-weight:600!important;letter-spacing:0}
 main p.first{font-family:var(--b)!important;font-style:normal!important;font-weight:500!important}
+
+/* ================= v54 (2026-12-06): subpages follow the home page: terracotta only for small labels ================= */
+main section:not(.quiet) p.e,main p.e{color:inherit!important;font-family:var(--b)!important;font-weight:500!important;font-style:normal!important}
+main h3.d,main h3.d *{color:var(--navy)}
+.a-sum,.a-hi{color:inherit}
+.view[data-view="legal"] .msg{background:var(--cream)!important;border:0!important;border-left:4px solid var(--green-brand)!important;padding:12px 16px;font-weight:500!important}
+.view[data-view="legal"] .placeholder-note{background:rgba(112,168,59,.18)!important;border:1px dashed var(--green-brand)!important}
+.view[data-view="events"] .go,.view[data-view="event"] .go{border-radius:5px}
