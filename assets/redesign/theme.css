@@ -651,3 +651,11 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 
 /* v87 – link naar de volledige agenda onder de kop van Dates */
 .next .cal-link{display:inline-flex;margin:6px 0 22px}
+
+/* v88 – agenda: flyer-aanvraag onder "Events"; tekst links, invulvakken ernaast */
+.k-head:has(.alerts){grid-template-columns:1fr!important}
+.k-head .alerts{grid-column:1!important;grid-row:auto!important;margin-top:22px;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,440px);column-gap:clamp(28px,5vw,80px);row-gap:12px;align-items:start}
+.k-head .alerts>label:first-child{grid-column:1;grid-row:1}
+.k-head .alerts>.lead{grid-column:1;grid-row:2;margin:0}
+.k-head .alerts>:not(label:first-child):not(.lead){grid-column:2}
+@media(max-width:859px){.k-head .alerts{grid-template-columns:1fr}.k-head .alerts>*{grid-column:1!important;grid-row:auto!important}}
