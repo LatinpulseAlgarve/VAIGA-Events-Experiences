@@ -5,7 +5,7 @@
   var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   var img = function (src) { var i = new Image(); i.src = src; i.alt = ""; return i; };
   var calm = true; // motion off site-wide (owner request 2026-12-05); only the video moves
-  var CODES = ["en", "pt", "es", "nl"], lang = 0, filter = "all", openEntry = 0, picked = ["architecture", "music"];
+  var CODES = ["en", "pt", "es", "nl"], lang = 0, filter = "all", openEntry = -1, picked = ["architecture", "music"];
   var KEYS = ["music", "food", "culture", "art", "nature", "play", "architecture", "history"];
   var PHOTO = { music: "assets/editorial/img/crate.jpg", food: "assets/img/photos/food-octopus.jpg", culture: "assets/editorial/img/cultuur.jpg", architecture: "assets/editorial/img/architectuur.jpg", art: "assets/img/photos/dancers-bw.jpg", play: "assets/img/photos/halloween-party.jpg", nature: "assets/editorial/img/nature.jpg", history: "assets/editorial/img/obidos.jpg" };
   var SAYPIC = ["assets/img/photos/dancers-bw.jpg", "assets/editorial/img/tavira.jpg", "assets/img/photos/dessert-ice-cream.jpg"];
@@ -89,6 +89,7 @@
       var shot = { "Porto": "assets/editorial/img/porto.jpg", "The Algarve": "assets/editorial/img/tavira.jpg" }[e.n[0]];
       if (shot) { var w = img(shot); w.className = "shotwall"; w.alt = e.n[0] === "The Algarve" ? "Tavira, seen from above" : e.n[0]; spread.appendChild(w); }
       else if (e.n[0] !== "Muralhas de Faro") spread.appendChild(plate(name.split(" ").pop()));
+      if (e.n[0] === "Muralhas de Faro") { var more = el("a", "line", ["More about VAIGA Latinova", "Mais sobre a VAIGA Latinova", "Más sobre VAIGA Latinova", "Meer over VAIGA Latinova"][lang] + " ↗"); more.href = "event.html?e=vaiga-latinova-2027-04-25"; spread.appendChild(more); }
       inner.appendChild(spread); body.appendChild(inner); li.appendChild(b); li.appendChild(body); list.appendChild(li);
       b.onclick = function () {
         setTimeout(fitOne, 0);
@@ -217,7 +218,6 @@
   $$("[data-f]").forEach(function (b) {
     b.onclick = function () {
       filter = b.dataset.f; openEntry = -1;
-      JOURNAL.some(function (e, i) { if (filter === "all" || e.s === filter) { openEntry = i; return true; } });
       $$("[data-f]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); journal(); zoomable(); fitOne();
     };
   });

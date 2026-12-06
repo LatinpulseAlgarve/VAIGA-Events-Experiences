@@ -563,3 +563,4 @@ body main :is(.styles li,.slot span,.tags li){font-size:.85rem!important}
 body main :is(label span,.vc-card label span,.alerts-robot,.vc-face-btn span,form label>span){font-size:.9rem!important}
 body main :is(.placeholder-note,.legal-doc td,.legal-doc th){font-size:1rem!important}
 body main :is(.pending,.small,small){font-size:.9rem!important}
+.poster a{display:block}.entry .spread a.line{grid-column:1/-1;justify-self:start;margin-top:14px}
