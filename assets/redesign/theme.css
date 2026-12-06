@@ -461,3 +461,13 @@ a:not(.go):not(.btn):not(.card):not(.bar):hover{text-decoration-color:var(--gree
 .label,.kick,.e.sub{letter-spacing:.04em}
 /* dark sections: green text accents must stay readable on blue */
 .next,.end,.p-end,.way-b,.m-how,.n-how,.m-body,.m-own,footer.label{--acc:#A9D17C}
+
+/* ================= v50 (2026-12-06): broader positioning, calmer hero ================= */
+.hero3 h1{font-size:clamp(2rem,3.7vw,3.2rem)!important;line-height:1.14;text-wrap:balance;max-width:17em}
+.hero3 figure{box-shadow:none!important}
+.hero3 .lead{font-size:clamp(1.1rem,1.4vw,1.3rem)}
+/* four categories: plain two-column list, no image layout */
+.exp3 .grid{grid-template-columns:1fr!important;grid-template-rows:none!important;gap:clamp(18px,2.4vw,30px) clamp(28px,4vw,64px)}
+@media(min-width:760px){.exp3 .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.exp3 a.card,.exp3 a.card:nth-child(n){display:block!important;grid-row:auto!important;border-top:2px solid var(--green-brand);padding-top:14px}
+.exp3 a.card h3{margin:0 0 6px}
