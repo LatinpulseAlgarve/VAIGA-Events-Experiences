@@ -61,6 +61,7 @@
       [].forEach.call(n.querySelectorAll(".word"), function (w) { widest = Math.max(widest, w.offsetWidth); });
       if (widest > max) n.style.fontSize = (size * max / widest * .98) + "px";
     });
+    $$(".journal h2 .d").forEach(function (n) { var w = n.querySelector(".word"); if (w) n.style.setProperty("--ul", w.offsetWidth + "px"); });
   }
   function fitCover() {
     [[".l1", .25], [".l3", .25]].forEach(function (c) {

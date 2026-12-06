@@ -1030,3 +1030,8 @@ section.m-play:not(#x) .mp-grid li,section.m-play:not(#x) .mp-grid li *{text-ali
 section.m-play:not(#x) .mp-head,section.m-play:not(#x) .mp-head *{text-align:left!important;hyphens:none!important;-webkit-hyphens:none!important}
 section.m-play:not(#x) .mp-title{justify-items:start}
 @media(max-width:420px){section.m-play:not(#x) .mp-iw{width:38px}section.m-play:not(#x) .mp-ic{width:38px;height:38px}}
+/* v148 (2026-12-07): Discovery Journal heading like the journal card: green swoosh under the first word, italic serif subtitle */
+section.journal:not(#x) h2 .d{position:relative;display:block;padding-bottom:.18em}
+section.journal:not(#x) h2 .d::after{content:"";position:absolute;left:0;bottom:0;width:var(--ul,3.8em);height:.2em;min-height:12px;background:url("swoosh-green.svg") no-repeat 0 50%/100% 100%;pointer-events:none}
+section.journal:not(#x) h2 .e{font-size:clamp(1.6rem,3.4vw,2.8rem);margin-top:6px}
+@media(max-width:600px){section.journal:not(#x) h2 .d::after{display:none}}
