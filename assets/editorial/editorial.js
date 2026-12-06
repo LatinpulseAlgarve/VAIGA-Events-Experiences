@@ -96,6 +96,7 @@
       var shot = { "Porto": "assets/editorial/img/porto.jpg", "The Algarve": "assets/editorial/img/tavira.jpg" }[e.n[0]];
       if (shot) { var w = img(shot); w.className = "shotwall"; w.alt = e.n[0] === "The Algarve" ? "Tavira, seen from above" : e.n[0]; spread.appendChild(w); }
       else if (e.n[0] !== "Muralhas de Faro") spread.appendChild(plate(name.split(" ").pop()));
+      if (e.n[0] === "Muralhas de Faro") { var lk = el("a", "go"); lk.href = "event.latinova-2027-04-25.html"; lk.appendChild(el("span", "", T.jLat[lang])); var wrap = el("div", "cta"); wrap.appendChild(lk); spread.appendChild(wrap); }
       inner.appendChild(spread); body.appendChild(inner); li.appendChild(b); li.appendChild(body); list.appendChild(li);
       b.onclick = function () {
         setTimeout(fitOne, 0);
