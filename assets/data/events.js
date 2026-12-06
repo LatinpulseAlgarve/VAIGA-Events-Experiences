@@ -48,7 +48,7 @@ window.VAIGA_EVENTS = [
     var key = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
     if (skip.indexOf(key) >= 0) continue;
     var ev = { id: "festa-retro-" + key, title: "Festa Retro 80's & 90's – VDJ Mario On Tour", category: "retro", date: key,
-      image: "assets/img/events/festa-retro-640.webp", imageSmall: "assets/img/events/festa-retro-320.webp", flyer: true };
+      image: "assets/img/events/festa-retro-v2-1080.jpg", imageSmall: "assets/img/events/festa-retro-v2-320.jpg", flyer: true };
     for (var k in dates[key] || {}) ev[k] = dates[key][k];
     window.VAIGA_EVENTS.push(ev);
     n++;
