@@ -1093,21 +1093,3 @@ section.together:not(#x) .tg-grid li{justify-items:stretch!important}
 section.together:not(#x) .tg-iw{justify-self:start!important;text-align:left!important;display:block;width:46px}
 section.together:not(#x) .tg-grid li{grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important}
 section.together:not(#x) .tg-iw{width:100%!important}
-/* v152 "Made to your wishes" blok naar voorbeeld gebruiker (2026-12-06) */
-.m-own{display:grid;grid-template-columns:auto 1fr auto;gap:0;padding:0;background:#173F50;overflow:hidden;border-radius:18px;align-items:stretch}
-.m-own .mw-tiles,.m-own .mw-flowers{display:block;height:100%;object-fit:cover;min-height:100%}
-.m-own .mw-tiles{width:clamp(56px,6vw,112px)}
-.m-own .mw-flowers{width:clamp(110px,22vw,420px);object-position:left center}
-.m-own .mw-body{padding:clamp(20px,3.4vw,44px) clamp(18px,3vw,40px);display:grid;gap:clamp(12px,1.6vw,20px);align-content:center;min-width:0}
-.m-own .mw-top{display:flex;align-items:center;gap:clamp(12px,2vw,28px);flex-wrap:wrap}
-.m-own .mw-logo{height:clamp(40px,5vw,64px);width:auto;display:block}
-.m-own .mw-bar{width:3px;align-self:stretch;min-height:clamp(40px,5vw,64px);background:#F3EBDD;border-radius:2px}
-.m-own h3{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(1.6rem,4.2vw,3.4rem);line-height:1.1;color:#F3EBDD;margin:0;text-decoration:underline wavy #70A83B;text-decoration-thickness:3px;text-underline-offset:.28em;text-decoration-skip-ink:none}
-.m-own .e{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.05rem,1.9vw,1.6rem);line-height:1.4;color:#F3EBDD;max-width:40em;margin:0}
-@media(max-width:640px){.m-own{grid-template-columns:auto 1fr}.m-own .mw-flowers{display:none}}
-.m-own p.e{font-family:Fraunces,Georgia,serif!important;font-style:italic!important}
-@media(min-width:900px){.m-own .mw-top{flex-wrap:nowrap}.m-own .mw-logo{flex:none}}
-@media(max-width:640px){.m-own .mw-tiles{width:36px}.m-own .mw-top{justify-content:center}.m-own .mw-bar{display:none}.m-own h3{text-align:center}}
-body main .m-own p.e{font-family:Fraunces,Georgia,serif!important;font-style:italic!important;font-weight:400}
-.m-own h3{font-size:clamp(1.5rem,3.3vw,2.9rem)}
-@media(min-width:900px){.m-own h3{white-space:nowrap}}
