@@ -222,10 +222,10 @@
   function joinBlock() {
     var q = preview ? "&preview=1" : "";
     var items = [
-      ["MUSICIAN", "Express your interest", "artist"], ["DJ", "Express your interest", "artist"],
-      ["FOOD & DRINKS", "Join as a vendor", "partnership"], ["MARKET & PRODUCTS", "Join as an exhibitor", "partnership"],
-      ["SPONSOR", "Explore partnership", "sponsor"], ["VOLUNTEER", "Offer your help", "partnership"],
-      ["OTHER IDEAS", "Tell us more", "general"]
+      ["MUSICIAN", "Express your interest", "lat_musician"], ["DJ", "Express your interest", "lat_dj"],
+      ["FOOD & DRINKS", "Join as a vendor", "lat_food"], ["MARKET & PRODUCTS", "Join as an exhibitor", "lat_market"],
+      ["SPONSOR", "Explore partnership", "lat_sponsor"], ["VOLUNTEER", "Offer your help", "lat_volunteer"],
+      ["OTHER IDEAS", "Tell us more", "lat_other"]
     ];
     return '<section class="ev-join"><h2 class="ev-h">' + esc(t("Would you like to be part of LATINOVA?")) + "</h2><p>" +
       esc(t("Are you an artist, entrepreneur, food specialist or simply enthusiastic about Latin culture? Let us know what you can contribute. We are open to ideas, new encounters and collaborations!")) + "</p>" +
