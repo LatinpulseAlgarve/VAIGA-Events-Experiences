@@ -30,6 +30,22 @@ window.VAIGA_EVENTS = [
   { id: "vaiga-latinova-2027-04-25", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",
     venue: "Muralhas de Faro", city: "Faro", country: "Portugal",
     image: "assets/img/events/latinova-poster-v2-1080.jpg", imageSmall: "assets/img/events/latinova-poster-v2-320.jpg", flyer: true,
+    descTitle: "LATINOVA",
+    description: `Where Latin culture meets music, people & opportunity.
+
+LATINOVA is more than an event. It's a celebration of Latin culture, music, creativity and entrepreneurship, bringing people together in the heart of Faro.
+
+We are currently scouting for exciting Latin musicians, DJs, performers, Latin food concepts, independent businesses, creative entrepreneurs and cultural initiatives who want to become part of something special.
+
+From live music and dance to authentic flavours, art, lifestyle and inspiring encounters – LATINOVA creates a space where cultures connect, talent gets discovered and new collaborations can grow.
+
+Are you part of the Latin scene? An artist, entrepreneur, creator or cultural enthusiast? We'd love to hear from you.
+
+Let's bring the Latin spirit to Faro!
+
+One culture. Many talents. Endless connections.
+
+VAIGA! Let's go, let's celebrate.`,
     status: "provisional", join: true }
 ];
 
