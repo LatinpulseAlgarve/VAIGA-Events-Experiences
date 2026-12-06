@@ -154,7 +154,7 @@
   }
   function row(e) {
     return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></div>" +
-      '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + "</a>" + routeLink(e) + "</div></li>";
+      '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + "</a>" + "</div></li>";
   }
   function drawList() {
     var list = upcoming().filter(function (e) {
