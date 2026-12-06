@@ -5,6 +5,7 @@
 - Stuur een push-melding (PushNotification, één korte regel) elke keer dat een opdracht klaar is.
 
 ## FLYER EN ROUTE BIJ ELK EVENT (besluit gebruiker 2026-12-06, geldt voor elk nieuw event)
+- TIJDELIJK UIT (besluit gebruiker 2026-12-06): de knop "Show me the way" staat voor ALLE events uit (`SHOW_ROUTE = false` in `assets/editorial/page-events.js`), omdat de events nu nog vulling met posters en voorgestelde data zijn. Zodra alles helder is en de posters online staan krijgen alle events de knop weer: zet `SHOW_ROUTE = true` (en haal `hideRoute` weg in events.js).
 - Elke flyer/poster van een event is een link naar de eventpagina (`event.html?e=<id>`), op home, events en elders.
 - Bij elk event met locatie staat een route-knop ("Route to the venue" / "Navigate") die direct Google Maps-route (`maps/dir/?api=1&travelmode=driving&destination=...`) opent: klik, route, klik. Geen zelf zoeken. In `events.js` bij voorkeur `venue`, `address`, `city`, evt. `lat`/`lng`. In de eventlijst staat GEEN navigatieknop meer (besluit gebruiker 2026-12-06); de eventpagina heeft "Show me the way"; op de home-poster staat GEEN route-knop meer (besluit gebruiker 2026-12-06); de poster blijft wel een link naar de eventpagina.
 
