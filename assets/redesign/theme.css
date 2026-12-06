@@ -1035,3 +1035,9 @@ section.journal:not(#x) .entry .body>div{overflow:visible}
 .mh h2{font-size:clamp(1.5rem,2.5vw,2.15rem)!important}
 .mh .mh-tag{font-size:clamp(1.4rem,2.6vw,2.1rem)}
 .mh .mh-line{margin-left:10%}
+
+/* v150 (2026-12-07): Music Arena "What you can play": icon per game, same look as the new top */
+.m-play li .pi{display:block;width:48px;height:48px;fill:none;stroke:#2E7D1E;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:0 0 10px}
+.m-play li h3{font-family:"Fraunces",Georgia,serif!important;font-weight:800!important;font-size:1.4rem}
+@media(max-width:599px){.m-play li .pi{margin-inline:auto}}
+.m-play li:first-child h3{color:var(--navy)}
