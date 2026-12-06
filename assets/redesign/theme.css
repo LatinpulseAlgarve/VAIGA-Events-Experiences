@@ -627,3 +627,12 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
  .m-what{grid-template-columns:1fr!important}
  .m-what figure{grid-column:1!important;grid-row:auto!important;margin:24px 0 0!important;max-width:620px!important}
 }
+
+/* v83 – Music Arena (breed scherm): uitleg eindigt precies op de onderkant van de foto, ruimte erboven */
+@media(min-width:1280px){
+ .m-what{grid-template-rows:1fr auto auto auto!important}
+ .m-what>.label{grid-row:2!important;margin-top:0!important}
+ .m-what>h2{grid-row:3!important}
+ .m-what>div{grid-row:4!important}
+ .m-what figure{grid-row:1/span 4!important}
+}
