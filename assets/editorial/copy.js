@@ -26,6 +26,7 @@ const T = {
   surprise: ["Surprise me", "Surpreende-me", "Sorpréndeme", "Verras me"],
   mxNote: ["Creative starting points, not announced events.", "Pontos de partida criativos, não eventos anunciados.", "Puntos de partida creativos, no eventos anunciados.", "Creatieve vertrekpunten, geen aangekondigde evenementen."],
   nxLabel: ["Confirmed", "Confirmado", "Confirmado", "Bevestigd"],
+  nuH: ["Next up", "A seguir", "Próximo", "Eerstvolgende"], nuF: ["Featured event", "Evento em destaque", "Evento destacado", "Uitgelicht event"],
   nxH: ["Dates", "Datas", "Fechas", "Data"], nxH2: ["worth keeping free.", "para deixar livres.", "para dejar libres.", "om vrij te houden."],
   retro: ["Every second Saturday of the month, from January 2027.", "No segundo sábado de cada mês, a partir de janeiro de 2027.", "El segundo sábado de cada mes, a partir de enero de 2027.", "Elke tweede zaterdag van de maand, vanaf januari 2027."],
   tgH: ["Work", "Trabalhe", "Trabaja", "Werk"], tgH2: ["with us.", "connosco.", "con nosotros.", "met ons samen."],
