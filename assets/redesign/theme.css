@@ -715,3 +715,11 @@ body .mast .menu-btn:hover,body .mast .lang-btn:hover{background:rgba(23,63,80,.
 /* Zin op de foto kleiner, zodat de foto meer opvalt (besluit gebruiker 2026-12-07) */
 main .quiet p.e,main .quiet p{font-size:clamp(1.25rem,3vw,2.5rem)!important;line-height:1.15!important;max-width:18em!important;font-weight:500!important}
 main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
+/* v100: telefoon, slotblok: eerst de tekst, dan de foto, dan de knop */
+@media(max-width:899px){
+  .end .two{display:flex!important;flex-direction:column}
+  .end .two>div{display:contents}
+  .end .two>div>p{order:1}
+  .end .two>figure{order:2;margin:20px 0!important}
+  .end .two>div>a{order:3;align-self:center}
+}
