@@ -711,3 +711,12 @@ body .mast .menu-btn:hover,body .mast .lang-btn:hover{background:rgba(23,63,80,.
   body .mast .logo img{width:auto;height:58px}
   body .mast .lang-btn,body .mast .menu-btn{font-size:1rem;min-height:44px;padding:8px 20px}
 }
+
+/* v100: telefoon, slotblok: eerst de tekst, dan de foto, dan de knop */
+@media(max-width:899px){
+  .end .two{display:flex!important;flex-direction:column}
+  .end .two>div{display:contents}
+  .end .two>div>p{order:1}
+  .end .two>figure{order:2;margin:20px 0!important}
+  .end .two>div>a{order:3;align-self:center}
+}
