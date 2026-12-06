@@ -730,3 +730,11 @@ main .quiet p{bottom:clamp(14px,2.5vw,36px)!important}
   .legal-doc td{border:0;padding:6px 12px;font-size:.95rem;hyphens:none;overflow-wrap:break-word}
   .legal-doc td[data-label]::before{content:attr(data-label);display:block;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#8F4128}
 }
+/* v100: telefoon, slotblok: eerst de tekst, dan de foto, dan de knop */
+@media(max-width:899px){
+  .end .two{display:flex!important;flex-direction:column}
+  .end .two>div{display:contents}
+  .end .two>div>p{order:1}
+  .end .two>figure{order:2;margin:20px 0!important}
+  .end .two>div>a{order:3;align-self:center}
+}
