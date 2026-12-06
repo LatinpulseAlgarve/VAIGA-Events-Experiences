@@ -30,7 +30,7 @@ window.VAIGA_EVENTS = [
   { id: "vaiga-latinova-2027-04-25", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",
     venue: "Muralhas de Faro", city: "Faro", country: "Portugal",
     image: "assets/img/events/latinova-poster-v2-1080.jpg", imageSmall: "assets/img/events/latinova-poster-v2-320.jpg", flyer: true,
-    status: "provisional" }
+    status: "provisional", join: true }
 ];
 
 /* Festa Retro: every second Saturday of the month, from January 2027; the next 12 dates appear by themselves.
