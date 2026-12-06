@@ -797,8 +797,8 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 .rf::before{content:"";position:absolute;inset:0;border:1.67cqw solid #0A2A47;box-sizing:border-box;pointer-events:none;z-index:3}
 .rf>*{translate:1.67cqw 1.67cqw}.rf>.rf-url{translate:-1.67cqw 1.67cqw}
 /* v124: Work with us: Places, Artists, Companies, Municipalities in blauwe letters */
-.who strong{color:#1F6B88!important}
-.who a:hover strong,.who a:focus-visible strong{color:var(--cream)!important}
+.who strong,.who span{color:#173F50!important}
+.who a:hover strong,.who a:focus-visible strong,.who a:hover span,.who a:focus-visible span{color:var(--cream)!important}
 
 /* v124 (2026-12-07): "Explore this event" under each poster in the Dates block */
 .next .explore{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-weight:800;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);text-decoration:none;border-bottom:2px solid var(--gold-lt);padding-bottom:3px}
