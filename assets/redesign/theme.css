@@ -687,3 +687,8 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .a-words i{line-height:.9!important}
 .a-words .a-sum{margin-top:10px;padding-top:18px}
 @media(min-width:900px){.a-words{column-gap:clamp(12px,2vw,28px)}}
+
+/* v96 (2026-12-07): Festa Retro is a poster card like Latinova: big poster, the next dates underneath */
+@media(min-width:900px){.next .agenda{grid-template-columns:1fr 1fr!important}.next .agenda>*{padding-top:0!important}}
+.next .agenda>article{display:block}
+.next .agenda .dates{margin-top:18px;grid-template-columns:1fr}
