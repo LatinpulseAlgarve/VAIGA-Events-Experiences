@@ -57,6 +57,8 @@
 .program,.practical,.ev-lineup{display:grid;gap:8px;max-width:60ch}
 .program li,.practical li,.ev-lineup li{padding:8px 0;border-bottom:2px solid rgba(248,241,228,.25)}
 .program b{font-family:var(--d);margin-right:8px}
+.ev-join{border:3px solid var(--navy);background:var(--sand);padding:clamp(18px,3vw,28px);display:grid;gap:14px;max-width:60ch}
+.ev-join p{font-size:1.05em}
 .ev-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .ev-gallery img{width:100%;height:auto;border:3px solid var(--navy);cursor:zoom-in}
 .ev-side{border:3px solid var(--navy);background:var(--sand);padding:clamp(18px,3vw,28px);display:grid;gap:16px;align-content:start;align-self:start;min-width:0}
