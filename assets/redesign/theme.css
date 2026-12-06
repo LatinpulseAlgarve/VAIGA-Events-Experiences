@@ -866,3 +866,6 @@ main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
   .ev-detail:has(.ev-about)>.ev-side{grid-row:4}
   .ev-detail>.ev-main>.ev-about~.ev-join{grid-column:1/-1;grid-row:5;align-content:start}
 }
+
+/* v133: "Be part of it." (Music Arena, Anywhere) in VAIGA blue */
+.n-head h2 .e{color:var(--grn)}
