@@ -71,7 +71,21 @@
   function where(e) { return [e.venue, e.city].filter(Boolean).join(" · ") || t("Location to be announced"); }
   function timeOf(e) { return e.start ? e.start + (e.end ? " – " + e.end : "") : ""; }
 
+  /* Festa Retro: the same flyer design as Latinova, built per date (date + location filled in) */
+  function retroFlyer(e) {
+    var d = parseDate(e.date), v = [e.venue, e.city].filter(Boolean);
+    return '<span class="rf" role="img" aria-label="' + esc(e.title + ", " + longDate(d)) + '"><span class="rf-logo"></span>' +
+      '<span class="rf-date"><b>' + d.getDate() + "</b><em>" + esc(fmt(d, { month: "long", year: "numeric" })) + '</em></span><span class="rf-day">' + esc(fmt(d, { weekday: "long" })) + "</span>" +
+      '<span class="rf-title">Festa Retro</span><span class="rf-pic" style="background-image:url(' + esc(e.image) + ')"></span>' +
+      '<span class="rf-green">80\u2019s &amp; 90\u2019s</span><span class="rf-tag">' + esc(t("Vinyl")) + " \u00b7 " + esc(t("Dance")) + " \u00b7 " + esc(t("Joy")) + "</span>" +
+      '<span class="rf-place"><b>' + esc(v[0] || t("Location to be announced")) + "</b>" + (v[1] ? "<i>" + esc(v.slice(1).join(" \u00b7 ")) + "</i>" : "") + "</span>" +
+      '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
+  }
   function media(e, big) {
+    if (e.image && e.category === "retro" && e.flyer && parseDate(e.date)) return retroFlyer(e);
+    return mediaImg(e, big);
+  }
+  function mediaImg(e, big) {
     if (e.image) return '<img src="' + esc(big ? e.image : (e.imageSmall || e.image)) + '" alt="' + esc(e.title) + '" loading="' + (big ? "eager" : "lazy") + '" decoding="async" width="' + (e.flyer ? 640 : 800) + '" height="' + (e.flyer ? 640 : 600) + '">';
     return '<div class="ev-ph"><span class="label">' + esc(e.placeholder ? "[" + t("Event photo") + "]" : t("Photo coming soon")) + "</span></div>";
   }
@@ -120,8 +134,7 @@
     return dest ? '<a class="ev-chip ev-route" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(dest) + '">' + esc(t("Navigate")) + " ↗</a>" : "";
   }
   function row(e) {
-    return '<li><a class="ev-card event" href="' + esc(link(e)) + '" aria-label="' + esc(e.title) + '"><div class="ev-info">' +
-      '<span class="ev-more">' + esc(t("More information")) + ' <i aria-hidden="true">↗</i></span></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></a>" + routeLink(e) + "</li>";
+    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></div>" + routeLink(e) + "</li>";
   }
   function drawList() {
     var list = upcoming().filter(function (e) {
