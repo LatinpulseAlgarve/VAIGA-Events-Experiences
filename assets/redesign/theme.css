@@ -854,3 +854,5 @@ main a.explore:not(#x),main a[data-event-back]:not(#x){display:inline-flex;align
 main a.explore:not(#x):hover,main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
 main a[data-event-back]:not(#x){background:var(--green);color:var(--btn-ink);margin-top:0}
 main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
+/* v131 (2026-12-07): no arrows on buttons */
+.go>i,.cal-link>i,.explore>i{display:none}
