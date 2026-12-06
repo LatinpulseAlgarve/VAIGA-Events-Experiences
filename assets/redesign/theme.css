@@ -874,3 +874,8 @@ main a[data-event-back]:not(#x):hover{background:var(--gold);color:var(--inkd)}
 .m-test.pad a.line:not(#x),.m-test.pad a.line:not(#x) span{color:#F3EBDD!important;-webkit-hyphens:none;hyphens:none}
 .m-test.pad a.line:not(#x){background:#173F50}
 .m-test.pad a.line:not(#x):hover,.m-test.pad a.line:not(#x):hover span{background:#F3EBDD;color:#173F50!important}
+
+/* v135 (2026-12-06): "Book Music Arena" button under the Music Arena headline */
+.m-head .m-tag a.line:not(#x),.m-head .m-tag a.line:not(#x) span{color:#173F50!important;-webkit-hyphens:none;hyphens:none}
+.m-head .m-tag a.line:not(#x){background:#70A83B;margin:22px 0 18px}
+.m-head .m-tag a.line:not(#x):hover,.m-head .m-tag a.line:not(#x):hover span{background:#F3EBDD;color:#173F50!important}
