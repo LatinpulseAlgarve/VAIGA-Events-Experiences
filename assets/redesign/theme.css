@@ -586,3 +586,15 @@ body main :is(.pending,.small,small){font-size:.9rem!important}
 .stand-lead,.stand-row{display:contents}
 .stand .stand-lady{grid-column:1/-1!important;width:100%!important}
 @media(max-width:619px){.stand{grid-template-columns:1fr!important}}
+
+/* v73 – Music Arena: alles onder elkaar op één blokkleur, foto naast de uitleg */
+.m-head{grid-template-columns:1fr!important;gap:10px!important;padding-bottom:0!important}
+.m-head h1 span{display:inline!important}.m-head h1 .d{white-space:nowrap}.m-head h1 .d+.d{margin-left:.25em}
+.m-head .m-tag{display:grid;gap:18px}
+.m-what{background:var(--sandc)!important;padding-top:clamp(24px,3vw,40px)!important}
+.m-what .label{margin-bottom:0}
+@media(min-width:860px){
+ .m-what{grid-template-columns:minmax(0,6fr) minmax(0,5fr)!important;column-gap:clamp(28px,4vw,64px)!important;align-items:start}
+ .m-what>*{grid-column:1}
+ .m-what figure{grid-column:2!important;grid-row:1/span 3;margin:0!important;max-width:none!important}
+}
