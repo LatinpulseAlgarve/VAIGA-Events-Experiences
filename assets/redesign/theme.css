@@ -1060,3 +1060,36 @@ section.m-for:not(#x) .mf-grid li,section.m-for:not(#x) .mf-grid li *{text-align
 @media(min-width:700px){section.m-for:not(#x) .mf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){section.m-for:not(#x) .mf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){section.m-for:not(#x) .mf-grid li{padding:16px 12px 12px}section.m-for:not(#x) .mf-iw{width:36px;padding-right:10px;margin-right:10px}section.m-for:not(#x) .mf-ic{width:36px;height:36px}}
+
+/* v152 (2026-12-07): Home "Work with us": heading + tagline, four calm cards (icon, title, text, swoosh in the card colour), "Get in touch" button; no photos, no movement */
+section.together:not(#x){background:#F3EBDD!important;color:var(--inkd);display:grid;gap:26px}
+section.together:not(#x) .tg-head{display:grid;gap:14px;align-items:center}
+section.together:not(#x) .tg-head h2{margin:0}
+section.together:not(#x) .tg-tag{margin:0;font-style:italic;color:var(--grn);font-size:clamp(1.25rem,2.6vw,1.9rem);line-height:1.3;max-width:24ch;padding-left:20px;border-left:3px solid var(--gold)}
+section.together:not(#x) .tg-lead{margin:0;max-width:60ch;color:var(--grn);font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.5}
+section.together:not(#x) .tg-grid{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+section.together:not(#x) .tg-grid li{--ac:#2A6079;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;padding:22px 20px 14px;border:1.5px solid rgba(23,63,80,.18);border-radius:16px;background:var(--cream);min-width:0}
+section.together:not(#x) .tg-grid li.c2{--ac:#70A83B}
+section.together:not(#x) .tg-grid li.c3{--ac:#B75C3B}
+section.together:not(#x) .tg-grid li.c4{--ac:#173F50}
+section.together:not(#x) .tg-ic{width:46px;height:46px;fill:none;stroke:var(--ac);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+section.together:not(#x) .tg-grid h3{margin:0;font-family:var(--d);font-weight:800;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.1;color:var(--grn);text-transform:uppercase;letter-spacing:.02em}
+section.together:not(#x) .tg-grid p{margin:0;max-width:none;font-size:1.05rem;line-height:1.5;color:var(--inkd)}
+section.together:not(#x) .tg-sw{width:100%;height:10px;display:block;opacity:.6}
+section.together:not(#x) .tg-sw path{fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round}
+section.together:not(#x) .tg-grid li,section.together:not(#x) .tg-grid li *,section.together:not(#x) .tg-head,section.together:not(#x) .tg-head *,section.together:not(#x) .tg-lead{text-align:left!important;hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:break-word}
+section.together:not(#x) .tg-btn{justify-self:start;display:inline-flex;align-items:center;gap:14px;margin-top:6px;padding:16px 30px;border-radius:999px;background:#4D7C22;color:#fff;text-decoration:none;font:800 1.2rem/1.1 var(--b)}
+section.together:not(#x) .tg-btn i{font-style:normal}
+section.together:not(#x) .tg-btn:hover,section.together:not(#x) .tg-btn:focus-visible{background:var(--grn)}
+@media(min-width:700px){section.together:not(#x) .tg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}section.together:not(#x) .tg-head{grid-template-columns:auto minmax(0,1fr);gap:40px}}
+@media(min-width:1100px){section.together:not(#x) .tg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:699px){section.together:not(#x) .tg-btn{justify-self:stretch;justify-content:center}}
+/* v152b: Home "Work with us": long titles fit the card (Municipalities), icons stay left on phones */
+section.together:not(#x) .tg-grid h3{font-size:clamp(1.1rem,1.65vw,1.45rem);letter-spacing:0;overflow-wrap:normal}
+@media(max-width:1099px){section.together:not(#x) .tg-grid h3{font-size:1.3rem}}
+section.together:not(#x) .tg-ic{display:block;margin:0!important;justify-self:start}
+section.together:not(#x) .tg-iw{display:block}
+section.together:not(#x) .tg-grid li{justify-items:stretch!important}
+section.together:not(#x) .tg-iw{justify-self:start!important;text-align:left!important;display:block;width:46px}
+section.together:not(#x) .tg-grid li{grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important}
+section.together:not(#x) .tg-iw{width:100%!important}
