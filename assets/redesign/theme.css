@@ -1093,3 +1093,33 @@ section.together:not(#x) .tg-grid li{justify-items:stretch!important}
 section.together:not(#x) .tg-iw{justify-self:start!important;text-align:left!important;display:block;width:46px}
 section.together:not(#x) .tg-grid li{grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important}
 section.together:not(#x) .tg-iw{width:100%!important}
+/* v154 – agenda: inschrijfblok "Event Calendar" naar voorbeeld gebruiker (2026-12-07) */
+.k-head form.alerts.cal{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;gap:0!important;row-gap:0!important;max-width:1100px;margin:22px 0 0!important;padding:0;background:linear-gradient(180deg,#FBF5EA,#F3EBDD);border:2px solid #173F50;border-radius:18px;overflow:hidden;align-items:stretch;text-align:center}
+.k-head .alerts.cal>*{grid-column:auto!important;grid-row:auto!important}
+.cal .cal-fl,.cal .cal-tl{display:block;height:100%;min-height:100%;object-fit:cover}
+.cal .cal-fl{width:clamp(110px,22vw,330px);object-position:left center}
+.cal .cal-tl{width:clamp(48px,6vw,96px)}
+.cal .cal-body{display:grid;gap:clamp(8px,1.2vw,14px);justify-items:center;align-content:center;padding:clamp(20px,3vw,38px) clamp(16px,3vw,40px);min-width:0}
+.cal .cal-logo{height:clamp(56px,7vw,92px);width:auto;display:block}
+.cal .cal-title{display:inline-flex;align-items:center;gap:clamp(10px,1.6vw,20px);margin:4px 0 0;padding:.25em clamp(18px,3vw,36px) .3em;background:linear-gradient(90deg,#173F50 0%,#2C6A62 60%,#70A83B 100%);border-radius:10px 6px 12px 5px;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.6rem,4vw,3rem);line-height:1.15;color:#F3EBDD}
+.cal .cal-ic{width:clamp(30px,4vw,48px);height:auto;flex:none;fill:none;stroke:#F3EBDD;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cal .cal-dont{margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.4rem,3vw,2.2rem);color:#173F50;text-decoration:underline wavy #70A83B;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-skip-ink:none}
+.cal .cal-intro{margin:0;max-width:24em;color:#173F50;text-align:center}
+.cal .cal-mail{display:flex;align-items:center;gap:12px;width:min(100%,560px);box-sizing:border-box;padding:0 18px;background:#fff;border:2px solid #173F50;border-radius:999px}
+.cal .cal-mail svg{width:26px;height:26px;flex:none;fill:none;stroke:#173F50;stroke-width:1.8;stroke-linejoin:round}
+.cal .cal-mail input[type=email]{border:0!important;background:transparent!important;outline:0;padding:14px 0!important;border-radius:0!important;width:100%;font:inherit;color:#173F50}
+.cal .cal-mail:focus-within{box-shadow:0 0 0 3px #70A83B}
+.cal .alerts-cb{justify-content:center;color:#173F50}
+.cal .alerts-st{min-height:0;color:#173F50}
+.cal .alerts-ts:empty{display:none}
+.cal .go{justify-self:center!important;display:inline-flex;align-items:center;gap:12px;margin-top:2px!important;padding:.55em 1.6em;border-radius:999px;background:#5F9A2E;color:#fff;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.2rem,2.2vw,1.7rem);cursor:pointer;border:0}
+.cal .go:hover{background:#4D7C22}
+.cal .go svg{width:1.2em;height:1.2em;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.cal .cal-small{margin:0;font-size:.9rem;color:#173F50;opacity:.85}
+@media(max-width:640px){.k-head form.alerts.cal{grid-template-columns:auto minmax(0,1fr)!important}.cal .cal-fl{display:none}.cal .cal-tl{width:36px}.cal .cal-title{flex-wrap:wrap;justify-content:center}}
+.k-head .alerts.cal .cal-title,.k-head .alerts.cal .cal-title span{color:#F3EBDD!important}
+.k-head .alerts.cal .cal-fl{object-position:72% top}
+.k-head .alerts.cal :is(p,.lead,.cal-small,.cal-dont,.cal-intro){text-align:center!important}
+.k-head .alerts.cal .go{border-radius:999px!important;color:#fff!important;background:#5F9A2E!important}
+.k-head .alerts.cal .go:hover{background:#4D7C22!important}
+.k-head .alerts.cal .cal-title{margin-inline:auto}
