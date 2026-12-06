@@ -220,7 +220,7 @@
       '<aside class="ev-side"><ul class="facts">' +
       fact("Date", esc(longDate(d)) + (ev.status === "provisional" ? '<br><em class="ev-prov">' + esc(t("Subject to change")) + "</em>" : "")) + (time ? fact("Time", esc(time)) : "") +
       fact("Location", place ? esc(place) : ev.placeholder ? "[Venue]" : esc(t("Location to be announced"))) +
-      (ev.price ? fact("Price", esc(ev.price)) : "") + (ev.status ? fact("Status", esc(t(STATUS[ev.status] || ev.status))) : "") + "</ul>" +
+      (ev.price ? fact("Price", esc(ev.price)) : "") + (ev.status && ev.status !== "provisional" ? fact("Status", esc(t(STATUS[ev.status] || ev.status))) : "") + "</ul>" +
       '<div class="ev-actions">' + (dest ? '<a class="ev-chip" rel="noopener" href="' + maps("dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(dest)) + '">' + esc(t("Navigate")) + "</a>" : "") +
       (place ? '<a class="ev-chip" rel="noopener" href="' + maps("search/?api=1&query=" + encodeURIComponent(place)) + '">' + esc(t("Open in maps")) + "</a>" : "") +
       (d && !past ? '<button type="button" class="ev-chip" data-ics>' + esc(t("+ Add to calendar")) + "</button>" : "") + "</div>" +
