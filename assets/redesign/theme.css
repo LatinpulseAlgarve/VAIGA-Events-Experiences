@@ -803,3 +803,8 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 /* v124 (2026-12-07): "Explore this event" under each poster in the Dates block */
 .next .explore{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-weight:800;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);text-decoration:none;border-bottom:2px solid var(--gold-lt);padding-bottom:3px}
 .next .explore:hover,.next .explore:focus-visible{color:var(--cream);border-color:var(--cream)}
+
+/* v126 (2026-12-07): Discovery Journal list (01 Muralhas de Faro ... 07 The old factory) in blue letters like "Work with us" */
+.journal .entry>button,.journal .entry .no,.journal .entry .name,.journal .entry.imagined .name,.journal .entry.imagined:not(.open) .name,.journal .entry.imagined>button:hover .name,.journal .entry.imagined .stamp{color:#173F50!important;-webkit-text-stroke:0!important;opacity:1!important}
+.journal .entry{border-bottom-color:#173F50}
+.journal .entry>button:hover .name,.journal .entry>button:focus-visible .name{color:#0F2E3C!important}
