@@ -778,3 +778,15 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 /* v120 (2026-12-07): Dates = "Next up" (next event flyer) and "Featured event" (Latinova flyer), each with a fixed label */
 .next .ag-label{font:700 clamp(1.4rem,2.4vw,1.9rem)/1.1 "Fraunces",Georgia,serif;color:var(--cream);margin:0 0 16px}
 .next .poster a{display:block}
+
+/* v121 (2026-12-07): event page (laptop) - poster on the left, "About this event" text and the facts next to it */
+@media(min-width:900px){
+  .ev-detail{grid-template-columns:minmax(0,520px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(32px,4vw,64px);row-gap:18px;align-items:start}
+  .ev-detail>.ev-main{display:contents}
+  .ev-detail>.ev-main>*{grid-column:1/-1}
+  .ev-detail>.ev-main>.ev-flyer{grid-column:1;grid-row:1/span 3;max-width:none}
+  .ev-detail>.ev-main>.ev-h:first-of-type{grid-column:2;grid-row:1;margin-top:0}
+  .ev-detail>.ev-main>.ev-desc{grid-column:2;grid-row:2;margin:0;max-width:none}
+  .ev-detail>.ev-side{grid-column:2;grid-row:3;position:static}
+}
+.ev-desc{white-space:pre-line}
