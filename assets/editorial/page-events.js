@@ -277,7 +277,9 @@
     var d = parseDate(ev.date), c = cat(ev.category), past = d && d < today;
     var time = timeOf(ev), place = [ev.venue, ev.address, ev.city, ev.country].filter(Boolean).join(", ");
     var dest = (ev.lat && ev.lng) ? ev.lat + "," + ev.lng : (!ev.placeholder && (ev.address || ev.venue) ? place : "");
-    titleEl.textContent = ev.title;
+    var tp = String(ev.title).split(" \u2013 ");
+    if (tp.length > 1) { titleEl.textContent = tp[0]; var sub = document.createElement("span"); sub.className = "evp-title-sub"; sub.textContent = tp.slice(1).join(" \u2013 "); titleEl.appendChild(sub); }
+    else titleEl.textContent = ev.title;
     if (metaEl) { metaEl.textContent = ""; metaEl.hidden = true; }
     var ticket;
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
