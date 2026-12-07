@@ -1299,3 +1299,6 @@ body .hero3 .go span{color:#173F50!important}
 body .hero3 .go.ghost{background:transparent;box-shadow:inset 0 0 0 1px #F3EBDD}
 body .hero3 .go.ghost span{color:#F3EBDD!important}
 }
+/* v172 pijltje op de hero-knoppen */
+body .hero3 .cta .go span::after{content:"→";display:inline-block;margin-left:.6em;transition:transform .25s ease}
+body .hero3 .cta .go:hover span::after,body .hero3 .cta .go:focus-visible span::after{transform:translateX(5px)}
