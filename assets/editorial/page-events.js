@@ -17,6 +17,7 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences.": ["LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música ao vivo, sabores latinos, mercado de cultura e experiências.", "LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música en vivo, sabores latinos, mercado de cultura y experiencias.", "LATINOVA – Ritmos do Mundo, 25 april 2027, Muralhas de Faro, Faro, Portugal. Live muziek, Latijnse smaken, cultuurmarkt en belevenissen."],
     "What is LATINOVA?": ["O que é o LATINOVA?", "¿Qué es LATINOVA?", "Wat is LATINOVA?"],
     "A little Latin spirit. A lot of music, culture and good company.": ["Um pouco de espírito latino. Muita música, cultura e boa companhia.", "Un poco de espíritu latino. Mucha música, cultura y buena compañía.", "Een vleugje Latijns gevoel. Veel muziek, cultuur en goed gezelschap."],
     "LATINOVA is a celebration of Latin culture, right in the heart of Faro. A place to enjoy great music, discover new flavours, feel the rhythm, meet interesting people and simply have a good time.": ["O LATINOVA é uma celebração da cultura latina, mesmo no coração de Faro. Um lugar para ouvir boa música, descobrir novos sabores, sentir o ritmo, conhecer pessoas interessantes e simplesmente passar um bom momento.", "LATINOVA es una celebración de la cultura latina, en pleno corazón de Faro. Un lugar para disfrutar de buena música, descubrir nuevos sabores, sentir el ritmo, conocer a gente interesante y pasarlo bien.", "LATINOVA is een viering van de Latijnse cultuur, midden in het hart van Faro. Een plek om te genieten van goede muziek, nieuwe smaken te ontdekken, het ritme te voelen, interessante mensen te ontmoeten en gewoon een fijne tijd te hebben."],
@@ -281,6 +282,13 @@
     if (tp.length > 1) { titleEl.textContent = tp[0]; var sub = document.createElement("span"); sub.className = "evp-title-sub"; sub.textContent = tp.slice(1).join(" \u2013 "); titleEl.appendChild(sub); }
     else titleEl.textContent = ev.title;
     if (metaEl) { metaEl.textContent = ""; metaEl.hidden = true; }
+    var oldBanner = $(".evp-banner"); if (oldBanner) oldBanner.remove();
+    if (ev.banner) {
+      var bf = document.createElement("figure"); bf.className = "evp-banner";
+      var bAlt = esc(t("LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences."));
+      bf.innerHTML = '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 1086w, ' + esc(ev.banner) + ' 2172w" sizes="100vw" width="2172" height="724" alt="' + bAlt + '" fetchpriority="high" decoding="async">';
+      var headSec = titleEl.closest("section"); headSec.parentNode.insertBefore(bf, headSec);
+    }
     var ticket;
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
     else if (ev.status === "cancelled") ticket = '<p class="ev-flag">' + esc(t("This event has been cancelled.")) + "</p>";
