@@ -17,7 +17,7 @@ VAIGA = **Events, Experiences & Discovery**. Een organisatie die mensen samenbre
 
 ## 2. Karakter
 
-Warm, internationaal, creatief en cultureel, persoonlijk, professioneel zonder zakelijk. Rustig en zelfverzekerd: een cultureel eventsmagazine, geen ticketplatform, geen club, geen bureau, geen SaaS-template.
+**Kernwoorden: creatief, warm, eerlijk, open, uitnodigend naar de mens, en geen AI-uitstraling.** Warm, internationaal, creatief en cultureel, persoonlijk, professioneel zonder zakelijk. Eerlijk = niets verzinnen, echte foto's, geen valse beloftes. Open = iedereen is welkom, ook op gewone plekken. Rustig en zelfverzekerd: een cultureel eventsmagazine, geen ticketplatform, geen club, geen bureau, geen SaaS-template.
 
 **Toon van de teksten**
 - Menselijk en uitnodigend, kort en zakelijk waar het kan; geen opgeklopte slogans.
