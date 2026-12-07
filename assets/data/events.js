@@ -27,6 +27,23 @@
    The same events are in the calendar of VDJ Mario (separate site): change a date or location in both places.
    =================================================================== */
 window.VAIGA_EVENTS = [
+  { id: "latinova-2027-04-25", url: "event.latinova-2027-04-25.html", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",
+    venue: "Muralhas de Faro", city: "Faro", country: "Portugal", hideRoute: true,
+    image: "assets/img/events/latinova-poster-v2-1080.jpg", imageSmall: "assets/img/events/latinova-poster-v2-320.jpg", flyer: true,
+    descTitle: "What is LATINOVA?",
+    description: `A little Latin spirit. A lot of music, culture and good company.
+
+LATINOVA is a celebration of Latin culture, right in the heart of Faro. A place to enjoy great music, discover new flavours, feel the rhythm, meet interesting people and simply have a good time.
+
+Expect live music, dance, authentic Latin food, art, lifestyle and plenty of opportunities to connect. Whether you come for the music, the atmosphere, the food or just to see what's happening, there's something to enjoy.
+
+But LATINOVA is also about the people who make things happen. Musicians, DJs, performers, food creators, independent businesses and creative entrepreneurs all get the chance to show what they do, share their passion and meet new audiences.
+
+And the best part? You don't need to know how to dance, speak Spanish or be part of the Latin scene. Just come as you are. Bring your curiosity, your friends and your good mood. Everyone is welcome.
+
+Feel the rhythm? Have something to share? Want to be part of LATINOVA?
+We'd love to hear from you. Scroll down and tell us how you'd like to join!`,
+    status: "provisional", join: true }
 ];
 
 /* Festa Retro: every second Saturday of the month, from January 2027; the next 12 dates appear by themselves.
