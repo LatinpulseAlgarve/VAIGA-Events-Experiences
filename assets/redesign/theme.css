@@ -1281,3 +1281,21 @@ section.m-for:not(#x) .mf-sw{display:none}
 .vc-feat .ico{border-radius:6px}
 .vc-feat:not(#x),.vc-feat .ico:not(#x){border-radius:6px;box-shadow:none}
 :root{--sand:#D5DFD0;--sand2:#EFE6D4;--panel:#D5DFD0}
+/* v171 hero: full-width photo, text on a calm blue panel (idea from parkies.be) */
+@media(min-width:960px){
+body .hero3{position:relative;padding:0!important;min-height:min(80vh,720px);display:flex;align-items:center;background:#173F50}
+body .hero3 figure{position:absolute;inset:0;margin:0!important;rotate:none!important;border-radius:0!important;height:100%!important;aspect-ratio:auto!important;z-index:0}
+body .hero3 figure img{border-radius:0!important;height:100%;width:100%;object-fit:cover}
+body .hero3 .in{position:static;display:block;width:100%;max-width:1380px;padding:clamp(40px,5vw,72px) var(--pad)}
+body .hero3 .in>div{position:relative;z-index:1;max-width:34em;background:rgba(23,63,80,.88);padding:clamp(28px,3vw,44px);border-radius:4px}
+body .hero3 .in>div *{color:#F3EBDD!important}
+body .hero3 .in>div .kick{color:#A9D17C!important}
+body .hero3 h1{max-width:none;font-size:clamp(2.4rem,4.6vw,4.4rem)!important}
+body .hero3 .in>div p.lead,body .hero3 .in>div p.lead+p.lead,body .hero3 .in>div p.lead:first-of-type,body .hero3 .in>div p.lead:last-of-type{color:#F3EBDD!important;font-size:1.1rem!important}
+body .hero3 .cta{flex-wrap:nowrap;gap:12px}
+body .hero3 .cta .go{padding-left:18px;padding-right:18px}
+body .hero3 .go{background:#F3EBDD;color:#173F50!important}
+body .hero3 .go span{color:#173F50!important}
+body .hero3 .go.ghost{background:transparent;box-shadow:inset 0 0 0 1px #F3EBDD}
+body .hero3 .go.ghost span{color:#F3EBDD!important}
+}
