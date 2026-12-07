@@ -17,6 +17,8 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "Date provisional": ["Data provisória", "Fecha provisional", "Datum onder voorbehoud"],
+    "The date of this event is provisional and may still change. We will confirm it as soon as possible.": ["A data deste evento é provisória e ainda pode mudar. Confirmaremos assim que possível.", "La fecha de este evento es provisional y todavía puede cambiar. La confirmaremos lo antes posible.", "De datum van dit evenement is onder voorbehoud en kan nog wijzigen. We bevestigen hem zo snel mogelijk."],
     "LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences.": ["LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música ao vivo, sabores latinos, mercado de cultura e experiências.", "LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música en vivo, sabores latinos, mercado de cultura y experiencias.", "LATINOVA – Ritmos do Mundo, 25 april 2027, Muralhas de Faro, Faro, Portugal. Live muziek, Latijnse smaken, cultuurmarkt en belevenissen."],
     "What is LATINOVA?": ["O que é o LATINOVA?", "¿Qué es LATINOVA?", "Wat is LATINOVA?"],
     "A little Latin spirit. A lot of music, culture and good company.": ["Um pouco de espírito latino. Muita música, cultura e boa companhia.", "Un poco de espíritu latino. Mucha música, cultura y buena compañía.", "Een vleugje Latijns gevoel. Veel muziek, cultuur en goed gezelschap."],
@@ -282,12 +284,18 @@
     if (tp.length > 1) { titleEl.textContent = tp[0]; var sub = document.createElement("span"); sub.className = "evp-title-sub"; sub.textContent = tp.slice(1).join(" \u2013 "); titleEl.appendChild(sub); }
     else titleEl.textContent = ev.title;
     if (metaEl) { metaEl.textContent = ""; metaEl.hidden = true; }
+    var oldNote = $(".evp-notice"); if (oldNote) oldNote.remove();
     var oldBanner = $(".evp-banner"); if (oldBanner) oldBanner.remove();
     if (ev.banner) {
       var bf = document.createElement("figure"); bf.className = "evp-banner";
       var bAlt = esc(t("LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences."));
       bf.innerHTML = '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 1086w, ' + esc(ev.banner) + ' 2172w" sizes="100vw" width="2172" height="724" alt="' + bAlt + '" fetchpriority="high" decoding="async">';
       var headSec = titleEl.closest("section"); headSec.parentNode.insertBefore(bf, headSec);
+    }
+    if (ev.status === "provisional") {
+      var nf = document.createElement("p"); nf.className = "evp-notice"; nf.setAttribute("role", "note");
+      nf.innerHTML = "<b>" + esc(t("Date provisional")) + "</b> " + esc(t("The date of this event is provisional and may still change. We will confirm it as soon as possible."));
+      var firstEl = $(".evp-banner") || titleEl.closest("section"); firstEl.parentNode.insertBefore(nf, firstEl);
     }
     var ticket;
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
@@ -313,7 +321,7 @@
     var way = wayUrl(ev) ? '<a class="evp-btn evp-btn-line" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "";
     var tk = ticket ? ticket.replace('class="go dark"', 'class="evp-btn evp-off"').replace('class="go"', 'class="evp-btn"') : "";
     detail.innerHTML =
-      '<div class="evp-top"><figure class="evp-poster' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(t("Enlarge photo")) + '" data-zoom ') : media(ev, true)) + "</figure>" +
+      '<div class="evp-top' + (ev.banner ? " evp-solo" : "") + '">' + (ev.banner ? "" : '<figure class="evp-poster' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(t("Enlarge photo")) + '" data-zoom ') : media(ev, true)) + "</figure>") +
       '<div class="evp-info"><ul class="evp-facts">' + facts.join("") + "</ul>" + aboutHtml +
       (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
