@@ -1199,3 +1199,21 @@ section.together:not(#x) .tg-iw{width:100%!important}
 .aw-h4{margin:0 0 8px;font-size:clamp(1.3rem,2.2vw,1.9rem);color:#9A4A2D;line-height:1.2}
 @media(max-width:600px){main .aw-top *,main .aw-body *{text-align:left;margin-inline:0}main .aw-pill{margin-bottom:20px}}
 .aw-top *,.aw-body *{-webkit-hyphens:manual!important;hyphens:manual!important}
+
+/* v162 (2026-12-07): magazine shapes. Straight big images, max 6px photo cards, straight text blocks,
+   lightly rounded buttons (no pills), small labels may stay softly rounded. No card around every block. */
+.ma-photo,.ma-photo img,.hero3 figure,.hero3 figure img,main figure img,.c-photo img,.poster img,.retro-head img,.next .poster,.next .retro-head img,.vc-feat{border-radius:0!important}
+.stand figure,.stand figure img,.exp3 a.card img{border-radius:4px!important}
+.lang ul,.k-head form.alerts.cal,.cal .cal-title,.cal .cal-mail,.n-how.n-card,.m-own{border-radius:0!important}
+.go,.btn,.lang-btn,.menu-btn,.fab a,.fab button,.stamp-cta,.bar,.mb-b,.needle,.cal .go,.k-head .alerts.cal .go,
+.ev-join-list li .go:not(#x):not(#y),.next a.explore:not(#x),section.together:not(#x) .tg-btn,
+main a.line:not(#x),main a.small-link:not(#x),main a.needle:not(#x),main a.tip:not(#x),main a.explore:not(#x),main a[data-event-back]:not(#x),
+.ev-explore,.ev-way,.badge,.tag{border-radius:4px!important}
+.aw-pill,section.journal:not(#x) .entry .stamp,.ev-join-list li h3.ev-join-cat::after{border-radius:4px!important}
+/* text blocks: no boxes, only a fine rule on top, like a magazine column */
+section.m-play:not(#x) .mp-grid li,section.m-for:not(#x) .mf-grid li,section.together:not(#x) .tg-grid li,.exp3 a.card,.next .dates li{
+  border-radius:0!important;background:transparent!important;border:0!important;border-top:2px solid #173F50!important;box-shadow:none!important;rotate:0deg!important;padding-left:0!important;padding-right:0!important}
+.next .dates li{padding-left:0!important;padding-right:0!important}
+/* event category list: straight, no soft shadow */
+.ev-join-list li:not(#x):not(#y){border-radius:0!important;box-shadow:none!important;border-top:2px solid #173F50!important;background:transparent!important}
+input,textarea,select,.k-body input:not([type=checkbox]),.k-body select,.k-body textarea,.cal .cal-mail input[type=email]{border-radius:4px!important}
