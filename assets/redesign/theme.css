@@ -1355,3 +1355,5 @@ section.together:not(#x):not(#y):not(#z) .tg-grid li{justify-items:center!import
 section.together:not(#x):not(#y):not(#z) .tg-iw{display:flex!important;justify-content:center;width:100%!important}
 section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 }
+/* v184 Music Arena: tweede groene streep (naast "The experience") weg; label op telefoon in het midden */
+@media(max-width:600px){.ma-label:not(#x){justify-content:center;text-align:center}}
