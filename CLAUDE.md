@@ -1,5 +1,8 @@
 # VAIGA – Events & Experiences (projectafspraken)
 
+## HUISSTIJL EN KARAKTER (besluit gebruiker 2026-12-07)
+- De vaste, schone beschrijving van huisstijl en karakter staat in `BRAND.md` (repo-root). Lees dat bestand bij elk ontwerp- of tekstwerk; het gaat voor alle oudere stijlregels hieronder.
+
 ## WERKPLEKKEN EN MELDEN (besluit gebruiker 2026-12-07)
 - De gebruiker werkt vanaf telefoon en twee laptops. Geen mappen op een telefoon of één apparaat: alles staat in deze GitHub-repo (enige bron; CLAUDE.md = gedeelde afspraken) en de live site; elke werkplek haalt de repo op. Niets met geheimen of persoonsgegevens in de repo.
 - Stuur een push-melding (PushNotification, één korte regel) elke keer dat een opdracht klaar is.
