@@ -1258,3 +1258,10 @@ section.together:not(#x) .tg-sw{display:none}
 main section.together:not(#x) a.tg-btn{border-radius:6px}
 main .next a.explore:not(#x){border-radius:6px;box-shadow:none}
 section.journal.pad:not(#x){background:#D5DFD0}
+/* v167 Music Arena: kaarten als vrije tekst met lijn (BRAND.md) */
+section.m-play:not(#x) .mp-grid{gap:28px}
+section.m-play:not(#x) .mp-grid li{border:0;border-top:3px solid #70A83B;border-radius:0;background:none;padding:18px 0 0}
+section.m-play:not(#x) .mp-iw{border-right:0}
+section.m-for:not(#x) .mf-grid{gap:28px}
+section.m-for:not(#x) .mf-grid li{border:0;border-top:3px solid var(--ac);border-radius:0;background:none;padding:18px 0 0}
+section.m-for:not(#x) .mf-sw{display:none}
