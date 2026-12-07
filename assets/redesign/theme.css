@@ -1358,3 +1358,6 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 .next .agenda .poster.tall:not(#x){aspect-ratio:auto;overflow:visible}
 .next .agenda .poster.tall:not(#x) a,.next .agenda .poster.tall:not(#x) img{height:auto;object-fit:contain}
 .next .agenda .poster.tall img,.ev-card.event img.ev-pimg:not(#x){border:9px solid #0A2A47!important;background:#FCF0E0;box-sizing:border-box;border-radius:0!important;filter:none}
+
+/* Latinova poster v4 (square 1:1): the navy frame (1.67% of the width, like the other flyers) is part of the image, so no extra CSS border */
+.next .agenda .poster.tall img[src*="latinova-poster-v4"],img.ev-pimg[src*="latinova-poster-v4"]:not(#x):not(#y){border:0!important}
