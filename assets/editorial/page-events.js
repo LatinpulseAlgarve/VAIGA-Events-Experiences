@@ -313,7 +313,7 @@
     var way = wayUrl(ev) ? '<a class="evp-btn evp-btn-line" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "";
     var tk = ticket ? ticket.replace('class="go dark"', 'class="evp-btn evp-off"').replace('class="go"', 'class="evp-btn"') : "";
     detail.innerHTML =
-      '<div class="evp-top"><figure class="evp-poster' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(t("Enlarge photo")) + '" data-zoom ') : media(ev, true)) + "</figure>" +
+      '<div class="evp-top' + (ev.hidePoster ? " evp-nopost" : "") + '">' + (ev.hidePoster ? "" : '<figure class="evp-poster' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(t("Enlarge photo")) + '" data-zoom ') : media(ev, true)) + "</figure>") +
       '<div class="evp-info"><ul class="evp-facts">' + facts.join("") + "</ul>" + aboutHtml +
       (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
