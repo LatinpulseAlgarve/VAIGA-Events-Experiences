@@ -27,6 +27,24 @@
     "But LATINOVA is also about the people who make things happen. Musicians, DJs, performers, food creators, independent businesses and creative entrepreneurs all get the chance to show what they do, share their passion and meet new audiences.": ["Mas o LATINOVA é também sobre as pessoas que fazem as coisas acontecer. Músicos, DJs, artistas, criadores gastronómicos, negócios independentes e empreendedores criativos têm todos a oportunidade de mostrar o que fazem, partilhar a sua paixão e conhecer novos públicos.", "Pero LATINOVA también trata de las personas que hacen que las cosas sucedan. Músicos, DJs, artistas, creadores gastronómicos, negocios independientes y emprendedores creativos tienen la oportunidad de mostrar lo que hacen, compartir su pasión y llegar a nuevos públicos.", "Maar LATINOVA gaat ook over de mensen die dingen laten gebeuren. Muzikanten, DJ's, performers, foodmakers, zelfstandige ondernemers en creatieve ondernemers krijgen allemaal de kans om te laten zien wat ze doen, hun passie te delen en nieuw publiek te ontmoeten."],
     "And the best part? You don't need to know how to dance, speak Spanish or be part of the Latin scene. Just come as you are. Bring your curiosity, your friends and your good mood. Everyone is welcome.": ["E a melhor parte? Não precisa de saber dançar, falar espanhol nem fazer parte da cena latina. Venha tal como é. Traga a sua curiosidade, os seus amigos e a sua boa disposição. Todos são bem-vindos.", "¿Y lo mejor? No hace falta saber bailar, hablar español ni formar parte de la escena latina. Ven tal como eres. Trae tu curiosidad, a tus amigos y tu buen humor. Todo el mundo es bienvenido.", "En het mooiste? Je hoeft niet te kunnen dansen, geen Spaans te spreken en niet bij de Latijnse scene te horen. Kom gewoon zoals je bent. Neem je nieuwsgierigheid, je vrienden en je goede humeur mee. Iedereen is welkom."],
     "Feel the rhythm? Have something to share? Want to be part of LATINOVA?\nWe'd love to hear from you. Scroll down and tell us how you'd like to join!": ["Sente o ritmo? Tem algo para partilhar? Quer fazer parte do LATINOVA?\nGostaríamos de saber de si. Desça nesta página e diga-nos como gostaria de participar!", "¿Sientes el ritmo? ¿Tienes algo que compartir? ¿Quieres formar parte de LATINOVA?\nNos encantaría saber de ti. Baja y cuéntanos cómo te gustaría participar.", "Voel je het ritme? Heb je iets te delen? Wil je erbij zijn bij LATINOVA?\nWe horen graag van je. Scroll naar beneden en laat weten hoe je mee wilt doen!"],
+    "Experience": ["Experiência", "Experiencia", "Beleving"],
+    "Music · Food · Culture · Market": ["Música · Gastronomia · Cultura · Mercado", "Música · Gastronomía · Cultura · Mercado", "Muziek · Eten · Cultuur · Markt"],
+    "LATINOVA celebrates Latin culture in the heart of Faro: great music, new flavours, interesting people and a good time.": ["O LATINOVA celebra a cultura latina no coração de Faro: boa música, novos sabores, pessoas interessantes e momentos bem passados.", "LATINOVA celebra la cultura latina en el corazón de Faro: buena música, nuevos sabores, gente interesante y un buen rato.", "LATINOVA viert de Latijnse cultuur in het hart van Faro: goede muziek, nieuwe smaken, interessante mensen en een fijne tijd."],
+    "Expect live music, dance, authentic Latin food, art and lifestyle, with plenty of room to meet people. Come for the music, the food or simply to see what's happening.": ["Espere música ao vivo, dança, comida latina autêntica, arte e lifestyle, com muito espaço para conhecer pessoas. Venha pela música, pela comida ou apenas para ver o que se passa.", "Espera música en vivo, baile, auténtica comida latina, arte y estilo de vida, con mucho espacio para conocer gente. Ven por la música, por la comida o simplemente para ver qué pasa.", "Verwacht live muziek, dans, authentiek Latijns eten, kunst en lifestyle, met volop ruimte om mensen te ontmoeten. Kom voor de muziek, het eten of gewoon om te zien wat er gebeurt."],
+    "LATINOVA is also about the people who make it happen. Musicians, DJs, performers, food creators, independent businesses and creative entrepreneurs can show what they do, share their passion and meet new audiences.": ["O LATINOVA é também sobre as pessoas que o fazem acontecer. Músicos, DJs, artistas, criadores gastronómicos, negócios independentes e empreendedores criativos podem mostrar o que fazem, partilhar a sua paixão e conhecer novos públicos.", "LATINOVA también trata de las personas que lo hacen posible. Músicos, DJs, artistas, creadores gastronómicos, negocios independientes y emprendedores creativos pueden mostrar lo que hacen, compartir su pasión y llegar a nuevos públicos.", "LATINOVA gaat ook over de mensen die het laten gebeuren. Muzikanten, DJ's, performers, foodmakers, zelfstandige en creatieve ondernemers kunnen laten zien wat ze doen, hun passie delen en nieuw publiek ontmoeten."],
+    "You don't need to dance, speak Spanish or know the Latin scene. Just come as you are, with your curiosity, your friends and your good mood. Everyone is welcome.": ["Não precisa de saber dançar, falar espanhol nem conhecer a cena latina. Venha tal como é, com a sua curiosidade, os seus amigos e a sua boa disposição. Todos são bem-vindos.", "No hace falta saber bailar, hablar español ni conocer la escena latina. Ven tal como eres, con tu curiosidad, tus amigos y tu buen humor. Todo el mundo es bienvenido.", "Je hoeft niet te kunnen dansen, geen Spaans te spreken en de Latijnse scene niet te kennen. Kom gewoon zoals je bent, met je nieuwsgierigheid, je vrienden en je goede humeur. Iedereen is welkom."],
+    "Discover LATINOVA": ["Descubra o LATINOVA", "Descubre LATINOVA", "Ontdek LATINOVA"],
+    "Live Music": ["Música ao vivo", "Música en vivo", "Live muziek"],
+    "Latin Flavours": ["Sabores latinos", "Sabores latinos", "Latijnse smaken"],
+    "Culture Market": ["Mercado de cultura", "Mercado de cultura", "Cultuurmarkt"],
+    "Experiences & More": ["Experiências e mais", "Experiencias y más", "Belevenissen en meer"],
+    "Live music and dance in the heart of Faro.": ["Música ao vivo e dança no coração de Faro.", "Música en vivo y baile en el corazón de Faro.", "Live muziek en dans in het hart van Faro."],
+    "Authentic Latin food and new flavours to discover.": ["Comida latina autêntica e novos sabores para descobrir.", "Auténtica comida latina y nuevos sabores por descubrir.", "Authentiek Latijns eten en nieuwe smaken om te ontdekken."],
+    "Independent businesses and creative entrepreneurs show what they do.": ["Negócios independentes e empreendedores criativos mostram o que fazem.", "Negocios independientes y emprendedores creativos muestran lo que hacen.", "Zelfstandige en creatieve ondernemers laten zien wat ze doen."],
+    "Art, lifestyle and plenty of ways to connect.": ["Arte, lifestyle e muitas formas de criar ligações.", "Arte, estilo de vida y muchas formas de conectar.", "Kunst, lifestyle en volop manieren om te ontmoeten."],
+    "Let's make LATINOVA happen together": ["Vamos fazer o LATINOVA acontecer juntos", "Hagamos que LATINOVA suceda juntos", "Laten we LATINOVA samen laten gebeuren"],
+    "Feel the rhythm? Have something to share? Tell us how you'd like to join.": ["Sente o ritmo? Tem algo para partilhar? Diga-nos como gostaria de participar.", "¿Sientes el ritmo? ¿Tienes algo que compartir? Cuéntanos cómo te gustaría participar.", "Voel je het ritme? Heb je iets te delen? Laat weten hoe je mee wilt doen."],
+    "Events where everyone is welcome.": ["Eventos onde todos são bem-vindos.", "Eventos donde todo el mundo es bienvenido.", "Evenementen waar iedereen welkom is."],
     "Time": ["Horário", "Hora", "Tijd"],
     "Price": ["Preço", "Precio", "Prijs"],
     "To be announced": ["A anunciar", "Por anunciar", "Volgt nog"],
@@ -269,6 +287,67 @@
       group("On stage and at the market", onStage, "c4") + group("Behind the scenes", behind, "c3") + "</section>";
   }
 
+
+  /* LATINOVA event page (ev.layout === "latinova"): facts bar, intro, discover row, participation rows, closing band */
+  var LV = {
+    cal: '<rect x="7" y="12" width="50" height="46" rx="7"/><path d="M20 6v12M44 6v12M7 26h50"/>',
+    pin: '<path d="M32 58C20 44 14 35 14 26a18 18 0 0 1 36 0c0 9-6 18-18 32z"/><circle cx="32" cy="26" r="6.5"/>',
+    note: '<path d="M25 11 51 7v31.5a8.5 7 0 1 1-5-6.4V18.6L30 21.4V45a8.5 7 0 1 1-5-6.4z"/>',
+    info: '<circle cx="32" cy="32" r="24"/><path d="M32 29v15M32 20v.5"/>',
+    food: '<path d="M12 6v16a8 8 0 0 0 8 8v28M28 6v16a8 8 0 0 1-8 8M20 6v16M46 6c-5 4-7 11-7 20h7v32"/>',
+    market: '<path d="M7 24 11 8h42l4 16M7 24a8.5 8.5 0 0 0 17 0 8.5 8.5 0 0 0 16 0 8.5 8.5 0 0 0 17 0M12 31v25h40V31M26 56V42h12v14"/>',
+    people: '<circle cx="32" cy="16" r="7"/><circle cx="12" cy="30" r="5.5"/><circle cx="52" cy="30" r="5.5"/><path d="M19 52c0-9 5.500-15 13-15s13 6 13 15M3 50c0-7 3.500-11 9-11M61 50c0-7-3.500-11-9-11"/>'
+  };
+  function lvIcon(k, cls) { return '<svg class="' + (cls || "lv-ic") + '" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">' + LV[k] + "</svg>"; }
+  function latinovaHtml(d, showJoin) {
+    var fact = function (ic, k, v) { return '<li>' + lvIcon(ic) + '<span class="lv-fl">' + esc(t(k)) + '</span><span class="lv-fv">' + v + "</span></li>"; };
+    var loc = [ev.venue, [ev.city, ev.country].filter(Boolean).join(", ")].filter(Boolean);
+    var facts =
+      fact("cal", "Date", "<b>" + esc(longDate(d)) + "</b>" + (ev.status === "provisional" ? "<small>" + esc(t("(date provisional)")) + "</small>" : "")) +
+      fact("pin", "Location", "<b>" + esc(loc[0] || "") + "</b>" + (loc[1] ? "<small>" + esc(loc[1]) + "</small>" : "")) +
+      fact("note", "Experience", "<b>" + esc(t("Music · Food · Culture · Market")) + "</b>") +
+      fact("info", "Practical information", "<b>" + esc(t("To be announced")) + "</b>");
+    var P = ["LATINOVA celebrates Latin culture in the heart of Faro: great music, new flavours, interesting people and a good time.",
+      "Expect live music, dance, authentic Latin food, art and lifestyle, with plenty of room to meet people. Come for the music, the food or simply to see what's happening.",
+      "LATINOVA is also about the people who make it happen. Musicians, DJs, performers, food creators, independent businesses and creative entrepreneurs can show what they do, share their passion and meet new audiences."];
+    var intro = '<section class="lv-sec lv-intro"><div class="lv-in lv-intro-grid"><div class="lv-intro-l"><p class="lv-label">' + esc(t("What is LATINOVA?")) + '</p><h2 class="lv-statement">' +
+      t("A little Latin spirit. A lot of music, culture and good company.").split(/(?<=\.)\s+/).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join("") + '</h2></div><div class="lv-intro-r">' +
+      P.map(function (x) { return "<p>" + esc(t(x)) + "</p>"; }).join("") +
+      '<p class="lv-welcome">' + esc(t("You don't need to dance, speak Spanish or know the Latin scene. Just come as you are, with your curiosity, your friends and your good mood. Everyone is welcome.")) + "</p></div></div></section>";
+    var disc = [["note", "Live Music", "Live music and dance in the heart of Faro."], ["food", "Latin Flavours", "Authentic Latin food and new flavours to discover."],
+      ["market", "Culture Market", "Independent businesses and creative entrepreneurs show what they do."], ["people", "Experiences & More", "Art, lifestyle and plenty of ways to connect."]];
+    var discover = '<section class="lv-sec lv-discover"><div class="lv-in"><h2 class="lv-h2">' + esc(t("Discover LATINOVA")) + '</h2><ul class="lv-cols">' +
+      disc.map(function (x) { return "<li>" + lvIcon(x[0]) + "<h3>" + esc(t(x[1])) + "</h3><p>" + esc(t(x[2])) + "</p></li>"; }).join("") + "</ul></div></section>";
+    return '<div class="lv"><section class="lv-sec lv-factsbar"><div class="lv-in"><ul class="lv-facts">' + facts + "</ul></div></section>" + intro + discover + (showJoin ? lvJoin() : "") + lvClose() + "</div>";
+  }
+  function lvJoin() {
+    var q = preview ? "&preview=1" : "";
+    var onStage = [
+      ["mic", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Express your interest", "lat_musician"],
+      ["dj", "DJ", "Bring your rhythm to LATINOVA", "Are you a DJ with a passion for Latin and international music? Get in touch.", "Express your interest", "lat_dj"],
+      ["food", "FOOD & DRINKS", "Share your flavours", "Restaurants, food trucks, caterers and creative food concepts are welcome.", "Join as a food vendor", "lat_food"],
+      ["market", "MARKET & PRODUCTS", "Show what you have to offer", "Handmade products, crafts, local brands and unique creations.", "Join as an exhibitor", "lat_market"]
+    ];
+    var behind = [
+      ["hands", "SPONSOR", "Let's create something together", "Support LATINOVA and become part of an international cultural initiative.", "Explore partnership", "lat_sponsor"],
+      ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
+      ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
+    ];
+    var row = function (x) {
+      return '<li class="lv-row"><div class="lv-row-k"><svg class="lv-ric" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x[0]] + "</svg><span>" + esc(t(x[1])) + "</span></div>" +
+        '<div class="lv-row-t"><h4>' + esc(t(x[2])) + "</h4><p>" + esc(t(x[3])) + '</p></div><a class="evp-btn evp-btn-line lv-row-b" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
+    };
+    var group = function (label, list) { return '<div class="lv-group"><h3 class="lv-gl">' + esc(t(label)) + '</h3><ul class="lv-rows">' + list.map(row).join("") + "</ul></div>"; };
+    return '<section class="lv-sec lv-join" aria-labelledby="lv-join-h"><div class="lv-in"><div class="lv-join-head"><h2 class="lv-h2" id="lv-join-h">' + esc(t("Let's make LATINOVA happen together")) + '</h2><div class="lv-join-intro"><p class="lv-sub">' +
+      esc(t("Many talents. Many cultures. One meeting place.")) + "</p><p>" + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share, there's a place for you at LATINOVA.")) + "</p><p>" +
+      esc(t("Feel the rhythm? Have something to share? Tell us how you'd like to join.")) + "</p></div></div>" +
+      group("On stage and at the market", onStage) + group("Behind the scenes", behind) + "</div></section>";
+  }
+  function lvClose() {
+    return '<section class="lv-close"><div class="lv-in lv-close-in"><img src="assets/img/logo-brand-reversed.svg" alt="VAIGA" width="150" height="40"><p class="lv-close-t">' + esc(t("Events where everyone is welcome.")) +
+      '</p><p class="lv-close-s">VAIGA! Let’s go, let’s celebrate.</p></div></section>';
+  }
+
   function drawDetail() {
     var titleEl = $("[data-event-title]"), metaEl = $("[data-event-meta]"), back = $("[data-event-back]");
     if (back) back.textContent = t("Events");
@@ -287,7 +366,7 @@
     var oldNote = $(".evp-notice"); if (oldNote) oldNote.remove();
     var oldBanner = $(".evp-banner"); if (oldBanner) oldBanner.remove();
     if (ev.banner) {
-      var bf = document.createElement("figure"); bf.className = "evp-banner";
+      var bf = document.createElement("figure"); bf.className = "evp-banner" + (ev.layout === "latinova" ? " lv-banner" : "");
       var bAlt = esc(t("LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences."));
       bf.innerHTML = '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 1086w, ' + esc(ev.banner) + ' 2172w" sizes="100vw" width="2172" height="724" alt="' + bAlt + '" fetchpriority="high" decoding="async">';
       var headSec = titleEl.closest("section"); headSec.parentNode.insertBefore(bf, headSec);
@@ -297,6 +376,7 @@
       nf.innerHTML = "<b>" + esc(t("Date provisional")) + "</b> " + esc(t("The date of this event is provisional and may still change. We will confirm it as soon as possible."));
       var firstEl = $(".evp-banner") || titleEl.closest("section"); firstEl.parentNode.insertBefore(nf, firstEl);
     }
+    if (ev.layout === "latinova") { var hs = titleEl.closest("section"); if (hs) hs.classList.add("lv-sr"); }
     var ticket;
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
     else if (ev.status === "cancelled") ticket = '<p class="ev-flag">' + esc(t("This event has been cancelled.")) + "</p>";
@@ -320,6 +400,7 @@
       paras.map(function (x, i) { return i === 0 && showJoin ? '<p class="evp-lead">' + esc(t(x)) + "</p>" : "<p>" + esc(t(x)) + "</p>"; }).join("") + "</div></div>" : "";
     var way = wayUrl(ev) ? '<a class="evp-btn evp-btn-line" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "";
     var tk = ticket ? ticket.replace('class="go dark"', 'class="evp-btn evp-off"').replace('class="go"', 'class="evp-btn"') : "";
+    if (ev.layout === "latinova") { detail.innerHTML = latinovaHtml(d, showJoin); return; }
     detail.innerHTML =
       '<div class="evp-top' + (ev.hidePoster ? " evp-nopost" : "") + '">' + (ev.hidePoster ? "" : '<figure class="evp-poster' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(t("Enlarge photo")) + '" data-zoom ') : media(ev, true)) + "</figure>") +
       '<div class="evp-info"><ul class="evp-facts">' + facts.join("") + "</ul>" + aboutHtml +
