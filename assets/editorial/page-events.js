@@ -37,6 +37,7 @@
     "Authentic Latin food and new flavours to discover.": ["Comida latina autêntica e novos sabores para descobrir.", "Comida latina auténtica y nuevos sabores por descubrir.", "Authentiek Latijns eten en nieuwe smaken om te ontdekken."],
     "Art, lifestyle and independent businesses showing what they do.": ["Arte, estilo de vida e negócios independentes a mostrar o que fazem.", "Arte, estilo de vida y negocios independientes que muestran lo que hacen.", "Kunst, lifestyle en onafhankelijke ondernemers die laten zien wat ze doen."],
     "Interesting people, new connections and a good time.": ["Pessoas interessantes, novas ligações e bons momentos.", "Gente interesante, nuevas conexiones y buenos momentos.", "Interessante mensen, nieuwe contacten en een goede tijd."],
+    "(Provisional date)": ["(Data provisória)", "(Fecha provisional)", "(Voorlopige datum)"],
     "Discover LATINOVA": ["Descubra o LATINOVA", "Descubre LATINOVA", "Ontdek LATINOVA"],
     "Live Music": ["Música ao vivo", "Música en vivo", "Live muziek"],
     "Latin Flavours": ["Sabores latinos", "Sabores latinos", "Latijnse smaken"],
@@ -329,21 +330,30 @@
     var alt = "LATINOVA – Ritmos do Mundo · " + dateAll + " · " + loc.join(" · ");
     var hero = '<section class="lx-hero"><img class="lx-header" src="assets/img/latinova/header-1920.webp" width="1920" height="600" alt="' + esc(alt) + '" fetchpriority="high"></section>';
     var practical = ev.practical && ev.practical.length ? [].concat(ev.practical).map(function (x) { return esc(t(x)); }).join(" · ") : esc(t("To be announced"));
-    var facts = '<section class="lx-info"><div class="lx-wrap lx-info-in"><dl class="lx-facts"><div><dt>' + esc(t("Date")) + "</dt><dd><b>" + esc(dateAll) + "</b>" + prov + "</dd></div>" +
-      "<div><dt>" + esc(t("Location")) + "</dt><dd><b>" + esc(loc[0] || "") + "</b>" + (loc[1] ? "<small>" + esc(loc[1]) + "</small>" : "") + "</dd></div>" +
-      "<div><dt>" + esc(t("Practical information")) + "</dt><dd><b>" + practical + "</b></dd></div></dl>" +
-      (showJoin ? '<a class="lx-go" href="#lx-join">' + esc(t("Be part of LATINOVA")) + ' <span aria-hidden="true">→</span></a>' : "") + "</div></section>";
     var paras = ev.description ? ev.description.split(/\n\s*\n/) : [];
     var closing = paras.length > 5 ? (paras.pop(), "Feel the rhythm? Have something to share? Tell us how you'd like to join.") : "";
     var pull = paras.length > 4 ? paras.pop() : "";
     var body = paras.slice(1).map(function (p) { return "<p>" + esc(t(p)) + "</p>"; }).join("");
-    var intro = '<section class="lx-what"><div class="lx-wrap"><p class="lx-kick">Ritmos do Mundo</p><h2 class="lx-big">' + lxSplit(t(ev.descTitle || "What is LATINOVA?")) + '</h2><div class="lx-two"><p class="lx-lead">' + esc(t(paras[0] || "")) +
-      '</p><div class="lx-text">' + body + "</div></div>" + (pull ? '<p class="lx-pull">' + esc(t(pull)) + "</p>" : "") + "</div></section>";
+    var wd = d ? fmt(d, { weekday: "long" }) + ", " : "";
+    var sent = t(paras[0] || "").split(/(?<=\.)\s+/);
+    var stmt = sent.map(function (x, i) { return '<span class="lx-s' + (i % 2) + '">' + esc(x) + "</span>"; }).join(" ");
+    var provTxt = ev.status === "provisional" ? "<small>" + esc(t("(Provisional date)")) + "</small>" : "";
+    var open = '<section class="lx-open"><i class="lx-azul" aria-hidden="true"></i>' +
+      '<svg class="lx-swoosh" viewBox="0 0 460 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 74C90 24 250 4 452 26C310 20 150 42 4 74Z" fill="#6FB02C"/></svg>' +
+      '<div class="lx-wrap lx-open-in"><h2 class="lx-title" aria-label="LATINOVA – Ritmos do Mundo"><span class="lx-wm" aria-hidden="true">LATIN<b>OVA</b></span>' +
+      '<span class="lx-rdm" aria-hidden="true">Ritmos do Mundo<svg viewBox="0 0 340 26" preserveAspectRatio="none" focusable="false"><path d="M4 16C70 5 200 6 336 8" fill="none" stroke="#F4C22B" stroke-width="9" stroke-linecap="round"/><path d="M30 21C120 14 230 15 310 17" fill="none" stroke="#F4C22B" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg></span></h2>' +
+      '<dl class="lx-meta"><div class="lx-m1"><dt>' + esc(t("Date")) + "</dt><dd><b>" + esc(wd + dateAll) + "</b>" + provTxt + "</dd></div>" +
+      '<div class="lx-m2"><dt>' + esc(t("Location")) + "</dt><dd><b>" + esc(loc[0] || "") + "</b>" + (loc[1] ? "<small>" + esc(loc[1]) + "</small>" : "") + "</dd></div>" +
+      '<div class="lx-m3"><dt>' + esc(t("Practical information")) + "</dt><dd><b>" + practical + "</b></dd></div></dl>" +
+      '<div class="lx-whatis"><svg class="lx-wash" viewBox="0 0 700 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 60C40 18 200 10 360 16S640 8 694 40C660 92 520 108 340 104S40 112 6 60Z" fill="#59C6C0" fill-opacity=".28"/></svg><h3 class="lx-wh">' + lxSplit(t(ev.descTitle || "What is LATINOVA?")) + '</h3><p class="lx-stmt">' + stmt + "</p>" +
+      (showJoin ? '<a class="lx-go" href="#lx-join">' + esc(t("Be part of LATINOVA")) + ' <span aria-hidden="true">→</span></a>' : "") + "</div></div>" +
+      '<svg class="lx-ribbon" viewBox="0 0 640 110" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 110C190 104 400 72 640 8V60C420 100 200 112 0 110Z" fill="#F4C22B"/><path d="M60 110C250 102 450 76 640 28V70C470 104 260 112 60 110Z" fill="#0E8A97"/><path d="M200 110C380 104 520 90 640 56V110Z" fill="#123F85"/></svg></section>';
+    var intro = '<section class="lx-what"><div class="lx-wrap"><div class="lx-two"><div class="lx-text">' + body + "</div></div>" + (pull ? '<p class="lx-pull">' + esc(t(pull)) + "</p>" : "") + "</div></section>";
     var disc = [["Live Music", "Live music, dance and rhythm to feel."], ["Latin Flavours", "Authentic Latin food and new flavours to discover."],
       ["Culture Market", "Art, lifestyle and independent businesses showing what they do."], ["Experiences & More", "Interesting people, new connections and a good time."]];
     var discover = '<section class="lx-disc"><div class="lx-wrap"><h2 class="lx-label">' + esc(t("Discover LATINOVA")) + '</h2><ol class="lx-index">' +
       disc.map(function (x, i) { return '<li><span class="lx-n" aria-hidden="true">0' + (i + 1) + "</span><h3>" + esc(t(x[0])) + "</h3><p>" + esc(t(x[1])) + "</p></li>"; }).join("") + "</ol></div></section>";
-    return '<div class="lx">' + hero + facts + intro + discover + '<div class="lx-ink">' + (showJoin ? lxJoin(closing) : "") + lxClose() + "</div></div>";
+    return '<div class="lx">' + hero + open + intro + discover + '<div class="lx-ink">' + (showJoin ? lxJoin(closing) : "") + lxClose() + "</div></div>";
   }
   function lxJoin(closing) {
     var q = preview ? "&preview=1" : "";
