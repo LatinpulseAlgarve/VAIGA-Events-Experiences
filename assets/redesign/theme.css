@@ -1300,3 +1300,5 @@ body .hero3 .go.ghost{background:transparent;box-shadow:inset 0 0 0 1px #F3EBDD}
 body .hero3 .go.ghost span{color:#F3EBDD!important}
 }
 @media(min-width:960px){body .hero3 .in>div{max-width:38em}body .hero3 .cta .go span{white-space:nowrap}}
+/* v176 menu-logo even groot als het logo in de kop */
+body .menu-top img{width:min(41.4vw,171px);height:auto}
