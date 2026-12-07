@@ -278,7 +278,7 @@
     var time = timeOf(ev), place = [ev.venue, ev.address, ev.city, ev.country].filter(Boolean).join(", ");
     var dest = (ev.lat && ev.lng) ? ev.lat + "," + ev.lng : (!ev.placeholder && (ev.address || ev.venue) ? place : "");
     titleEl.textContent = ev.title;
-    metaEl.textContent = [catName(c), d ? longDate(d) : "[Date]", ev.city].filter(Boolean).join(" · ") + (ev.status === "provisional" ? " " + t("(date provisional)") : "");
+    if (metaEl) { metaEl.textContent = ""; metaEl.hidden = true; }
     var ticket;
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
     else if (ev.status === "cancelled") ticket = '<p class="ev-flag">' + esc(t("This event has been cancelled.")) + "</p>";
