@@ -1202,8 +1202,9 @@ main section.exp3 h2::after{content:"";position:absolute;left:40%;width:21%;bott
 @media(max-width:759px){main section.exp3 h2::after{left:0;width:38%}}
 main section.exp3 .grid{grid-template-columns:1fr;grid-template-rows:none;gap:clamp(16px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
 @media(min-width:860px){main section.exp3 .grid{grid-template-columns:1fr 1fr;grid-template-rows:none}}
-main section.exp3 .grid a.card:nth-child(n){display:grid!important;grid-template-columns:clamp(56px,7vw,84px) minmax(0,1fr);grid-row:auto;column-gap:clamp(16px,2vw,26px);align-items:center;align-self:stretch;padding:clamp(18px,2.4vw,28px) clamp(18px,2.4vw,30px)!important;background:#FFFDF8!important;border:1.5px solid #70A83B;border-radius:26px;color:#173F50;transition:border-color .2s,background .2s}
-main section.exp3 .grid a.card:hover{background:#fff!important;border-color:#4D7C22}
+main section.exp3 .grid a.card:nth-child(n){display:block!important;grid-template-columns:clamp(56px,7vw,84px) minmax(0,1fr);grid-row:auto;column-gap:clamp(16px,2vw,26px);align-items:center;align-self:stretch;padding:clamp(10px,1.4vw,18px) 0!important;background:none!important;border:0;border-radius:0;color:#173F50}
+main section.exp3 .grid a.card:has(>.tx){display:grid!important}
+main section.exp3 .grid a.card:hover h3{color:#4D7C22}
 main section.exp3 a.card .ic{width:100%;height:auto;fill:#5E9B2F}
 main section.exp3 a.card .ic.st{fill:none;stroke:#5E9B2F;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 main section.exp3 a.card .ic .dots{fill:#5E9B2F;stroke:none}
