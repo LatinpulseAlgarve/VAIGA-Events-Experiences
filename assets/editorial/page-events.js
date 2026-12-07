@@ -239,7 +239,9 @@
       ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
       ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
-    return '<section class="ev-join"><h2 class="ev-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2>' +
+    var about = ev.description ? '<div class="ev-about-in"><h2 class="ev-h">' + esc(t(ev.descTitle || "About this event")) + '</h2><div class="ev-desc">' +
+      ev.description.split(/\n\s*\n/).map(function (x, i) { return i === 0 ? '<p><b>' + esc(t(x)) + "</b></p>" : "<p>" + esc(t(x)) + "</p>"; }).join("") + "</div></div>" : "";
+    return '<section class="ev-join">' + about + '<h2 class="ev-h ev-h-join">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2>' +
       '<svg class="ev-swoosh" viewBox="0 0 300 14" aria-hidden="true" focusable="false"><path d="M3 10C70 3 170 2 297 8" fill="none" stroke="#70A83B" stroke-width="5" stroke-linecap="round"/></svg>' +
       '<p class="ev-join-sub"><b>' + esc(t("Many talents. Many cultures. One meeting place.")) + "</b></p><p>" +
       esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share, there's a place for you at LATINOVA.")) + "</p>" +
