@@ -762,3 +762,8 @@ main figure::after,.c-photo::after{content:"";position:absolute;inset:0;pointer-
 .portrait{margin-inline:auto}
 .portrait{align-self:start}.portrait::after{display:none}
 .ribbon>div{animation:run 48s linear infinite!important}
+/* partners: foto en knoppen onderaan het eerste blok */
+.p-hero .p-more{margin-top:40px;display:grid;gap:18px;max-width:var(--w,1120px)}
+.p-hero .p-more .you img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.p-hero .p-more .bar{margin-inline:0;width:100%}
+.p-hero .p-more .small-link{justify-self:start}
