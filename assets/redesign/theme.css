@@ -1353,3 +1353,8 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 
 /* v185 partners: stand-blok (dame met de stand) krijgt zandkleur, zodat sponsor en stand niet dezelfde kleur hebben */
 .view[data-view="partners"] section.way-a:not(#x){background:var(--sandc);--sand:var(--sandc);--paper:#EAE0CC;--paper-2:var(--sandc)}
+
+/* Latinova poster: full poster (4:5, not cropped) with the thin navy frame of the other flyers */
+.next .agenda .poster.tall:not(#x){aspect-ratio:auto;overflow:visible}
+.next .agenda .poster.tall:not(#x) a,.next .agenda .poster.tall:not(#x) img{height:auto;object-fit:contain}
+.next .agenda .poster.tall img,.ev-card.event img.ev-pimg:not(#x){border:9px solid #0A2A47!important;background:#FCF0E0;box-sizing:border-box;border-radius:0!important;filter:none}
