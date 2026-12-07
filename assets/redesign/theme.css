@@ -1244,3 +1244,64 @@ main section.exp3 .exp-wave .wb{fill:#173F50}main section.exp3 .exp-wave .wg{fil
 .fly .fly-btn{justify-self:start!important;color:#F3EBDD!important}
 .fly .fly-btn:hover,.fly .fly-btn:focus-visible{color:#173F50!important}
 @media(max-width:859px){.fly .fly-btn{justify-self:stretch!important}}
+
+/* v166 (2026-12-07, besluit gebruiker): eigen karakter, rustig, minder AI-uiterlijk.
+   Grote foto's recht, tekstblokken recht, knoppen licht afgerond (geen pillen), kleine labels licht afgerond,
+   geen schaduwen, niet alles in een eigen kaartje, asymmetrische indeling, sterke koppen. */
+:root{--r-btn:4px;--r-tag:3px;--r-photo:4px}
+/* knoppen: geen capsules */
+.go,.btn,.lang-btn,.menu-btn,.fab a,.fab button,.fab .black-btn,.fab .to-top,.to-top,.next a.explore:not(#x),section.together:not(#x) .tg-btn,.ev-join-list li .go:not(#x):not(#y),.cal .cal-mail,.mb-b,.fly-btn,.alerts input[type=email],.dd-btn,.mail-btn,.collab-btn,.share a,.share button,.black-btn,.contact-btns .black-btn,.social a,.social button,.vc-tabs button,.vc-card label.vc-face-btn,.burger,.lb-close,.step-no,.nav a,.dd-opt,.lang-list a,.mail-panel a,.mail-panel button{border-radius:var(--r-btn)!important}
+/* kleine labels: licht afgerond */
+.badge,.tag,.chip,.pill,.vc-badge,.filter-month,.audience li,.aw-pill,.photo-slot span,.ph span,.frame-cap,.sticker,.placeholder-note,.next .dates .day,.journal .stamp,section.journal:not(#x) .entry .stamp{border-radius:var(--r-tag)!important}
+/* velden */
+input,select,textarea,.vc-card input:not([type=checkbox]),.vc-card textarea,.vc-card select,.vc-mini textarea,.vc-mini input,.vc-msearch input{border-radius:var(--r-btn)!important}
+/* tekstblokken, achtergrondvlakken en menu's: recht */
+.lang ul,.lang-list,.mail-panel,.robot-box,.vc-note,.vc-demo,.vc-locinfo,.vc-feat,.vc-sign,.vc-day,.vc-robot,.vc-mcontent,.feature .ico,.pp-card .ico,.cat .ico,.perk-ico,.facts .i,.msg,.event .date,.k-head form.alerts.cal,.cal .cal-title,.next .dates li,.ev-join-list li:not(#x):not(#y),section.m-play:not(#x) .mp-grid li,section.m-for:not(#x) .mf-grid li,section.together:not(#x) .tg-grid li,.exp3 a.card,.card,.cat.has-photo,a.cat.has-photo{border-radius:0!important}
+/* foto's: groot recht of 4px, fotokaarten max 6px */
+main figure img,.c-photo img,.poster img,.retro-head img,.next .retro-head img,.hero3 figure,.hero3 figure img,.stand figure,.next .poster,.ma-photo img,.photo,.vc-photo,.lb-img,.vc-gifdoor img,.card img,.cat-photo{border-radius:var(--r-photo)!important}
+.hero3 figure,.hero3 figure img,.ma-photo img{border-radius:0!important}
+/* geen schaduwen, geen schuine foto's */
+main *,.fab *,.lang ul,.mail-panel,.lang-list,header *,footer *{box-shadow:none!important}
+main figure,main figure img,.poster,.card img,.stand figure{rotate:0deg!important;transform:none!important}
+/* geen onderstreepkrullen onder koppen en kaarttitels (de grote krul onderaan blijft altijd) */
+main section.exp3 h2::after,main section.exp3 a.card h3::after,.tg-sw{display:none!important}
+.exp3 .exp-wave{display:block}
+
+/* HOME: asymmetrisch. Tekst smal links, foto groot en tot de rand rechts. */
+@media(min-width:900px){
+  body .hero3 .in{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:clamp(28px,5vw,80px)!important;align-items:end!important;max-width:none!important;padding-right:0!important}
+  body .hero3 figure{margin:0!important;width:100%!important;max-width:none!important;aspect-ratio:4/3.3;overflow:hidden}
+  body .hero3 figure img{width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:auto!important}
+  body .hero3 h1{font-size:clamp(2.8rem,5.4vw,5rem)!important;line-height:1.02!important;letter-spacing:-.01em;max-width:9em}
+}
+body .hero3 h1,body .exp3 h2,body .journal h2,body .together h2,body .next h2,body .end h2{font-weight:800}
+/* What we do: kop links, vier regels rechts, geen iconen, geen kaartjes */
+.exp3 a.card .ic{display:none!important}
+.exp3 a.card .tx{border-left:0!important;padding-left:0!important}
+@media(min-width:900px){
+  main section.exp3 .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,5vw,80px);align-items:start}
+  main section.exp3 .in>.label,main section.exp3 .in>h2,main section.exp3 .in>.lead{grid-column:1}
+  main section.exp3 .in>.grid{grid-column:2;grid-row:1/span 3;margin-top:0!important;grid-template-columns:1fr!important;gap:0!important}
+  main section.exp3 h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+}
+main section.exp3 .grid a.card:nth-child(n){display:block!important;grid-template-columns:1fr!important;padding:22px 0!important;border-top:1.5px solid #173F50!important}
+main section.exp3 .grid a.card:last-child{border-bottom:1.5px solid #173F50!important}
+main section.exp3 a.card h3{font-size:clamp(1.5rem,2.4vw,2.2rem)!important;padding-bottom:0!important}
+/* Work with us: gewone kolommen met een lijn erboven, geen kaartjes, geen iconen */
+section.together:not(#x) .tg-grid li{background:none!important;border:0!important;border-top:1.5px solid #173F50!important;padding:18px 0 8px!important;gap:8px}
+section.together:not(#x) .tg-iw,section.together:not(#x) .tg-ic{display:none!important}
+section.together:not(#x) .tg-grid{gap:clamp(20px,3vw,44px)!important}
+section.together:not(#x) .tg-grid h3{font-size:clamp(1.4rem,2vw,1.9rem)!important}
+/* Dates: knoppen als gewone knoppen */
+.next a.explore:not(#x){padding:13px 22px!important}
+/* afsluitblok: foto groot links, tekst smal rechts */
+@media(min-width:900px){.end .two{display:grid!important;grid-template-columns:minmax(0,8fr) minmax(0,4fr)!important;gap:clamp(24px,4vw,64px)!important;align-items:end!important}}
+@media(min-width:900px){
+  main section.exp3 .in{grid-template-rows:auto auto 1fr}
+  main section.exp3 .in>.grid{grid-row:1/span 4}
+  body .hero3 .in{align-items:stretch!important}
+  body .hero3 figure{aspect-ratio:auto!important;min-height:min(78vh,720px)}
+  body .hero3 .in>div{align-self:center}
+}
+/* handgetekende onderstreping onder kopwoorden weg (alleen de krul onderaan blijft) */
+h2 .d::after,h2 .d::before,.journal h2 .d::after,main h2 span.d svg,main h2 .uline{display:none!important}
