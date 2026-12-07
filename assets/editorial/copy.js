@@ -199,6 +199,8 @@ Object.assign(T, {
   nArena: ["Music Arena","Music Arena","Music Arena","Music Arena"],
   nJournal: ["Discovery Journal","Diário de Descobertas","Diario de Descubrimientos","Ontdekkingsjournaal"],
   nWork: ["Work with us","Trabalhe connosco","Trabaja con nosotros","Werk met ons"],
+  nPart: ["Partnerships","Parcerias","Colaboraciones","Partnerschappen"],
+  pnH: ["Our partners.","Os nossos parceiros.","Nuestros socios.","Onze partners."],
   v3Kick: ["Music · Culture · People · Experiences", "Música · Cultura · Pessoas · Experiências", "Música · Cultura · Personas · Experiencias", "Muziek · Cultuur · Mensen · Ervaringen"],
   v3Slogan: ["Events where\neveryone is welcome.","Eventos onde\ntodos são bem-vindos.","Eventos donde\ntodos son bienvenidos.","Evenementen waar\niedereen welkom is."],
   v3Promise: ["We look beyond the obvious.","Olhamos para além do óbvio.","Miramos más allá de lo obvio.","Wij kijken verder dan het gewone."],
