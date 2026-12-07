@@ -1309,3 +1309,51 @@ body .a-go .shout:hover::after,body .a-go .shout:focus-visible::after{transform:
 body .a-go .shout:focus-visible{outline:3px solid #F3EBDD;outline-offset:3px}
 /* v178 About: "So, are you coming?" als grote kop */
 body main .a-go p.e{font-family:"Fraunces",Georgia,serif!important;font-weight:600!important;font-size:clamp(2.1rem,5.2vw,4.4rem)!important;line-height:1.12!important;color:#29251F!important;margin:0}
+/* v179 telefoon (max 600px): teksten, koppen, foto's en knoppen netjes in het midden (Dates, home en overige secties) */
+@media(max-width:600px){
+main .next h2,main .next .ag-label,main .next .ag-date,main .next .cal-link{text-align:center;justify-content:center}
+main .next .cal-link{display:flex;justify-self:center;margin-left:auto;margin-right:auto}
+main .next .ag-date{flex-direction:column;align-items:center;gap:6px}
+main .next .agenda>article{align-items:center;text-align:center}
+main .next .agenda .poster:not(#x){margin-left:auto;margin-right:auto}
+main .next a.explore:not(#x){align-self:center;width:100%;max-width:420px;text-align:center}
+main .next .alerts{justify-self:center;margin-left:auto;margin-right:auto;text-align:center}
+main section:not(.legal):not(#x) h2,main section:not(.legal):not(#x) h3,main section:not(.legal):not(#x) .kick,main section:not(.legal):not(#x) p.lead,main section:not(.legal):not(#x) .e{text-align:center}
+main figure,main .poster,main .two figure{margin-left:auto;margin-right:auto}
+main .two,main .two>div{justify-items:center;text-align:center}
+}
+/* v179b telefoon: Work with us en What we do ook in het midden */
+@media(max-width:600px){
+section.together:not(#x):not(#y) .tg-grid li,section.together:not(#x):not(#y) .tg-grid li *,section.together:not(#x):not(#y) .tg-head,section.together:not(#x):not(#y) .tg-head *,section.together:not(#x):not(#y) .tg-lead{text-align:center!important}
+section.together:not(#x):not(#y) .tg-head{justify-items:center}
+section.together:not(#x):not(#y) .tg-tag{border-left:0;padding-left:0;margin-inline:auto}
+section.together:not(#x):not(#y) .tg-grid li{display:flex;flex-direction:column;align-items:center}
+section.together:not(#x):not(#y) .tg-lead{margin-inline:auto}
+section.exp3 a.card:not(#x):not(#y),section a.card:not(#x):not(#y){flex-direction:column;align-items:center;text-align:center;border-left:0}
+a.card:not(#x):not(#y) .tx,a.card:not(#x):not(#y) .tx *{text-align:center!important;border-left:0;padding-left:0;margin-inline:auto}
+}
+/* v179c telefoon: pictogram boven de tekst, gecentreerd */
+@media(max-width:600px){
+a.card:not(#x):not(#y):not(#z){display:flex;flex-direction:column;align-items:center;gap:10px}
+a.card:not(#x):not(#y):not(#z) .ic{margin:0 auto}
+a.card:not(#x):not(#y):not(#z) .tx{display:block;width:100%}
+section.together:not(#x):not(#y) .tg-iw{align-self:center;margin-inline:auto}
+section.together:not(#x):not(#y) .tg-ic{margin-inline:auto;display:block}
+}
+/* v179d telefoon: kaarten en Work-with-us-iconen echt gecentreerd (hogere specificiteit dan v150/v154) */
+@media(max-width:600px){
+main section.exp3 .grid a.card:has(>.tx):nth-child(n){display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px}
+main section.exp3 a.card .ic{width:56px;margin:0 auto}
+main section.exp3 a.card .tx{padding-left:0;border-left:0;text-align:center}
+main section.exp3 a.card h3{display:inline-block}
+section.together:not(#x) .tg-iw{justify-self:center!important;text-align:center!important;width:100%!important}
+section.together:not(#x) .tg-iw svg{margin-inline:auto}
+}
+/* v179e telefoon: Work-with-us-iconen in het midden */
+@media(max-width:600px){
+section.together:not(#x):not(#y):not(#z) .tg-grid li{justify-items:center!important}
+section.together:not(#x):not(#y):not(#z) .tg-iw{display:flex!important;justify-content:center;width:100%!important}
+section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
+}
+/* v184 Music Arena: tweede groene streep (naast "The experience") weg; label op telefoon in het midden */
+@media(max-width:600px){.ma-label:not(#x){justify-content:center;text-align:center}}
