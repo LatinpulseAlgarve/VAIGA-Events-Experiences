@@ -57,6 +57,7 @@ Het originele ontwerp blijft: groen blad #70B52C + navy letters #124A78 (op donk
 ## 6. Vormen, beeld en beweging
 
 - **Foto's**: uitsluitend echte foto's, groot en laten spreken; nooit AI-foto's of opvulling. Ontbreekt een foto: neutraal fotovak "Photo coming soon".
+- **Plekken zonder foto (besluit 2026-12-07)**: de groene lijn-iconen zoals bij "What we do" (noot, mensen, bestek, kalender). Eén stijl: viewBox 64x64, groen #5E9B2F, lijndikte 3,6, ronde uiteinden en hoeken, heel eenvoudig. Nieuwe iconen volgen exact dezelfde stijl. Geen getekende scènes of voorwerpen, geen losse abstracte vormen, geen AI-beeld. Zodra er een echte foto is, vervangt die het icoon.
 - **Vormen**: grote foto's recht of max. 4 px radius, fotokaarten max. 6 px, tekstblokken recht, knoppen licht afgerond (geen pillen), kleine labels mogen rond. Niet overal dezelfde afgeronde kaart.
 - **Layout**: asymmetrisch, veel ruimte, sterke typografie; secties wisselen crème en salie, blauw spaarzaam.
 - **De krul** (`.swoosh`) onderaan de homepage en partnerspagina blijft ALTIJD en tekent zichzelf bij het scrollen.
