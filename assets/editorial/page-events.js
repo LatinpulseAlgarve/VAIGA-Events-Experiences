@@ -24,6 +24,12 @@
     "But LATINOVA is also about the people who make things happen. Musicians, DJs, performers, food creators, independent businesses and creative entrepreneurs all get the chance to show what they do, share their passion and meet new audiences.": ["Mas o LATINOVA é também sobre as pessoas que fazem as coisas acontecer. Músicos, DJs, artistas, criadores gastronómicos, negócios independentes e empreendedores criativos têm todos a oportunidade de mostrar o que fazem, partilhar a sua paixão e conhecer novos públicos.", "Pero LATINOVA también trata de las personas que hacen que las cosas sucedan. Músicos, DJs, artistas, creadores gastronómicos, negocios independientes y emprendedores creativos tienen la oportunidad de mostrar lo que hacen, compartir su pasión y llegar a nuevos públicos.", "Maar LATINOVA gaat ook over de mensen die dingen laten gebeuren. Muzikanten, DJ's, performers, foodmakers, zelfstandige ondernemers en creatieve ondernemers krijgen allemaal de kans om te laten zien wat ze doen, hun passie te delen en nieuw publiek te ontmoeten."],
     "And the best part? You don't need to know how to dance, speak Spanish or be part of the Latin scene. Just come as you are. Bring your curiosity, your friends and your good mood. Everyone is welcome.": ["E a melhor parte? Não precisa de saber dançar, falar espanhol nem fazer parte da cena latina. Venha tal como é. Traga a sua curiosidade, os seus amigos e a sua boa disposição. Todos são bem-vindos.", "¿Y lo mejor? No hace falta saber bailar, hablar español ni formar parte de la escena latina. Ven tal como eres. Trae tu curiosidad, a tus amigos y tu buen humor. Todo el mundo es bienvenido.", "En het mooiste? Je hoeft niet te kunnen dansen, geen Spaans te spreken en niet bij de Latijnse scene te horen. Kom gewoon zoals je bent. Neem je nieuwsgierigheid, je vrienden en je goede humeur mee. Iedereen is welkom."],
     "Feel the rhythm? Have something to share? Want to be part of LATINOVA?\nWe'd love to hear from you. Scroll down and tell us how you'd like to join!": ["Sente o ritmo? Tem algo para partilhar? Quer fazer parte do LATINOVA?\nGostaríamos de saber de si. Desça nesta página e diga-nos como gostaria de participar!", "¿Sientes el ritmo? ¿Tienes algo que compartir? ¿Quieres formar parte de LATINOVA?\nNos encantaría saber de ti. Baja y cuéntanos cómo te gustaría participar.", "Voel je het ritme? Heb je iets te delen? Wil je erbij zijn bij LATINOVA?\nWe horen graag van je. Scroll naar beneden en laat weten hoe je mee wilt doen!"],
+    "Time": ["Horário", "Hora", "Tijd"],
+    "Price": ["Preço", "Precio", "Prijs"],
+    "To be announced": ["A anunciar", "Por anunciar", "Volgt nog"],
+    "Enlarge photo": ["Ampliar foto", "Ampliar foto", "Foto vergroten"],
+    "On stage and at the market": ["No palco e no mercado", "En el escenario y en el mercado", "Op het podium en op de markt"],
+    "Behind the scenes": ["Nos bastidores", "Entre bastidores", "Achter de schermen"],
     "Subject to change": ["Sujeito a alterações", "Sujeto a cambios", "Onder voorbehoud"],
     "(date provisional)": ["(data provisória)", "(fecha provisional)", "(datum onder voorbehoud)"],
     "Practical information will follow.": ["A informação prática será divulgada em breve.", "La información práctica llegará pronto.", "Praktische informatie volgt."],
@@ -237,25 +243,27 @@
   };
   function joinBlock() {
     var q = preview ? "&preview=1" : "";
-    var items = [
+    var onStage = [
       ["mic", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Express your interest", "lat_musician"],
       ["dj", "DJ", "Bring your rhythm to LATINOVA", "Are you a DJ with a passion for Latin and international music? Get in touch.", "Express your interest", "lat_dj"],
       ["food", "FOOD & DRINKS", "Share your flavours", "Restaurants, food trucks, caterers and creative food concepts are welcome.", "Join as a food vendor", "lat_food"],
-      ["market", "MARKET & PRODUCTS", "Show what you have to offer", "Handmade products, crafts, local brands and unique creations.", "Join as an exhibitor", "lat_market"],
+      ["market", "MARKET & PRODUCTS", "Show what you have to offer", "Handmade products, crafts, local brands and unique creations.", "Join as an exhibitor", "lat_market"]
+    ];
+    var behind = [
       ["hands", "SPONSOR", "Let's create something together", "Support LATINOVA and become part of an international cultural initiative.", "Explore partnership", "lat_sponsor"],
       ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
       ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
-    var about = ev.description ? '<div class="ev-about-in"><h2 class="ev-h">' + esc(t(ev.descTitle || "About this event")) + '</h2><div class="ev-desc">' +
-      ev.description.split(/\n\s*\n/).map(function (x, i) { return i === 0 ? '<p><b>' + esc(t(x)) + "</b></p>" : "<p>" + esc(t(x)) + "</p>"; }).join("") + "</div></div>" : "";
-    return '<section class="ev-join">' + about + '<h2 class="ev-h ev-h-join">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2>' +
-      '<svg class="ev-swoosh" viewBox="0 0 300 14" aria-hidden="true" focusable="false"><path d="M3 10C70 3 170 2 297 8" fill="none" stroke="#70A83B" stroke-width="5" stroke-linecap="round"/></svg>' +
-      '<p class="ev-join-sub"><b>' + esc(t("Many talents. Many cultures. One meeting place.")) + "</b></p><p>" +
-      esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share, there's a place for you at LATINOVA.")) + "</p>" +
-      '<ul class="ev-join-list">' + items.map(function (x) {
-        return '<li><svg class="ev-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x[0]] + "</svg>" +
-          '<h3 class="ev-join-cat">' + esc(t(x[1])) + '</h3><p><b>' + esc(t(x[2])) + "</b> " + esc(t(x[3])) + '</p><a class="go" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
-      }).join("") + "</ul></section>";
+    var item = function (x) {
+      return '<li><svg class="evp-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x[0]] + "</svg>" +
+        '<h4 class="evp-cat">' + esc(t(x[1])) + '</h4><p class="evp-sayline">' + esc(t(x[2])) + "</p><p>" + esc(t(x[3])) + '</p><a class="evp-btn" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
+    };
+    var group = function (label, list, cls) { return '<div class="evp-group"><h3 class="evp-gl">' + esc(t(label)) + '</h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
+    return '<section class="evp-join" aria-labelledby="evp-join-h"><div class="evp-join-head"><div><h2 class="evp-join-h" id="evp-join-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2>' +
+      '<svg class="evp-swoosh" viewBox="0 0 300 14" aria-hidden="true" focusable="false"><path d="M3 10C70 3 170 2 297 8" fill="none" stroke="#70A83B" stroke-width="5" stroke-linecap="round"/></svg></div>' +
+      '<div class="evp-join-intro"><p class="evp-join-sub">' + esc(t("Many talents. Many cultures. One meeting place.")) + "</p><p>" +
+      esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share, there's a place for you at LATINOVA.")) + "</p></div></div>" +
+      group("On stage and at the market", onStage, "c4") + group("Behind the scenes", behind, "c3") + "</section>";
   }
 
   function drawDetail() {
@@ -282,15 +290,27 @@
     var fact = function (k, v) { return '<li><span class="label">' + esc(t(k)) + "</span><span>" + v + "</span></li>"; };
     var maps = function (q) { return "https://www.google.com/maps/" + q; };
     var showJoin = !!(ev.join && !past && ev.status !== "cancelled");
+    var facts = [];
+    if (d) facts.push(fact("Date", esc(longDate(d)) + (ev.status === "provisional" ? '<small class="evp-sub">' + esc(t("(date provisional)")) + "</small>" : "")));
+    if (time) facts.push(fact("Time", esc(time)));
+    var loc = [ev.venue, [ev.city, ev.country].filter(Boolean).join(", ")].filter(Boolean);
+    facts.push(fact("Location", loc.length ? "<b>" + esc(loc[0]) + "</b>" + (loc[1] ? '<small class="evp-sub">' + esc(loc[1]) + "</small>" : "") : esc(t("Location to be announced"))));
+    if (ev.price) facts.push(fact("Price", esc(ev.price)));
+    if (!(ev.practical && ev.practical.length)) facts.push(fact("Practical information", esc(t("To be announced"))));
+    var paras = ev.description ? ev.description.split(/\n\s*\n/) : [];
+    var aboutHtml = paras.length ? '<div class="evp-about">' + h(ev.descTitle || "About this event") + '<div class="ev-desc">' +
+      paras.map(function (x, i) { return i === 0 && showJoin ? '<p class="evp-lead">' + esc(t(x)) + "</p>" : "<p>" + esc(t(x)) + "</p>"; }).join("") + "</div></div>" : "";
+    var way = wayUrl(ev) ? '<a class="evp-btn evp-btn-line" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "";
+    var tk = ticket ? ticket.replace('class="go dark"', 'class="evp-btn evp-off"').replace('class="go"', 'class="evp-btn"') : "";
     detail.innerHTML =
-      '<div class="ev-main' + (showJoin ? " has-join" : "") + '"><figure class="ev-flyer' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" data-zoom ') : media(ev, true)) + "</figure>" +
-      (wayUrl(ev) ? '<a class="ev-way" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "") +
-      (ev.description && !showJoin ? '<div class="ev-about">' + h(ev.descTitle || "About this event") + '<div class="ev-desc">' + ev.description.split(/\n\s*\n/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div></div>" : "") +
+      '<div class="evp-top"><figure class="evp-poster' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(t("Enlarge photo")) + '" data-zoom ') : media(ev, true)) + "</figure>" +
+      '<div class="evp-info"><ul class="evp-facts">' + facts.join("") + "</ul>" + aboutHtml +
       (ev.program && ev.program.length ? h("Programme") + '<ol class="program">' + ev.program.map(function (x) { return "<li>" + (x.time ? "<b>" + esc(x.time) + "</b> " : "") + "<span>" + esc(x.title || "") + "</span></li>"; }).join("") + "</ol>" : "") +
       (ev.lineup && ev.lineup.length ? h("Artists & participants") + '<ul class="ev-lineup">' + ev.lineup.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
       (ev.practical && ev.practical.length ? h("Practical information") + '<ul class="practical">' + [].concat(ev.practical).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
+      ((tk || way) ? '<div class="evp-actions">' + tk + way + "</div>" : "") + "</div></div>" +
       (showJoin ? joinBlock() : "") +
-      (ev.gallery && ev.gallery.length ? '<div class="ev-gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy" tabindex="0" role="button" aria-haspopup="dialog" data-zoom>'; }).join("") + "</div>" : "") + "</div>";
+      (ev.gallery && ev.gallery.length ? '<div class="ev-gallery">' + ev.gallery.map(function (g) { return '<img src="' + esc(g) + '" alt="' + esc(ev.title) + '" loading="lazy" tabindex="0" role="button" aria-haspopup="dialog" data-zoom>'; }).join("") + "</div>" : "");
   }
   if (detail) {
     detail.addEventListener("click", function (e) {
