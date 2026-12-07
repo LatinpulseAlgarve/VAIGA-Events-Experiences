@@ -1357,3 +1357,6 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 }
 /* v184 Music Arena: tweede groene streep (naast "The experience") weg; label op telefoon in het midden */
 @media(max-width:600px){.ma-label:not(#x){justify-content:center;text-align:center}}
+
+/* v185 partners: stand-blok (dame met de stand) krijgt zandkleur, zodat sponsor en stand niet dezelfde kleur hebben */
+.view[data-view="partners"] section.way-a:not(#x){background:var(--sandc);--sand:var(--sandc);--paper:#EAE0CC;--paper-2:var(--sandc)}
