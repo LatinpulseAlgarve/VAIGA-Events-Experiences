@@ -31,15 +31,18 @@ window.VAIGA_EVENTS = [
     venue: "Muralhas de Faro", city: "Faro", country: "Portugal", hideRoute: true,
     image: "assets/img/events/latinova-poster-v2-1080.jpg", imageSmall: "assets/img/events/latinova-poster-v2-320.jpg", flyer: true,
     descTitle: "What is LATINOVA?",
-    description: `Where Latin culture meets music, people & opportunity.
+    description: `A little Latin spirit. A lot of music, culture and good company.
 
-LATINOVA is more than a party. It is an event in the heart of Faro that celebrates Latin culture, music, creativity and entrepreneurship, and brings people together around it.
+LATINOVA is a celebration of Latin culture, right in the heart of Faro. A place to enjoy great music, discover new flavours, feel the rhythm, meet interesting people and simply have a good time.
 
-What you can expect: live music and dance, authentic Latin flavours, art and lifestyle, and inspiring encounters with people from different cultures.
+Expect live music, dance, authentic Latin food, art, lifestyle and plenty of opportunities to connect. Whether you come for the music, the atmosphere, the food or just to see what's happening, there's something to enjoy.
 
-LATINOVA is also a meeting place for makers. Musicians, DJs, performers, food concepts, independent businesses and creative entrepreneurs get a stage, so talent gets discovered and new collaborations can grow.
+But LATINOVA is also about the people who make things happen. Musicians, DJs, performers, food creators, independent businesses and creative entrepreneurs all get the chance to show what they do, share their passion and meet new audiences.
 
-Everyone is welcome, whether you dance every week or have never danced before. Are you part of the Latin scene, or want to take part? Scroll down and tell us how you would like to join.`,
+And the best part? You don't need to know how to dance, speak Spanish or be part of the Latin scene. Just come as you are. Bring your curiosity, your friends and your good mood. Everyone is welcome.
+
+Feel the rhythm? Have something to share? Want to be part of LATINOVA?
+We'd love to hear from you. Scroll down and tell us how you'd like to join!`,
     status: "provisional", join: true }
 ];
 
