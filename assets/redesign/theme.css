@@ -1307,3 +1307,5 @@ body .a-go .shout::after{content:"→";display:inline-flex;align-items:center;ju
 body .a-go .shout:hover,body .a-go .shout:focus-visible{background:#0F2E3C;transform:translateY(-2px)}
 body .a-go .shout:hover::after,body .a-go .shout:focus-visible::after{transform:translateX(6px)}
 body .a-go .shout:focus-visible{outline:3px solid #F3EBDD;outline-offset:3px}
+/* v178 About: "So, are you coming?" als grote kop */
+body main .a-go p.e{font-family:"Fraunces",Georgia,serif!important;font-weight:600!important;font-size:clamp(2.1rem,5.2vw,4.4rem)!important;line-height:1.12!important;color:#29251F!important;margin:0}
