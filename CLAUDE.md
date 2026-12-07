@@ -10,6 +10,7 @@
 ## WERKPLEKKEN EN MELDEN (besluit gebruiker 2026-12-07)
 - De gebruiker werkt vanaf telefoon en twee laptops. Geen mappen op een telefoon of één apparaat: alles staat in deze GitHub-repo (enige bron; CLAUDE.md = gedeelde afspraken) en de live site; elke werkplek haalt de repo op. Niets met geheimen of persoonsgegevens in de repo.
 - Stuur een push-melding (PushNotification, één korte regel) elke keer dat een opdracht klaar is.
+- PushNotification is een uitgestelde tool: laad hem aan het begin van elke sessie met ToolSearch `select:PushNotification`, zodat hij altijd beschikbaar is (besluit gebruiker 2026-12-07).
 
 ## FLYER EN ROUTE BIJ ELK EVENT (besluit gebruiker 2026-12-06, geldt voor elk nieuw event)
 - TIJDELIJK UIT (besluit gebruiker 2026-12-06): de knop "Show me the way" staat voor ALLE events uit (`SHOW_ROUTE = false` in `assets/editorial/page-events.js`), omdat de events nu nog vulling met posters en voorgestelde data zijn. Zodra alles helder is en de posters online staan krijgen alle events de knop weer: zet `SHOW_ROUTE = true` (en haal `hideRoute` weg in events.js).
