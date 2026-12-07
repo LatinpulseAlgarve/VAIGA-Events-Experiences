@@ -1275,3 +1275,9 @@ section.m-for:not(#x) .mf-sw{display:none}
 .ev-about-in .ev-desc{max-width:none;font-size:1.1rem;color:#29251F}
 .ev-about-in .ev-desc p{margin:0 0 .8em;line-height:1.6}
 .ev-about-in .ev-desc p:first-child{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.3rem;color:#173F50}
+/* v169 hele site volgens BRAND.md: rustige hoeken, geen schaduw */
+.ev-join-list li:not(#x):not(#y):not(#z){border-radius:6px;box-shadow:none}
+.ev-join-list li:not(#x):not(#y):not(#z) a.go{border-radius:6px}
+.vc-feat .ico{border-radius:6px}
+.vc-feat:not(#x),.vc-feat .ico:not(#x){border-radius:6px;box-shadow:none}
+:root{--sand:#D5DFD0;--sand2:#EFE6D4;--panel:#D5DFD0}
