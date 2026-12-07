@@ -1300,8 +1300,3 @@ body .hero3 .go.ghost{background:transparent;box-shadow:inset 0 0 0 1px #F3EBDD}
 body .hero3 .go.ghost span{color:#F3EBDD!important}
 }
 @media(min-width:960px){body .hero3 .in>div{max-width:38em}body .hero3 .cta .go span{white-space:nowrap}}
-
-/* v174 pijltje rechts bij menu-items */
-.menu .menu-body ol a{display:flex;align-items:center;justify-content:flex-start;gap:.5em}
-.menu .menu-body ol a::after{content:"→";flex:none;color:#A9D17C;font-size:.8em;transition:transform .25s ease}
-.menu .menu-body ol a:hover::after,.menu .menu-body ol a:focus-visible::after{transform:translateX(8px)}
