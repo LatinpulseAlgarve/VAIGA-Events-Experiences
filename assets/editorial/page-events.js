@@ -430,7 +430,7 @@
       paras.map(function (x, i) { return i === 0 && showJoin ? '<p class="evp-lead">' + esc(t(x)) + "</p>" : "<p>" + esc(t(x)) + "</p>"; }).join("") + "</div></div>" : "";
     var way = wayUrl(ev) ? '<a class="evp-btn evp-btn-line" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "";
     var tk = ticket ? ticket.replace('class="go dark"', 'class="evp-btn evp-off"').replace('class="go"', 'class="evp-btn"') : "";
-    if (ev.layout === "latinova") { detail.innerHTML = latinovaHtml(d, showJoin); return; }
+    if (ev.layout === "latinova") { detail.innerHTML = window.VAIGA_LATINOVA ? window.VAIGA_LATINOVA.render({ esc: esc, t: t, fmt: fmt, ev: ev, d: d, showJoin: showJoin, preview: preview, lang: lang }) : latinovaHtml(d, showJoin); return; }
     detail.innerHTML =
       '<div class="evp-top' + (ev.hidePoster ? " evp-nopost" : "") + '">' + (ev.hidePoster ? "" : '<figure class="evp-poster' + (ev.flyer ? " flyer" : "") + '">' + (ev.image ? media(ev, true).replace("<img ", '<img tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(t("Enlarge photo")) + '" data-zoom ') : media(ev, true)) + "</figure>") +
       '<div class="evp-info"><ul class="evp-facts">' + facts.join("") + "</ul>" + aboutHtml +
