@@ -1112,16 +1112,12 @@ section.together:not(#x) .tg-iw{width:100%!important}
 .cal .alerts-cb{justify-content:center;color:#173F50}
 .cal .alerts-st{min-height:0;color:#173F50}
 .cal .alerts-ts:empty{display:none}
-.cal .go{justify-self:center!important;display:inline-flex;align-items:center;gap:12px;margin-top:2px!important;padding:.55em 1.6em;border-radius:999px;background:#5F9A2E;color:#fff;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.2rem,2.2vw,1.7rem);cursor:pointer;border:0}
-.cal .go:hover{background:#4D7C22}
-.cal .go svg{width:1.2em;height:1.2em;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.cal .go{justify-self:center!important;margin-top:2px!important}
 .cal .cal-small{margin:0;font-size:.9rem;color:#173F50;opacity:.85}
 @media(max-width:640px){.k-head form.alerts.cal{grid-template-columns:auto minmax(0,1fr)!important}.cal .cal-fl{display:none}.cal .cal-tl{width:36px}.cal .cal-title{flex-wrap:wrap;justify-content:center}}
 .k-head .alerts.cal .cal-title,.k-head .alerts.cal .cal-title span{color:#F3EBDD!important}
 .k-head .alerts.cal .cal-fl{object-position:72% top}
 .k-head .alerts.cal :is(p,.lead,.cal-small,.cal-dont,.cal-intro){text-align:center!important}
-.k-head .alerts.cal .go{border-radius:999px!important;color:#fff!important;background:#5F9A2E!important}
-.k-head .alerts.cal .go:hover{background:#4D7C22!important}
 .k-head .alerts.cal .cal-title{margin-inline:auto}
 
 /* Music Arena: blok "How to book" (voorbeeld gebruiker 2026-12-07) */
