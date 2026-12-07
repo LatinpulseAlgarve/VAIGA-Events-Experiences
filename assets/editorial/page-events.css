@@ -187,3 +187,7 @@
 .evp-banner img{display:block;width:100%;height:auto;}
 
 .evp-top.evp-nopost{grid-template-columns:minmax(0,1fr)!important}
+
+/* Voorbehoud-melding bovenaan (2026-12-07) en eventpagina zonder poster naast de feiten */
+.evp-notice{margin:0;padding:14px clamp(20px,4vw,60px);background:#D5DFD0;color:#29251F;font-size:1.05rem;line-height:1.45;border-bottom:1px solid rgba(23,63,80,.28)}
+.evp-notice b{color:#8F4128;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;margin-right:.6em}
