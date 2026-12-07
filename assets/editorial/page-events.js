@@ -317,62 +317,50 @@
 
   /* LATINOVA event page (ev.layout === "latinova"), built after the approved example: hero with artwork, facts row,
      intro, Discover, Make LATINOVA happen (5 columns), blue closing band. Artwork in assets/img/latinova/. */
-  var LV = {
-    cal: '<rect x="7" y="12" width="50" height="46" rx="7"/><path d="M20 6v12M44 6v12M7 26h50"/><circle cx="20" cy="38" r="2.3"/><circle cx="32" cy="38" r="2.3"/><circle cx="44" cy="38" r="2.3"/><circle cx="20" cy="48" r="2.3"/><circle cx="32" cy="48" r="2.3"/>',
-    pin: '<path d="M32 58C20 44 14 35 14 26a18 18 0 0 1 36 0c0 9-6 18-18 32z"/><circle cx="32" cy="26" r="6.5"/>',
-    note: '<path d="M25 11 51 7v31.5a8.5 7 0 1 1-5-6.4V18.6L30 21.4V45a8.5 7 0 1 1-5-6.4z"/>',
-    info: '<circle cx="32" cy="32" r="24"/><path d="M32 29v15M32 20v.5"/>',
-    mail: '<rect x="6" y="14" width="52" height="36" rx="5"/><path d="M8 18l24 18 24-18"/>'
-  };
-  function lvIcon(k, cls) { return '<svg class="' + (cls || "lx-fic") + '" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' + LV[k] + "</svg>"; }
   function lxImg(n, cls, alt, w, h) { return '<img class="' + cls + '" src="assets/img/latinova/' + n + '" alt="' + esc(alt || "") + '"' + (alt ? "" : ' aria-hidden="true"') + (w ? ' width="' + w + '" height="' + h + '"' : "") + ' decoding="async">'; }
+  var LX_BRUSH = '<svg class="lx-brush" viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 40C60 14 150 22 230 12S370 10 412 30L402 62L414 98C350 128 270 118 200 130S70 138 10 118L22 80Z" fill="#F2C230" opacity=".9"/></svg>';
+  var LX_LINE = '<svg class="lx-uline" viewBox="0 0 200 12" aria-hidden="true" focusable="false"><path d="M3 8C50 2 120 2 197 6" fill="none" stroke="#6FB02C" stroke-width="5" stroke-linecap="round"/></svg>';
   function latinovaHtml(d, showJoin) {
-    var dateTxt = d ? fmt(d, { day: "numeric", month: "long", year: "numeric" }).toUpperCase() : "";
+    var dateTxt = d ? fmt(d, { day: "numeric", month: "long", year: "numeric" }) : "";
     var loc = [ev.venue, [ev.city, ev.country].filter(Boolean).join(", ")].filter(Boolean);
     var prov = ev.status === "provisional" ? "<small>" + esc(t("(date provisional)")) + "</small>" : "";
-    var hero = '<section class="lx-hero">' + lxImg("deco-left.jpg", "lx-d lx-flowers") + lxImg("deco-right.jpg", "lx-d lx-faro") +
-      '<svg class="lx-sw lx-swl" viewBox="0 0 700 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 92C160 30 360 18 520 70C380 48 170 62 0 120Z" fill="#6FB02C"/></svg>' +
-      '<svg class="lx-sw lx-swr" viewBox="0 0 700 150" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 142C190 84 430 38 700 38L700 58C440 60 210 104 0 142Z" fill="#7CB82F"/><path d="M90 150C250 112 470 80 700 86L700 100C480 100 290 130 90 150Z" fill="#1C4F94"/></svg>' +
-      '<div class="lx-center">' + lxImg("logo.jpg", "lx-logo", "LATINOVA – Ritmos do Mundo", 880, 408) +
-      '<p class="lx-date"><svg viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M6 15C60 4 130 12 200 6S340 3 394 11L388 31L397 53C330 67 250 58 182 65S58 67 4 59L13 37Z" fill="#14447C"/></svg><span>' + esc(dateTxt) + "</span></p>" +
-      '<p class="lx-loc"><i></i><b>' + esc(loc[0] || "") + "</b>" + (loc[1] ? " · " + esc(loc[1]) : "") + "<i></i></p>" +
-      '<p class="lx-tag">' + esc(t("A celebration of Latin culture, music, food and people.")) + "</p>" +
-      (showJoin ? '<a class="lx-cta" href="#lx-join">' + esc(t("Be part of LATINOVA")) + " <span aria-hidden=\"true\">→</span></a>" : "") + "</div></section>";
-    var fact = function (ic, k, v) { return "<li>" + lvIcon(ic) + '<span class="lx-fl">' + esc(t(k)) + '</span><span class="lx-fv">' + v + "</span></li>"; };
+    var alt = "LATINOVA – Ritmos do Mundo · " + dateTxt + " · " + loc.join(" · ");
+    var hero = '<section class="lx-hero"><img class="lx-header" src="assets/img/latinova/header-1920.webp" width="1920" height="600" alt="' + esc(alt) + '" fetchpriority="high"></section><div class="lx-tiles" aria-hidden="true"></div>';
+    var fact = function (k, v) { return '<li><span class="lx-fl">' + esc(t(k)) + '</span><span class="lx-fv">' + v + "</span></li>"; };
     var facts = '<section class="lx-facts-wrap"><ul class="lx-facts">' +
-      fact("cal", "Date", "<b>" + esc(d ? fmt(d, { day: "numeric", month: "long", year: "numeric" }) : "") + "</b>" + prov) +
-      fact("pin", "Location", "<b>" + esc(loc[0] || "") + "</b>" + (loc[1] ? "<small>" + esc(loc[1]) + "</small>" : "")) +
-      fact("note", "Experience", "<b>" + esc(t("Music · Food · Culture · Market")) + "</b>") +
-      fact("info", "Practical information", "<b>" + esc(t("To be announced")) + "</b>") + "</ul></section>";
-    var intro = '<section class="lx-intro">' + lxImg("olive.jpg", "lx-d lx-olive") + '<div class="lx-intro-in"><div class="lx-intro-l"><h2>' + esc(t("A meeting place for music, culture and good company.")) +
-      '</h2><svg class="lx-uline" viewBox="0 0 200 12" aria-hidden="true" focusable="false"><path d="M3 8C50 2 120 2 197 6" fill="none" stroke="#6FB02C" stroke-width="5" stroke-linecap="round"/></svg></div><div class="lx-intro-r"><p>' +
+      fact("Date", "<b>" + esc(dateTxt) + "</b>" + prov) +
+      fact("Location", "<b>" + esc(loc[0] || "") + "</b>" + (loc[1] ? "<small>" + esc(loc[1]) + "</small>" : "")) +
+      fact("Experience", "<b>" + esc(t("Music · Food · Culture · Market")) + "</b>") +
+      fact("Practical information", "<b>" + esc(t("To be announced")) + "</b>") + "</ul>" +
+      (showJoin ? '<a class="lx-cta" href="#lx-join">' + esc(t("Be part of LATINOVA")) + ' <span aria-hidden="true">→</span></a>' : "") + "</section>";
+    var intro = '<section class="lx-intro"><div class="lx-intro-in"><div class="lx-intro-l"><h2 class="lx-what">' + LX_BRUSH + "<span>" + esc(t("What is LATINOVA?")) + '</span></h2></div><div class="lx-intro-r"><p class="lx-lead">' +
+      esc(t("A meeting place for music, culture and good company.")) + "</p><p>" +
       esc(t("LATINOVA brings together the flavours, rhythms and creativity of Latin culture in the historic heart of Faro.")) + "</p><p>" +
-      esc(t("Expect live music, great food, cultural products, inspiring encounters and a warm, open atmosphere.")) + "</p><p>" +
+      esc(t("Expect live music, great food, cultural products, inspiring encounters and a warm, open atmosphere.")) + '</p><p class="lx-welcome">' +
       esc(t("Everyone is welcome – with or without Latin experience.")) + "</p></div></div></section>";
-    var disc = [["ic-music.jpg", "Live Music", "From warm Latin rhythms to contemporary sounds. A diverse programme for a wide audience."],
-      ["ic-food.jpg", "Latin Flavours", "Authentic dishes, fresh ingredients and culinary creations from Latin America and the Mediterranean."],
-      ["ic-market.jpg", "Culture Market", "Handmade products, crafts, local brands and creative entrepreneurs with a Latin touch."],
-      ["ic-sparkle.jpg", "Experiences & More", "Discover, participate and be surprised by cultural activities, workshops and other special experiences."]];
-    var discover = '<section class="lx-sec lx-discover">' + lxImg("tile-mid.jpg", "lx-d lx-tile") + '<h2 class="lx-h2"><span>' + esc(t("Discover LATINOVA")) + '</span></h2><ul class="lx-cols lx-c4">' +
-      disc.map(function (x) { return "<li>" + lxImg(x[0], "lx-ico") + "<h3>" + esc(t(x[1])) + '</h3><i class="lx-yl"></i><p>' + esc(t(x[2])) + "</p></li>"; }).join("") + "</ul>" + lxImg("arc.jpg", "lx-d lx-arc") + "</section>";
+    var disc = [["Live Music", "From warm Latin rhythms to contemporary sounds. A diverse programme for a wide audience.", "#14447C"],
+      ["Latin Flavours", "Authentic dishes, fresh ingredients and culinary creations from Latin America and the Mediterranean.", "#B8502E"],
+      ["Culture Market", "Handmade products, crafts, local brands and creative entrepreneurs with a Latin touch.", "#1B9AAA"],
+      ["Experiences & More", "Discover, participate and be surprised by cultural activities, workshops and other special experiences.", "#6FB02C"]];
+    var discover = '<section class="lx-sec lx-discover"><h2 class="lx-h2"><span>' + esc(t("Discover LATINOVA")) + '</span></h2><ul class="lx-cols">' +
+      disc.map(function (x, i) { return '<li style="--c:' + x[2] + '"><span class="lx-num" aria-hidden="true">0' + (i + 1) + "</span><h3>" + esc(t(x[0])) + "</h3><p>" + esc(t(x[1])) + "</p></li>"; }).join("") + "</ul></section>";
     return '<div class="lx">' + hero + facts + intro + discover + (showJoin ? lxJoin() : "") + lxClose() + "</div>";
   }
   function lxJoin() {
     var q = preview ? "&preview=1" : "";
-    var cols = [["ic-mic.jpg", "Musicians & DJs", "Bring your music to the LATINOVA stage.", "Express interest", "lat_musician"],
-      ["ic-cloche.jpg", "Food & Drinks", "Join with your restaurant, food truck or culinary concept.", "Join as a vendor", "lat_food"],
-      ["ic-shop.jpg", "Market & Products", "Show and sell your unique creations.", "Join as an exhibitor", "lat_market"],
-      ["ic-hands.jpg", "Sponsors & Partners", "Support LATINOVA and be part of an international cultural initiative.", "Explore partnership", "lat_sponsor"],
-      ["ic-people.jpg", "Volunteers & Ideas", "Be part of the team or share your creative idea with us.", "Get involved", "lat_volunteer"]];
-    return '<section class="lx-sec lx-join" id="lx-join"><h2 class="lx-h2"><span>' + esc(t("Make LATINOVA happen")) + '</span></h2><p class="lx-sub">' + esc(t("There are many ways to contribute, participate and grow together.")) + '</p><ul class="lx-cols lx-c5">' +
-      cols.map(function (x) { return "<li>" + lxImg(x[0], "lx-ico lx-ico-s") + "<h3>" + esc(t(x[1])) + "</h3><p>" + esc(t(x[2])) + '</p><a class="lx-btn" href="contact.html?topic=' + x[4] + q + '">' + esc(t(x[3])) + " <span aria-hidden=\"true\">→</span></a></li>"; }).join("") + "</ul></section>";
+    var rows = [["Musicians & DJs", "Bring your music to the LATINOVA stage.", "Express interest", "lat_musician", "#14447C"],
+      ["Food & Drinks", "Join with your restaurant, food truck or culinary concept.", "Join as a vendor", "lat_food", "#B8502E"],
+      ["Market & Products", "Show and sell your unique creations.", "Join as an exhibitor", "lat_market", "#1B9AAA"],
+      ["Sponsors & Partners", "Support LATINOVA and be part of an international cultural initiative.", "Explore partnership", "lat_sponsor", "#F2C230"],
+      ["Volunteers & Ideas", "Be part of the team or share your creative idea with us.", "Get involved", "lat_volunteer", "#6FB02C"]];
+    return '<section class="lx-join" id="lx-join"><div class="lx-join-in"><h2 class="lx-h2 lx-h2c"><span>' + esc(t("Make LATINOVA happen")) + '</span></h2><p class="lx-sub">' + esc(t("There are many ways to contribute, participate and grow together.")) + '</p><ul class="lx-rows">' +
+      rows.map(function (x) { return '<li style="--c:' + x[4] + '"><h3>' + esc(t(x[0])) + "</h3><p>" + esc(t(x[1])) + '</p><a class="lx-btn" href="contact.html?topic=' + x[3] + q + '">' + esc(t(x[2])) + ' <span aria-hidden="true">→</span></a></li>'; }).join("") + "</ul></div></section>";
   }
   function lxClose() {
-    return '<section class="lx-foot"><svg class="lx-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30C220 78 520 4 780 26S1190 60 1440 8L1440 70L0 70Z" fill="#14447C"/><path d="M0 30C220 78 520 4 780 26S1190 60 1440 8" fill="none" stroke="#7CB82F" stroke-width="8" stroke-linecap="round"/></svg>' +
-      '<div class="lx-foot-in">' + lxImg("leaf-foot.png", "lx-leaf") + lxImg("tile-foot.png", "lx-tilef") +
-      '<div class="lx-fl1"><img src="assets/img/logo-brand-reversed.svg" alt="VAIGA" width="170" height="45"><span>Events, Experiences &amp; Discovery</span></div><i class="lx-vl"></i>' +
-      '<div class="lx-fl2"><p class="lx-q">' + esc(t("Events where everyone is welcome.")) + '</p><svg class="lx-uline lx-uline-w" viewBox="0 0 200 12" aria-hidden="true" focusable="false"><path d="M3 8C50 2 120 2 197 6" fill="none" stroke="#7CB82F" stroke-width="5" stroke-linecap="round"/></svg><p class="lx-q2">VAIGA! Let’s go, let’s celebrate.</p></div><i class="lx-vl"></i>' +
-      '<a class="lx-mail" href="mailto:info@vaiga.eu">' + lvIcon("mail", "lx-mi") + "info@vaiga.eu</a></div></section>";
+    return '<section class="lx-foot"><div class="lx-tiles lx-tiles-w" aria-hidden="true"></div><div class="lx-foot-in">' +
+      '<div class="lx-fl1"><img src="assets/img/logo-brand-reversed.svg" alt="VAIGA" width="170" height="45"><span>Events, Experiences &amp; Discovery</span></div>' +
+      '<div class="lx-fl2"><p class="lx-q">' + esc(t("Events where everyone is welcome.")) + '</p><p class="lx-q2">VAIGA! Let’s go, let’s celebrate.</p></div>' +
+      '<a class="lx-mail" href="mailto:info@vaiga.eu">info@vaiga.eu</a></div></section>';
   }
 
   function drawDetail() {
