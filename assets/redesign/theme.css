@@ -1302,3 +1302,4 @@ body .hero3 .go.ghost span{color:#F3EBDD!important}
 /* v172 pijltje op de hero-knoppen */
 body .hero3 .cta .go span::after{content:"→";display:inline-block;margin-left:.6em;transition:transform .25s ease}
 body .hero3 .cta .go:hover span::after,body .hero3 .cta .go:focus-visible span::after{transform:translateX(5px)}
+@media(min-width:960px){body .hero3 .in>div{max-width:38em}body .hero3 .cta .go span{white-space:nowrap}}
