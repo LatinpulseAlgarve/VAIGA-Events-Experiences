@@ -107,3 +107,5 @@
 - VERFIJNING 2026-12-06 (besluit gebruiker, akkoord): lopende tekst in Lato 400 (zelf gehost, `assets/redesign/fonts/lato-*.woff2`, OFL), 18,4 px, regelafstand 1,6, kleur #2E2D2B; koppen blijven Fraunces. Header: logo + slogan als één geheel (twee regels, 15 px, dunne terracotta lijn). Home-intro: "Good moments happen when people come together." + alinea + "Everyone is welcome." (`v3Lead`, `v5L2`, `v5L3`; gewijzigd 2026-12-07). theme.css `?v=` nu 66, copy.js `?v=20261207u`.
 
 - Kop slotblok voorpagina (besluit gebruiker 2026-12-06): "Create the unexpected." is vervangen door "Have an idea? Let's make it happen." (`cr2` in copy.js; PT/ES/NL door Claude geschreven, nog te laten nalezen). copy.js `?v=20261207zzzzb`.
+
+- Music Arena eerste blok (besluit gebruiker 2026-12-07, voorbeeldafbeelding): `music-arena.html` begint na de testbalk met één blok `.ma-hero` (Music/Arena met groene krul, slogan, "The experience" `mhL`, kop `mhH`, tekst `mhP1`/`mhP2`, foto guests-lounge rechts; CSS v160 onderaan theme.css). Het oude `.m-head`/`.m-what` blok is vervangen. PT/ES/NL door Claude geschreven, nog te laten nalezen. theme.css `?v=` nu 160, copy.js `?v=20261207zzzzga`.
