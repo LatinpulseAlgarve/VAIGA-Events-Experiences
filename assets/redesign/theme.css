@@ -1269,6 +1269,12 @@ section.m-for:not(#x) .mf-sw{display:none}
 .rf-pic{background-color:#173F50}
 .rf-pic img{display:block;width:100%;height:100%;object-fit:cover}
 
+/* v169: explanation "What is LATINOVA?" above the join block on the event page */
+.ev-about-in{display:grid;gap:10px;margin-bottom:26px;max-width:62ch}
+.ev-about-in .ev-h{margin:0;text-transform:none;color:#173F50}
+.ev-about-in .ev-desc{max-width:none;font-size:1.1rem;color:#29251F}
+.ev-about-in .ev-desc p{margin:0 0 .8em;line-height:1.6}
+.ev-about-in .ev-desc p:first-child{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.3rem;color:#173F50}
 /* v169 hele site volgens BRAND.md: rustige hoeken, geen schaduw */
 .ev-join-list li:not(#x):not(#y):not(#z){border-radius:6px;box-shadow:none}
 .ev-join-list li:not(#x):not(#y):not(#z) a.go{border-radius:6px}
