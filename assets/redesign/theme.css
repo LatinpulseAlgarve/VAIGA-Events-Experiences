@@ -1253,6 +1253,6 @@ section.m-play:not(#x) .mp-grid li,section.m-for:not(#x) .mf-grid li{border-radi
 .mb-go:not(#x):hover{background:#173F50;border-color:#173F50;transform:none}
 /* v166 voorpagina: dezelfde rustige vormen (geen pillen, geen schaduw, geen verloop, kaarten 6px) */
 section.together:not(#x) .tg-grid li{border-radius:6px}
-a.tg-btn:not(#x){border-radius:6px}
-a.explore:not(#x){border-radius:6px;box-shadow:none}
+main section.together:not(#x) a.tg-btn{border-radius:6px}
+main .next a.explore:not(#x){border-radius:6px;box-shadow:none}
 section.journal.pad:not(#x){background:#D5DFD0}
