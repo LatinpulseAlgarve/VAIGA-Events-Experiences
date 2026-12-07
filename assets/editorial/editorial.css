@@ -767,3 +767,10 @@ main figure::after,.c-photo::after{content:"";position:absolute;inset:0;pointer-
 .p-hero .p-more .you img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .p-hero .p-more .bar{margin-inline:0;width:100%}
 .p-hero .p-more .small-link{justify-self:start}
+
+/* discovery: Latinova-poster bij Muralhas de Faro */
+.entry .cta{display:grid;gap:22px;align-content:start;justify-items:start}
+.entry .latposter{display:block;width:min(100%,380px);line-height:0}
+.entry .latposter img{width:100%;height:auto;display:block}
+@media(max-width:599px){.entry .cta{justify-items:center}.entry .latposter{margin:0 auto}}
+@media(min-width:900px){section.journal:not(#x) .entry .spread.withposter{grid-template-columns:minmax(0,1fr) minmax(0,380px);align-items:start}section.journal:not(#x) .entry .spread.withposter .cta{justify-items:start}}
