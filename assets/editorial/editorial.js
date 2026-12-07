@@ -304,7 +304,7 @@
   add("rf-logo");
   var dt = add("rf-date"); dt.appendChild(document.createElement("b")).textContent = d.getDate(); dt.appendChild(document.createElement("em")).textContent = d.toLocaleDateString(loc, { month: "long", year: "numeric" });
   add("rf-day", d.toLocaleDateString(loc, { weekday: "long" })); add("rf-title", "Festa Retro");
-  add("rf-pic").style.backgroundImage = "url(" + img.getAttribute("src") + ")";
+  var pic = add("rf-pic"); pic.style.backgroundImage = "url(" + img.getAttribute("src") + ")"; var pi = document.createElement("img"); pi.src = img.getAttribute("src"); pi.alt = ""; pi.decoding = "async"; pic.appendChild(pi);
   add("rf-green", "80\u2019s & 90\u2019s"); add("rf-tag", T.vi[lg] + " \u00b7 " + T.da[lg] + " \u00b7 " + T.jo[lg]);
   var pl = add("rf-place"); pl.appendChild(document.createElement("b")).textContent = T.lo[lg];
   add("rf-foot", "LET\u2019S GO. LET\u2019S CELEBRATE."); add("rf-url", "VAIGA.EU");

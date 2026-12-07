@@ -78,7 +78,7 @@
     var d = parseDate(e.date), v = [e.venue, e.city].filter(Boolean);
     return '<span class="rf" role="img" aria-label="' + esc(e.title + ", " + longDate(d)) + '"><span class="rf-logo"></span>' +
       '<span class="rf-date"><b>' + d.getDate() + "</b><em>" + esc(fmt(d, { month: "long", year: "numeric" })) + '</em></span><span class="rf-day">' + esc(fmt(d, { weekday: "long" })) + "</span>" +
-      '<span class="rf-title">Festa Retro</span><span class="rf-pic" style="background-image:url(' + esc(e.image) + ')"></span>' +
+      '<span class="rf-title">Festa Retro</span><span class="rf-pic" style="background-image:url(' + esc(e.image) + ')"><img src="' + esc(e.image) + '" alt="" decoding="async"></span>' +
       '<span class="rf-green">80\u2019s &amp; 90\u2019s</span><span class="rf-tag">' + esc(t("Vinyl")) + " \u00b7 " + esc(t("Dance")) + " \u00b7 " + esc(t("Joy")) + "</span>" +
       '<span class="rf-place"><b>' + esc(v[0] || t("Location to be announced")) + "</b>" + (v[1] ? "<i>" + esc(v.slice(1).join(" \u00b7 ")) + "</i>" : "") + "</span>" +
       '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
@@ -90,7 +90,7 @@
     var size = Math.max(7, Math.min(16.6, 118 / Math.max(name.length, 1)));
     return '<span class="rf" role="img" aria-label="' + esc(e.title + ", " + longDate(d)) + '"><span class="rf-logo"></span>' +
       '<span class="rf-date"><b>' + d.getDate() + "</b><em>" + esc(fmt(d, { month: "long", year: "numeric" })) + '</em></span><span class="rf-day">' + esc(fmt(d, { weekday: "long" })) + "</span>" +
-      '<span class="rf-title" style="font-size:' + size.toFixed(1) + 'cqw">' + esc(name) + '</span><span class="rf-pic" style="background-image:url(' + esc(e.image) + ')"></span>' +
+      '<span class="rf-title" style="font-size:' + size.toFixed(1) + 'cqw">' + esc(name) + '</span><span class="rf-pic" style="background-image:url(' + esc(e.image) + ')"><img src="' + esc(e.image) + '" alt="" decoding="async"></span>' +
       '<span class="rf-green" style="' + (sub.length > 12 ? "font-size:5.6cqw;padding-top:5cqw" : "font-size:7.4cqw") + '">' + esc(sub) + "</span>" +
       '<span class="rf-place"><b>' + esc(v[0] || t("Location to be announced")) + "</b>" + (v[1] ? "<i>" + esc(v.slice(1).join(" \u00b7 ")) + "</i>" : "") + "</span>" +
       '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
