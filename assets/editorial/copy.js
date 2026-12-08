@@ -17,7 +17,6 @@ const T = {
   jH2: ["Discovered, explored and imagined.", "Descoberto, explorado e imaginado.", "Descubierto, explorado e imaginado.", "Ontdekt, verkend en verbeeld."],
   fAll: ["Everything", "Tudo", "Todo", "Alles"], found: ["Discovered", "Descoberto", "Descubierto", "Ontdekt"], exploring: ["Exploring", "A explorar", "Explorando", "Verkennen"], imagined: ["Imagined", "Imaginado", "Imaginado", "Verbeeld"],
   legend: ["Discovered: something we have experienced or visited. Exploring: something we are looking into now. Imagined: an idea we would love to develop. Imagined entries are ideas, not planned events.", "Descoberto: algo que vivemos ou visitámos. A explorar: algo que estamos a estudar agora. Imaginado: uma ideia que gostaríamos de desenvolver. As entradas imaginadas são ideias, não eventos planeados.", "Descubierto: algo que hemos vivido o visitado. Explorando: algo que estamos estudiando ahora. Imaginado: una idea que nos encantaría desarrollar. Las entradas imaginadas son ideas, no eventos previstos.", "Ontdekt: iets wat we hebben meegemaakt of bezocht. Verkennen: iets wat we nu onderzoeken. Verbeeld: een idee dat we graag willen uitwerken. Verbeelde onderwerpen zijn ideeën, geen geplande evenementen."],
-  jLat: ["More about VAIGA Latinova", "Mais sobre a VAIGA Latinova", "Más sobre VAIGA Latinova", "Meer over VAIGA Latinova"],
   q1: ["Why it pulls us", "Porque nos atrai", "Por qué nos atrae", "Waarom het trekt"], q2: ["Its story", "A sua história", "Su historia", "Het verhaal"], q3: ["What could happen", "O que pode acontecer", "Qué podría pasar", "Wat er kan gebeuren"],
   unshot: ["Not yet photographed", "Ainda por fotografar", "Aún sin fotografiar", "Nog niet gefotografeerd"],
   tip: ["Know a place, a person or an idea we should look at? Tell us.", "Conheces um lugar, uma pessoa ou uma ideia que devíamos ver? Conta-nos.", "¿Conoces un lugar, una persona o una idea que deberíamos mirar? Cuéntanos.", "Ken je een plek, een persoon of een idee waar we naar moeten kijken? Laat het ons weten."],
@@ -57,9 +56,6 @@ const SAY = [
 
 /* Discovery journal. Only owner-confirmed facts; everything else is clearly an idea or an open question. */
 const JOURNAL = [
-  { s: "found", n: ["Muralhas de Faro"], a: [
-    ["The city walls of Faro, the planned setting for VAIGA Latinova.", "As muralhas de Faro, o cenário previsto para a VAIGA Latinova.", "Las murallas de Faro, el escenario previsto para VAIGA Latinova.", "De stadsmuren van Faro, de geplande locatie voor VAIGA Latinova."],
-    ["A historic wall is an unusual place for a Latin music event. The date, 25 April 2027, is provisional.", "Uma muralha histórica é um lugar pouco comum para um evento de música latina. A data, 25 de abril de 2027, é provisória.", "Una muralla histórica es un lugar poco habitual para un evento de música latina. La fecha, 25 de abril de 2027, es provisional.", "Een historische muur is een ongewone plek voor een Latijns muziekevenement. De datum, 25 april 2027, is onder voorbehoud."]]},
   { s: "exploring", n: ["Porto"], a: [
     ["A city we would like to get to know better.", "Uma cidade que gostaríamos de conhecer melhor.", "Una ciudad que nos gustaría conocer mejor.", "Een stad die we beter willen leren kennen."],
     ["We are looking for the right venue and the right people there.", "Procuramos o lugar certo e as pessoas certas.", "Buscamos el lugar adecuado y a las personas adecuadas.", "We zoeken de juiste locatie en de juiste mensen."],
