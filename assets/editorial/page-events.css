@@ -418,3 +418,5 @@ body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp
   main figure.evp-banner::after{content:"";position:static;inset:auto;display:block;width:auto;height:clamp(56px,6.5vw,128px);background:url(../img/events/latinova-header-ext.png?v=20261208a) 0 0/100% 100% no-repeat;-webkit-mask:url(wave-long.svg) 0 0/100% 100% no-repeat;mask:url(wave-long.svg) 0 0/100% 100% no-repeat}
 }
 @media (max-width:700px){main figure.evp-banner::after{height:clamp(44px,13vw,80px);background-image:url(../img/events/latinova-header-ext-phone.png?v=20261208a)}}
+
+@media (max-width:999px){.evp-st-q .evp-qs{display:block}}

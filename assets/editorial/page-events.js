@@ -398,7 +398,7 @@
           };
           sTxt = '<div class="evp-st-head"><h2 class="evp-st-h" id="evp-strip-h">' + esc(title) + "</h2></div>" +
             '<div class="evp-st-body">' + sp.slice(1, -1).map(function (x, i) { var m = i === 0 ? x.match(/^(.+?[.!?])\s+(\S.*)$/) : null; return m ? "<p>" + nwTail(m[1]) + "</p><p>" + nwTail(m[2]) + "</p>" : "<p" + (i === 2 ? ' class="evp-st-r"' : "") + ">" + nwTail(x) + "</p>"; }).join("") + "</div>" +
-            '<p class="evp-st-q">' + esc(cta[0] || "") + "</p>" +
+            '<p class="evp-st-q">' + (cta[0] || "").split(/(?<=\?)\s+/).map(function (q) { return '<span class="evp-qs">' + esc(q) + "</span>"; }).join(" ") + "</p>" +
             (showJoin0 ? (!lang && ev.ctaImg ? '<a class="evp-st-cta evp-st-img" href="#evp-join-h"><img src="' + esc(ev.ctaImg) + '" width="1080" height="510" alt="' + esc(cta[0] + " " + cta[1]) + '" loading="lazy" decoding="async"></a>' : '<a class="evp-st-cta" href="#evp-join-h">' + esc(cta[1] || "") + "</a>") : '<p class="evp-st-cta">' + esc(cta[1] || "") + "</p>") +
             (P.title ? '<svg class="evp-st-wave" viewBox="0 0 1918 1080" aria-hidden="true" focusable="false">' + onPath("evp-w1", P.title, title, "w-h") + onPath("evp-w2", P.q, cta[0] || "", "w-q") + onPath("evp-w3", P.cta, cta[1] || "", "w-c", showJoin0) + "</svg>" : "");
         }
