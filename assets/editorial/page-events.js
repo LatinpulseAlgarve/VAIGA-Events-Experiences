@@ -211,6 +211,7 @@
     var eventId = params.get("e") === "vaiga-latinova-2027-04-25" ? "latinova-2027-04-25" : params.get("e");
     var pm = location.pathname.match(/\/event\.([a-z0-9-]+?)(?:\.html)?$/);
     if (!eventId && pm) eventId = pm[1].replace(/-voorbeeld-[a-z0-9]+$/, "");
+    if (!eventId && /\/latinova(?:\.html)?\/?$/.test(location.pathname)) eventId = "latinova-2027-04-25";
     var privatePreview = /-voorbeeld-[a-z0-9]+(?:\.html)?$/.test(location.pathname);
     ev = all().filter(function (e) { return e.id === eventId; })[0] || null;
     if (!ev) { var rm = document.createElement("meta"); rm.name = "robots"; rm.content = "noindex"; document.head.appendChild(rm); }
