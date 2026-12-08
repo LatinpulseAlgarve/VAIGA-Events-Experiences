@@ -267,11 +267,7 @@
       ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
       ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
-<<<<<<< HEAD
-    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208c", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208c", lat_food: "assets/img/events/latinova-card-food-1413.webp?v=20261208c", lat_market: "assets/img/events/latinova-card-market-1320.webp?v=20261208c", lat_sponsor: "assets/img/events/latinova-card-sponsor-1713.webp?v=20261208c", lat_volunteer: "assets/img/events/latinova-card-volunteer-1776.webp?v=20261208c", lat_other: "assets/img/events/latinova-card-ideas-1824.webp?v=20261208c" };
-=======
-    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208e", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208e", lat_food: "assets/img/events/latinova-card-food-1413.webp?v=20261208e", lat_market: "assets/img/events/latinova-card-market-1320.webp?v=20261208e", lat_sponsor: "assets/img/events/latinova-card-sponsor-1713.webp?v=20261208e", lat_volunteer: "assets/img/events/latinova-card-volunteer-1776.webp?v=20261208e", lat_other: "assets/img/events/latinova-card-ideas-1824.webp?v=20261208e" };
->>>>>>> origin/main
+    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208g", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208g", lat_food: "assets/img/events/latinova-card-food-1413.webp?v=20261208g", lat_market: "assets/img/events/latinova-card-market-1320.webp?v=20261208g", lat_sponsor: "assets/img/events/latinova-card-sponsor-1713.webp?v=20261208g", lat_volunteer: "assets/img/events/latinova-card-volunteer-1776.webp?v=20261208g", lat_other: "assets/img/events/latinova-card-ideas-1824.webp?v=20261208g" };
     var CARDSZ = { lat_musician: [1024, 884], lat_dj: [1308, 1236], lat_food: [1413, 1206], lat_market: [1320, 1263], lat_sponsor: [1713, 1014], lat_volunteer: [1776, 933], lat_other: [1824, 1023] };
     var CARDALT = { lat_other: "Other ideas. Have something else in mind? We are open to creative ideas, cultural projects and unexpected collaborations. Tell us your idea", lat_volunteer: "Volunteer. Be part of the team. Meet new people, share the experience and help bring LATINOVA to life. Join our team", lat_sponsor: "Sponsor. Let's create something together. Support LATINOVA and become part of an international cultural initiative. Explore partnership", lat_market: "Market & products. Show what you have to offer. Handmade products, crafts, local brands and unique creations. Join as an exhibitor", lat_food: "Food & drinks. Share your flavours. Restaurants, food trucks, caterers and creative food concepts are welcome. Join as a food vendor", lat_dj: "DJ. Bring your rhythm to LATINOVA. Are you a DJ with a passion for Latin and international music? Get in touch. Express your interest", lat_musician: "Musician. Bring your music to LATINOVA. Are you a singer, band or musician? We'd love to discover your sound. Express your interest" };
     var item = function (x) {
@@ -279,13 +275,8 @@
       return '<li' + (ci ? ' class="evp-li-img"' : "") + '>' + ci + '<svg class="evp-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x[0]] + "</svg>" +
         '<h4 class="evp-cat">' + esc(t(x[1])) + '</h4><p class="evp-sayline">' + esc(t(x[2])) + "</p><p>" + esc(t(x[3])) + '</p><a class="evp-btn" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
     };
-<<<<<<< HEAD
-    var group = function (label, list, cls, img) { return '<div class="evp-group' + (label === "Behind the scenes" ? " evp-group-behind" : "") + '"><h3 class="evp-gl' + (img && !lang ? " evp-gl-has" : "") + '">' + (img && !lang ? '<img class="evp-gl-img" src="' + img + '" width="851" height="157" alt="' + esc(label) + '" decoding="async">' : "") + '<span class="evp-gl-t">' + esc(t(label)) + '</span></h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
-    return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208c") + group("Behind the scenes", behind, "c3");
-=======
     var group = function (label, list, cls, img) { return '<div class="evp-group' + (label === "Behind the scenes" ? " evp-group-behind" : "") + '"><h3 class="evp-gl' + (img ? " evp-gl-has" : "") + '">' + (img ? '<img class="evp-gl-img" src="' + LI(img) + '" width="851" height="157" alt="' + esc(t(label)) + '" decoding="async">' : "") + '<span class="evp-gl-t">' + esc(t(label)) + '</span></h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
-    return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208e") + group("Behind the scenes", behind, "c3");
->>>>>>> origin/main
+    return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208g") + group("Behind the scenes", behind, "c3");
   }
 
   /* laptop (>= 1000 px): de afbeeldingen met de kaarten; elke kaart is een link naar het bijbehorende formulier.
@@ -431,11 +422,7 @@
           var oldClose = $(".evp-close"); if (oldClose) oldClose.remove();
           {
             var cf = document.createElement("figure"); cf.className = "evp-close";
-<<<<<<< HEAD
-            cf.innerHTML = '<img src="assets/img/events/latinova-join-bar-2580.webp?v=20261208c" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
-=======
-            cf.innerHTML = '<img src="' + LI('assets/img/events/latinova-join-bar-2580.webp?v=20261208e') + '" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
->>>>>>> origin/main
+            cf.innerHTML = '<img src="' + LI('assets/img/events/latinova-join-bar-2580.webp?v=20261208g') + '" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
             headSec.parentNode.insertBefore(cf, headSec);
           }
         }
