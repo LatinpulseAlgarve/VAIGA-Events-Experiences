@@ -349,6 +349,7 @@
 
   function drawDetail() {
     var titleEl = $("[data-event-title]"), metaEl = $("[data-event-meta]"), back = $("[data-event-back]");
+    if (ev && ev.url && /\/event(?:\.html)?\/?$/.test(location.pathname)) { location.replace(ev.url + (preview ? "?preview=1" : "")); return; } /* events with their own information page (Latinova): always vaiga.eu/latinova */
     if (back) back.textContent = t("Events");
     if (ev && ev.offline && !privatePreview && !(ev.laptopOnline && window.matchMedia("(min-width:1000px)").matches) && !(ev.phoneOnline && window.matchMedia("(max-width:700px)").matches)) {
       var nr = document.createElement("meta"); nr.name = "robots"; nr.content = "noindex"; document.head.appendChild(nr);

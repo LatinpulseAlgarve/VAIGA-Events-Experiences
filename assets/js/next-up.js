@@ -8,7 +8,7 @@
   var next = (window.VAIGA_EVENTS || []).filter(function (e) { var d = parse(e.date); return d && d >= today && e.status !== "cancelled" && e.image && e.id.indexOf("vaiga-latinova") !== 0; })
     .sort(function (a, b) { return a.date.localeCompare(b.date) || (a.start || "").localeCompare(b.start || ""); })[0];
   if (!next) { host.parentNode.hidden = true; return; }
-  var a = document.createElement("a"); a.href = "event.html?e=" + encodeURIComponent(next.id);
+  var a = document.createElement("a"); a.href = next.url || ("event.html?e=" + encodeURIComponent(next.id));
   var i = document.createElement("img"); i.src = next.image; i.alt = "Poster: " + next.title; i.loading = "lazy";
   a.appendChild(i); host.appendChild(a);
   var dd = document.getElementById("nextup-date"), dt = parse(next.date);
