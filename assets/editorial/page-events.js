@@ -265,7 +265,7 @@
       ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
       ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
-    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208a", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208a", lat_food: "assets/img/events/latinova-card-food-1413.webp?v=20261208a", lat_market: "assets/img/events/latinova-card-market-1320.webp?v=20261208a", lat_sponsor: "assets/img/events/latinova-card-sponsor-1713.webp?v=20261208a", lat_volunteer: "assets/img/events/latinova-card-volunteer-1776.webp?v=20261208a", lat_other: "assets/img/events/latinova-card-ideas-1824.webp?v=20261208a" };
+    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208b", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208b", lat_food: "assets/img/events/latinova-card-food-1413.webp?v=20261208b", lat_market: "assets/img/events/latinova-card-market-1320.webp?v=20261208b", lat_sponsor: "assets/img/events/latinova-card-sponsor-1713.webp?v=20261208b", lat_volunteer: "assets/img/events/latinova-card-volunteer-1776.webp?v=20261208b", lat_other: "assets/img/events/latinova-card-ideas-1824.webp?v=20261208b" };
     var CARDSZ = { lat_musician: [1024, 884], lat_dj: [1308, 1236], lat_food: [1413, 1206], lat_market: [1320, 1263], lat_sponsor: [1713, 1014], lat_volunteer: [1776, 933], lat_other: [1824, 1023] };
     var CARDALT = { lat_other: "Other ideas. Have something else in mind? We are open to creative ideas, cultural projects and unexpected collaborations. Tell us your idea", lat_volunteer: "Volunteer. Be part of the team. Meet new people, share the experience and help bring LATINOVA to life. Join our team", lat_sponsor: "Sponsor. Let's create something together. Support LATINOVA and become part of an international cultural initiative. Explore partnership", lat_market: "Market & products. Show what you have to offer. Handmade products, crafts, local brands and unique creations. Join as an exhibitor", lat_food: "Food & drinks. Share your flavours. Restaurants, food trucks, caterers and creative food concepts are welcome. Join as a food vendor", lat_dj: "DJ. Bring your rhythm to LATINOVA. Are you a DJ with a passion for Latin and international music? Get in touch. Express your interest", lat_musician: "Musician. Bring your music to LATINOVA. Are you a singer, band or musician? We'd love to discover your sound. Express your interest" };
     var item = function (x) {
@@ -274,7 +274,7 @@
         '<h4 class="evp-cat">' + esc(t(x[1])) + '</h4><p class="evp-sayline">' + esc(t(x[2])) + "</p><p>" + esc(t(x[3])) + '</p><a class="evp-btn" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
     };
     var group = function (label, list, cls, img) { return '<div class="evp-group' + (label === "Behind the scenes" ? " evp-group-behind" : "") + '"><h3 class="evp-gl' + (img && !lang ? " evp-gl-has" : "") + '">' + (img && !lang ? '<img class="evp-gl-img" src="' + img + '" width="851" height="157" alt="' + esc(label) + '" decoding="async">' : "") + '<span class="evp-gl-t">' + esc(t(label)) + '</span></h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
-    return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208a") + group("Behind the scenes", behind, "c3");
+    return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208b") + group("Behind the scenes", behind, "c3");
   }
 
   function joinBlock() {
@@ -288,7 +288,7 @@
   function drawDetail() {
     var titleEl = $("[data-event-title]"), metaEl = $("[data-event-meta]"), back = $("[data-event-back]");
     if (back) back.textContent = t("Events");
-    if (ev && ev.offline && !privatePreview && !(ev.laptopOnline && window.matchMedia("(min-width:1000px)").matches)) {
+    if (ev && ev.offline && !privatePreview && !(ev.laptopOnline && window.matchMedia("(min-width:1000px)").matches) && !(ev.phoneOnline && window.matchMedia("(max-width:700px)").matches)) {
       var nr = document.createElement("meta"); nr.name = "robots"; nr.content = "noindex"; document.head.appendChild(nr);
       titleEl.textContent = ev.title; metaEl.hidden = true;
       detail.innerHTML = '<div class="empty ev-empty"><p>' + esc(t("The information page for this event is being worked on and will be back soon.")) + '</p><a class="go" href="events.html">' + esc(t("Upcoming events")) + '</a></div>';
@@ -357,7 +357,7 @@
           var oldClose = $(".evp-close"); if (oldClose) oldClose.remove();
           if (!lang) {
             var cf = document.createElement("figure"); cf.className = "evp-close";
-            cf.innerHTML = '<img src="assets/img/events/latinova-join-bar-2580.webp?v=20261208a" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
+            cf.innerHTML = '<img src="assets/img/events/latinova-join-bar-2580.webp?v=20261208b" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
             headSec.parentNode.insertBefore(cf, headSec);
           }
         }
@@ -450,5 +450,5 @@
   render();
   $$("[data-lang]").forEach(function (b) { b.addEventListener("click", render); });
   /* Latinova: laptop online, telefoon/tablet nog niet (wacht op goedkeuring): opnieuw tekenen als de breedte de 1000 px-grens over gaat */
-  if (window.matchMedia) { var lmq = window.matchMedia("(min-width:1000px)"); var lrd = function () { if (ev && ev.laptopOnline) render(); }; if (lmq.addEventListener) lmq.addEventListener("change", lrd); }
+  if (window.matchMedia) { var lrd = function () { if (ev && (ev.laptopOnline || ev.phoneOnline)) render(); }; ["(min-width:1000px)", "(max-width:700px)"].forEach(function (q) { var m = window.matchMedia(q); if (m.addEventListener) m.addEventListener("change", lrd); }); }
 })();
