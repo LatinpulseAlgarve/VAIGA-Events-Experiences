@@ -355,3 +355,9 @@ body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0;border-top:5px solid var(-
 /* Latinova: de hele pagina in dezelfde crème (#FDF8EE): titelband, banner, melding en alle vlakken (2026-12-08) */
 body.evp-nobar .view>section,body.evp-nobar .k-head,body.evp-nobar .evp-head,body.evp-nobar .evp-top,body.evp-nobar .evp-about,body.evp-nobar .evp-info,body.evp-nobar .evp-join,body.evp-nobar .evp-banner,body.evp-nobar .evp-notice,body.evp-nobar .ev-body,body.evp-nobar .ev-head{background:#FDF8EE!important}
 body.evp-nobar .evp-notice{border-bottom-color:rgba(23,63,80,.18)}
+
+/* Latinova laptop: kleinere tussenruimte tussen de gele verf en de kop "Come as you are" (2026-12-08) */
+@media (min-width:1000px){
+  body.evp-nobar .evp-strip2{padding-top:0}
+  body.evp-nobar .evp-lt{padding-top:clamp(12px,1.6vw,24px)}
+}
