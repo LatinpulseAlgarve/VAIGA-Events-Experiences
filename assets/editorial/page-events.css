@@ -368,3 +368,10 @@ body.evp-nobar .evp-notice{border-bottom-color:rgba(23,63,80,.18)}
   .evp-has-lapimg .evp-lapimg{display:block;font-size:0;line-height:0}
   .evp-has-lapimg .evp-jg{display:none}
 }
+
+/* Latinova laptop (>= 1000 px): geen crème kloof meer onder de afsluitbalk; de balk sluit direct aan op de dunne groene lijn boven de footer, zoals op de telefoon (2026-12-08) */
+@media (min-width:1000px){
+  body.evp-nobar main{padding-bottom:0!important}
+  body.evp-nobar .evp-has-lapimg{padding-bottom:0!important;margin-bottom:0!important}
+  body.evp-nobar .evp-lapimg{margin-bottom:0!important}
+}

@@ -28,8 +28,6 @@
     "Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu": ["Nos bastidores: patrocinador, voluntário, outras ideias. Junte-se ao LATINOVA! Música. Comida. Cultura. Pessoas. Vamos celebrar juntos em Faro! VAIGA Events & Experiences, info@vaiga.eu", "Entre bastidores: patrocinador, voluntario, otras ideas. ¡Únete a LATINOVA! Música. Comida. Cultura. Gente. ¡Celebremos juntos en Faro! VAIGA Events & Experiences, info@vaiga.eu", "Achter de schermen: sponsor, vrijwilliger, andere ideeën. Doe mee met LATINOVA! Muziek. Eten. Cultuur. Mensen. Laten we samen feesten in Faro! VAIGA Events & Experiences, info@vaiga.eu"],
     "Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.": ["Vamos fazer o LATINOVA acontecer juntos! Muitos talentos. Muitas culturas. Um só ponto de encontro. No palco e no mercado: músico, DJ, comida e bebidas, mercado e produtos.", "¡Hagamos que LATINOVA suceda juntos! Muchos talentos. Muchas culturas. Un punto de encuentro. En el escenario y en el mercado: músico, DJ, comida y bebidas, mercado y productos.", "Laten we LATINOVA samen laten gebeuren! Veel talent. Veel culturen. Één ontmoetingsplek. Op het podium en op de markt: muzikant, DJ, eten en drinken, markt en producten."],
     "The information page for this event is being worked on and will be back soon.": ["A página de informação deste evento está a ser trabalhada e voltará em breve.", "La página de información de este evento está en preparación y volverá pronto.", "Er wordt gewerkt aan de informatiepagina van dit evenement; hij komt snel terug."],
-    "Information about Latinova": ["Informação sobre o Latinova", "Información sobre Latinova", "Informatie over Latinova"],
-    "This page is still being worked on.": ["Estamos a trabalhar nesta página.", "Estamos trabajando en esta página.", "Aan deze pagina wordt nog gewerkt."],
     "Date provisional": ["Data provisória", "Fecha provisional", "Datum onder voorbehoud"],
     "The date of this event is provisional and may still change. We will confirm it as soon as possible.": ["A data deste evento é provisória e ainda pode mudar. Confirmaremos assim que possível.", "La fecha de este evento es provisional y todavía puede cambiar. La confirmaremos lo antes posible.", "De datum van dit evenement is onder voorbehoud en kan nog wijzigen. We bevestigen hem zo snel mogelijk."],
     "LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences.": ["LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música ao vivo, sabores latinos, mercado de cultura e experiências.", "LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música en vivo, sabores latinos, mercado de cultura y experiencias.", "LATINOVA – Ritmos do Mundo, 25 april 2027, Muralhas de Faro, Faro, Portugal. Live muziek, Latijnse smaken, cultuurmarkt en belevenissen."],
@@ -381,11 +379,6 @@
       var nf = document.createElement("p"); nf.className = "evp-notice"; nf.setAttribute("role", "note");
       nf.innerHTML = "<b>" + esc(t("Date provisional")) + "</b> " + esc(t("The date of this event is provisional and may still change. We will confirm it as soon as possible."));
       var firstEl = $(".evp-banner") || titleEl.closest("section"); firstEl.parentNode.insertBefore(nf, firstEl);
-    }
-    if (ev.id === "latinova-2027-04-25") {
-      var wf = document.createElement("p"); wf.className = "evp-notice"; wf.setAttribute("role", "note");
-      wf.innerHTML = "<b>" + esc(t("Information about Latinova")) + "</b> " + esc(t("This page is still being worked on."));
-      var fe = $(".evp-notice") || $(".evp-banner") || titleEl.closest("section"); fe.parentNode.insertBefore(wf, fe);
     }
     var ticket;
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
