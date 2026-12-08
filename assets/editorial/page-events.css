@@ -253,3 +253,9 @@ body.evp-nobar .evp-notice{padding-right:210px}
 body.evp-nobar,body.evp-nobar main,body.evp-nobar .evp-strip,body.evp-nobar .evp-strip2,body.evp-nobar .ev-head,body.evp-nobar .ev-body{background-color:#FDF8EE}
 body.evp-nobar .evp-strip2 img{mix-blend-mode:multiply}
 body.evp-nobar .evp-b{background-color:#FDF8EE;background-blend-mode:multiply,multiply}
+
+/* Latinova: smallere voet met ruimte erboven (2026-12-08) */
+body.evp-nobar .evp-strip2{padding-bottom:clamp(28px,5vw,72px)}
+body.evp-nobar footer.label{padding:calc(var(--roll) + 8px) var(--pad) 22px;gap:6px 40px}
+body.evp-nobar .evp-b2 img{mix-blend-mode:normal}
+body.evp-nobar .evp-b2{background-color:transparent;background-blend-mode:normal}
