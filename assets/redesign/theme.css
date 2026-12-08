@@ -1370,3 +1370,6 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 .ev-card.event:has(.rfx) .ev-thumb{max-width:none;background:none!important;border:0!important;padding:0!important;width:100%}
 .ev-list>li:has(.rfx){display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 @media(max-width:600px){.ev-list>li:has(.rfx){align-items:center}}
+
+/* v192: blok "Don't miss a thing!" zonder omlijning (besluit gebruiker 2026-12-08) */
+.k-head form.fly{border:0!important;border-radius:0!important}
