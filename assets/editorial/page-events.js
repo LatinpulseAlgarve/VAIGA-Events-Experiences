@@ -18,6 +18,7 @@
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
     "Come as you are": ["Venha como é", "Ven como eres", "Kom zoals je bent"],
+    "Join LATINOVA!": ["Junte-se ao LATINOVA!", "¡Únete a LATINOVA!", "Doe mee met LATINOVA!"],
     "Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.": ["Seja artista, músico, DJ, empreendedor, amante de comida ou simplesmente tenha uma ideia para partilhar.", "Seas artista, músico, DJ, emprendedor, amante de la comida o simplemente tengas una idea que compartir.", "Of je nu kunstenaar, muzikant, DJ, ondernemer of foodliefhebber bent, of gewoon een idee wilt delen."],
     "LATINOVA is a celebration of Latin culture. Enjoy great music, discover new flavours, feel the rhythm, meet interesting people and have a good time.": ["O LATINOVA é uma celebração da cultura latina. Desfrute de boa música, descubra novos sabores, sinta o ritmo, conheça pessoas interessantes e divirta-se.", "LATINOVA es una celebración de la cultura latina. Disfruta de buena música, descubre nuevos sabores, siente el ritmo, conoce a gente interesante y pásalo bien.", "LATINOVA is een viering van de Latijnse cultuur. Geniet van goede muziek, ontdek nieuwe smaken, voel het ritme, ontmoet interessante mensen en heb een fijne tijd."],
     "Expect live music, dance, Latin food, art and plenty of opportunities to connect. Come for the atmosphere or simply to see what’s happening — there’s something for everyone.": ["Espere música ao vivo, dança, comida latina, arte e muitas oportunidades para criar ligações. Venha pelo ambiente ou simplesmente para ver o que se passa — há algo para todos.", "Espera música en vivo, baile, comida latina, arte y muchas oportunidades para conectar. Ven por el ambiente o simplemente para ver qué pasa: hay algo para todos.", "Verwacht live muziek, dans, Latijns eten, kunst en volop kansen om mensen te ontmoeten. Kom voor de sfeer of gewoon om te zien wat er gebeurt — er is voor iedereen iets."],
@@ -28,8 +29,6 @@
     "Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu": ["Nos bastidores: patrocinador, voluntário, outras ideias. Junte-se ao LATINOVA! Música. Comida. Cultura. Pessoas. Vamos celebrar juntos em Faro! VAIGA Events & Experiences, info@vaiga.eu", "Entre bastidores: patrocinador, voluntario, otras ideas. ¡Únete a LATINOVA! Música. Comida. Cultura. Gente. ¡Celebremos juntos en Faro! VAIGA Events & Experiences, info@vaiga.eu", "Achter de schermen: sponsor, vrijwilliger, andere ideeën. Doe mee met LATINOVA! Muziek. Eten. Cultuur. Mensen. Laten we samen feesten in Faro! VAIGA Events & Experiences, info@vaiga.eu"],
     "Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.": ["Vamos fazer o LATINOVA acontecer juntos! Muitos talentos. Muitas culturas. Um só ponto de encontro. No palco e no mercado: músico, DJ, comida e bebidas, mercado e produtos.", "¡Hagamos que LATINOVA suceda juntos! Muchos talentos. Muchas culturas. Un punto de encuentro. En el escenario y en el mercado: músico, DJ, comida y bebidas, mercado y productos.", "Laten we LATINOVA samen laten gebeuren! Veel talent. Veel culturen. Één ontmoetingsplek. Op het podium en op de markt: muzikant, DJ, eten en drinken, markt en producten."],
     "The information page for this event is being worked on and will be back soon.": ["A página de informação deste evento está a ser trabalhada e voltará em breve.", "La página de información de este evento está en preparación y volverá pronto.", "Er wordt gewerkt aan de informatiepagina van dit evenement; hij komt snel terug."],
-    "Information about Latinova": ["Informação sobre o Latinova", "Información sobre Latinova", "Informatie over Latinova"],
-    "This page is still being worked on.": ["Estamos a trabalhar nesta página.", "Estamos trabajando en esta página.", "Aan deze pagina wordt nog gewerkt."],
     "Date provisional": ["Data provisória", "Fecha provisional", "Datum onder voorbehoud"],
     "The date of this event is provisional and may still change. We will confirm it as soon as possible.": ["A data deste evento é provisória e ainda pode mudar. Confirmaremos assim que possível.", "La fecha de este evento es provisional y todavía puede cambiar. La confirmaremos lo antes posible.", "De datum van dit evenement is onder voorbehoud en kan nog wijzigen. We bevestigen hem zo snel mogelijk."],
     "LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences.": ["LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música ao vivo, sabores latinos, mercado de cultura e experiências.", "LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música en vivo, sabores latinos, mercado de cultura y experiencias.", "LATINOVA – Ritmos do Mundo, 25 april 2027, Muralhas de Faro, Faro, Portugal. Live muziek, Latijnse smaken, cultuurmarkt en belevenissen."],
@@ -70,6 +69,7 @@
     "Event photo": ["Foto do evento", "Foto del evento", "Evenementfoto"],
     "PREVIEW MODE – placeholder events are shown to demonstrate the layout. They are not real. Remove ?preview=1 from the address to see the real site.": ["MODO DE PRÉ-VISUALIZAÇÃO – os eventos mostrados são marcadores de posição. Não são reais. Remova ?preview=1 do endereço para ver o site real.", "MODO DE VISTA PREVIA – se muestran eventos de ejemplo para enseñar el diseño. No son reales. Quita ?preview=1 de la dirección para ver el sitio real.", "VOORBEELDMODUS – er staan plaatshouder-evenementen om de opmaak te tonen. Ze zijn niet echt. Haal ?preview=1 uit het adres om de echte site te zien."]
   };
+  function LI(u) { var sx = ["", "-pt", "-es", "-nl"][lang] || ""; return sx ? u.replace(".webp", sx + ".webp") : u; }
   function t(s) {
     if (!lang) return s;
     var h = X[s] || D[s];
@@ -211,6 +211,7 @@
     var eventId = params.get("e") === "vaiga-latinova-2027-04-25" ? "latinova-2027-04-25" : params.get("e");
     var pm = location.pathname.match(/\/event\.([a-z0-9-]+?)(?:\.html)?$/);
     if (!eventId && pm) eventId = pm[1].replace(/-voorbeeld-[a-z0-9]+$/, "");
+    if (!eventId && /\/latinova(?:\.html)?\/?$/.test(location.pathname)) eventId = "latinova-2027-04-25";
     var privatePreview = /-voorbeeld-[a-z0-9]+(?:\.html)?$/.test(location.pathname);
     ev = all().filter(function (e) { return e.id === eventId; })[0] || null;
     if (!ev) { var rm = document.createElement("meta"); rm.name = "robots"; rm.content = "noindex"; document.head.appendChild(rm); }
@@ -265,26 +266,75 @@
       ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
       ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
-    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208b", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208b", lat_food: "assets/img/events/latinova-card-food-1413.webp?v=20261208b", lat_market: "assets/img/events/latinova-card-market-1320.webp?v=20261208b", lat_sponsor: "assets/img/events/latinova-card-sponsor-1713.webp?v=20261208b", lat_volunteer: "assets/img/events/latinova-card-volunteer-1776.webp?v=20261208b", lat_other: "assets/img/events/latinova-card-ideas-1824.webp?v=20261208b" };
+    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208e", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208e", lat_food: "assets/img/events/latinova-card-food-1413.webp?v=20261208e", lat_market: "assets/img/events/latinova-card-market-1320.webp?v=20261208e", lat_sponsor: "assets/img/events/latinova-card-sponsor-1713.webp?v=20261208e", lat_volunteer: "assets/img/events/latinova-card-volunteer-1776.webp?v=20261208e", lat_other: "assets/img/events/latinova-card-ideas-1824.webp?v=20261208e" };
     var CARDSZ = { lat_musician: [1024, 884], lat_dj: [1308, 1236], lat_food: [1413, 1206], lat_market: [1320, 1263], lat_sponsor: [1713, 1014], lat_volunteer: [1776, 933], lat_other: [1824, 1023] };
     var CARDALT = { lat_other: "Other ideas. Have something else in mind? We are open to creative ideas, cultural projects and unexpected collaborations. Tell us your idea", lat_volunteer: "Volunteer. Be part of the team. Meet new people, share the experience and help bring LATINOVA to life. Join our team", lat_sponsor: "Sponsor. Let's create something together. Support LATINOVA and become part of an international cultural initiative. Explore partnership", lat_market: "Market & products. Show what you have to offer. Handmade products, crafts, local brands and unique creations. Join as an exhibitor", lat_food: "Food & drinks. Share your flavours. Restaurants, food trucks, caterers and creative food concepts are welcome. Join as a food vendor", lat_dj: "DJ. Bring your rhythm to LATINOVA. Are you a DJ with a passion for Latin and international music? Get in touch. Express your interest", lat_musician: "Musician. Bring your music to LATINOVA. Are you a singer, band or musician? We'd love to discover your sound. Express your interest" };
     var item = function (x) {
-      var ci = CARDIMG[x[5]] && !lang ? '<a class="evp-card-img" href="contact.html?topic=' + x[5] + q + '"><img src="' + CARDIMG[x[5]] + '" width="' + CARDSZ[x[5]][0] + '" height="' + CARDSZ[x[5]][1] + '" alt="' + esc(CARDALT[x[5]]) + '" decoding="async"></a>' : "";
+      var ci = CARDIMG[x[5]] ? '<a class="evp-card-img" href="contact.html?topic=' + x[5] + q + '"><img src="' + LI(CARDIMG[x[5]]) + '" width="' + CARDSZ[x[5]][0] + '" height="' + CARDSZ[x[5]][1] + '" alt="' + esc(t(x[1]) + ". " + t(x[2]) + " " + t(x[3]) + " " + t(x[4])) + '" decoding="async"></a>' : "";
       return '<li' + (ci ? ' class="evp-li-img"' : "") + '>' + ci + '<svg class="evp-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x[0]] + "</svg>" +
         '<h4 class="evp-cat">' + esc(t(x[1])) + '</h4><p class="evp-sayline">' + esc(t(x[2])) + "</p><p>" + esc(t(x[3])) + '</p><a class="evp-btn" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
     };
-    var group = function (label, list, cls, img) { return '<div class="evp-group' + (label === "Behind the scenes" ? " evp-group-behind" : "") + '"><h3 class="evp-gl' + (img && !lang ? " evp-gl-has" : "") + '">' + (img && !lang ? '<img class="evp-gl-img" src="' + img + '" width="851" height="157" alt="' + esc(label) + '" decoding="async">' : "") + '<span class="evp-gl-t">' + esc(t(label)) + '</span></h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
-    return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208b") + group("Behind the scenes", behind, "c3");
+    var group = function (label, list, cls, img) { return '<div class="evp-group' + (label === "Behind the scenes" ? " evp-group-behind" : "") + '"><h3 class="evp-gl' + (img ? " evp-gl-has" : "") + '">' + (img ? '<img class="evp-gl-img" src="' + LI(img) + '" width="851" height="157" alt="' + esc(t(label)) + '" decoding="async">' : "") + '<span class="evp-gl-t">' + esc(t(label)) + '</span></h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
+    return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208e") + group("Behind the scenes", behind, "c3");
   }
 
-  /* laptop (>= 1000 px, EN): de afbeeldingen met de kaarten; elke kaart is een link naar het bijbehorende formulier (de tekstkaarten blijven voor telefoon, tablet en andere talen) */
+  /* laptop (>= 1000 px): de afbeeldingen met de kaarten; elke kaart is een link naar het bijbehorende formulier.
+     EN: de afbeelding met tekst. PT/ES/NL: dezelfde afbeelding zonder tekst, de vertaalde tekst staat er als echte tekst overheen
+     (posities in pixels van de afbeelding: [x, y, breedte, hoogte]; lettergrootte schaalt mee en past zich aan als de vertaling langer is). */
+  var OV1 = { W: 2048, H: 598, banner: [700, 48, 650, 68], cards: [
+    ["lat_musician", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Express your interest", [255, 205, 235, 85], [120, 300, 375, 195], [95, 507, 402, 55]],
+    ["lat_dj", "DJ", "Bring your rhythm to LATINOVA", "Are you a DJ with a passion for Latin and international music? Get in touch.", "Express your interest", [735, 205, 250, 85], [610, 300, 380, 195], [585, 507, 403, 55]],
+    ["lat_food", "FOOD & DRINKS", "Share your flavours", "Restaurants, food trucks, caterers and creative food concepts are welcome.", "Join as a food vendor", [1183, 205, 290, 85], [1083, 300, 355, 195], [1063, 507, 400, 55]],
+    ["lat_market", "MARKET & PRODUCTS", "Show what you have to offer", "Handmade products, crafts, local brands and unique creations.", "Join as an exhibitor", [1701, 205, 270, 85], [1540, 314, 425, 181], [1545, 507, 421, 55]]
+  ] };
+  var OV2 = { W: 2046, H: 652, join: [695, 385, 675, 170], cards: [
+    ["lat_sponsor", "SPONSOR", "Let's create something together", "Support LATINOVA and become part of an international cultural initiative.", "Explore partnership", [315, 45, 240, 60], [165, 120, 495, 130], [165, 262, 445, 66]],
+    ["lat_volunteer", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", [905, 45, 290, 60], [765, 120, 500, 130], [745, 262, 403, 62]],
+    ["lat_other", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", [1528, 45, 300, 60], [1398, 120, 535, 130], [1368, 262, 450, 60]]
+  ] };
+  function ovBox(o, b, cls, fs, html) {
+    var W = o.W, H = o.H;
+    return '<div class="evp-ot ' + cls + '" aria-hidden="true" data-fs="' + fs + '" style="left:' + (b[0] / W * 100).toFixed(3) + '%;top:' + (b[1] / H * 100).toFixed(3) + '%;width:' + (b[2] / W * 100).toFixed(3) + '%;height:' + (b[3] / H * 100).toFixed(3) + '%;font-size:' + (fs / W * 100).toFixed(3) + 'cqw">' + html + "</div>";
+  }
+  function ovCards(o) {
+    return o.cards.map(function (c) {
+      return ovBox(o, c[5], "evp-ot-h" + (c[0] === "lat_market" ? "" : " evp-ot-1"), 46, "<span>" + esc(t(c[1])) + "</span>") +
+        ovBox(o, c[6], "evp-ot-b", 38, '<b>' + esc(t(c[2])) + "</b><span>" + esc(t(c[3])) + "</span>") +
+        ovBox(o, c[7], "evp-ot-btn", 34, "<span>" + esc(t(c[4])) + '</span><i>&rarr;</i>');
+    }).join("");
+  }
+  function fitOverlays() {
+    $$(".evp-ot").forEach(function (el) {
+      var o = el.parentNode, fs = parseFloat(el.getAttribute("data-fs")), n = 0;
+      if (!el.clientWidth) return;
+      var W = parseFloat(o.getAttribute("data-w")) || 2048;
+      el.style.fontSize = (fs / W * 100).toFixed(3) + "cqw";
+      while ((el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) && n++ < 16) {
+        fs *= 0.94; el.style.fontSize = (fs / W * 100).toFixed(3) + "cqw";
+      }
+      el.setAttribute("data-fit", fs);
+    });
+    /* dezelfde soort tekst in een rij even groot: de kleinste maat wint */
+    $$(".evp-s2w").forEach(function (w) {
+      var W = parseFloat(w.getAttribute("data-w")) || 2048;
+      ["evp-ot-h", "evp-ot-b", "evp-ot-btn"].forEach(function (k) {
+        var els = $$("." + k, w).filter(function (e) { return e.getAttribute("data-fit"); });
+        if (els.length < 2) return;
+        var m = Math.min.apply(null, els.map(function (e) { return parseFloat(e.getAttribute("data-fit")); }));
+        els.forEach(function (e) { e.style.fontSize = (m / W * 100).toFixed(3) + "cqw"; });
+      });
+    });
+  }
   function lapImgs() {
-    if (lang || !ev || !ev.stripBelow) return "";
+    if (!ev || !ev.stripBelow) return "";
     var mq = preview ? "&preview=1" : "";
     var a = function (cls, topic, label, action) { return '<a class="evp-s2a' + (cls ? " " + cls : "") + '" href="contact.html?topic=' + topic + mq + '" aria-label="' + esc(t(label) + ": " + t(action)) + '"></a>'; };
-    var h = '<div class="evp-b evp-b1"><span class="evp-s2w"><img src="' + esc(ev.stripBelow) + '" width="2048" height="598" decoding="async" alt="' + esc(t("Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.")) + '">' +
+    var nt = function (u) { return lang ? u.replace(/-2048\.jpg/, "-nt-2048.jpg") : u; };
+    var h = '<div class="evp-b evp-b1"><span class="evp-s2w" data-w="2048"><img src="' + esc(nt(ev.stripBelow)) + '" width="2048" height="598" decoding="async" alt="' + esc(t("Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.")) + '">' +
+      (lang ? ovBox(OV1, OV1.banner, "evp-ot-ban", 44, "<span>" + esc(t("On stage and at the market")) + "</span>") + ovCards(OV1) : "") +
       a("", "lat_musician", "MUSICIAN", "Express your interest") + a("evp-s2dj", "lat_dj", "DJ", "Express your interest") + a("evp-s2food", "lat_food", "FOOD & DRINKS", "Join as a food vendor") + a("evp-s2mk", "lat_market", "MARKET & PRODUCTS", "Join as an exhibitor") + "</span></div>";
-    if (ev.stripBelow2) h += '<div class="evp-b evp-b2"><span class="evp-s2w"><img src="' + esc(ev.stripBelow2) + '" width="2046" height="652" decoding="async" alt="' + esc(t("Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu")) + '">' +
+    if (ev.stripBelow2) h += '<div class="evp-b evp-b2"><span class="evp-s2w" data-w="2046"><img src="' + esc(nt(ev.stripBelow2)) + '" width="2046" height="652" decoding="async" alt="' + esc(t("Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu")) + '">' +
+      (lang ? ovBox(OV2, OV2.join, "evp-ot-join", 112, "<span>" + esc(t("Join LATINOVA!")) + "</span>") + ovCards(OV2) : "") +
       a("evp-s2sp", "lat_sponsor", "SPONSOR", "Explore partnership") + a("evp-s2vo", "lat_volunteer", "VOLUNTEER", "Join our team") + a("evp-s2id", "lat_other", "OTHER IDEAS", "Tell us your idea") + "</span></div>";
     return h;
   }
@@ -324,7 +374,7 @@
     if (ev.banner) {
       var bf = document.createElement("figure"); bf.className = "evp-banner";
       var bAlt = esc(t("LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences."));
-      bf.innerHTML = (ev.bannerPhone ? '<picture><source media="(max-width:700px)" srcset="' + esc(ev.bannerPhone) + '">' : "") + '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 1086w, ' + esc(ev.banner) + ' 2172w" sizes="100vw" width="2172" height="724" alt="' + bAlt + '" fetchpriority="high" decoding="async">' + (ev.bannerPhone ? "</picture>" : "");
+      bf.innerHTML = (ev.bannerPhone ? '<picture><source media="(max-width:700px)" srcset="' + esc(ev.bannerPhone) + '">' : "") + '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 1086w, ' + esc(ev.banner) + ' 2172w" sizes="100vw" width="2172" height="750" alt="' + bAlt + '" fetchpriority="high" decoding="async">' + (ev.bannerPhone ? "</picture>" : "");
       var headSec = titleEl.closest("section"); headSec.parentNode.insertBefore(bf, headSec);
       var oldStrip = $(".evp-strip"); if (oldStrip) oldStrip.remove();
       if (ev.strip) {
@@ -360,9 +410,9 @@
           sf.appendChild(aft);
         }
         var oldWhat = $(".evp-what"); if (oldWhat) oldWhat.remove();
-        if (ev.whatImg && !lang) {
+        if (ev.whatImg) {
           var wh = document.createElement("figure"); wh.className = "evp-what";
-          wh.innerHTML = '<img src="' + esc(ev.whatImg) + '" width="1162" height="757" alt="' + esc(t("What is LATINOVA? LATINOVA is a celebration of Latin culture. Enjoy great music, discover new flavours, feel the rhythm, meet interesting people and have a good time. You don't need to know how to dance. Everyone is welcome.")) + '" decoding="async">';
+          wh.innerHTML = '<img src="' + esc(LI(ev.whatImg)) + '" width="1162" height="757" alt="' + esc(t("What is LATINOVA?") + ". " + t("LATINOVA is a celebration of Latin culture. Enjoy great music, discover new flavours, feel the rhythm, meet interesting people and have a good time.")) + '" decoding="async">';
           headSec.parentNode.insertBefore(wh, headSec);
           sf.classList.add("evp-has-what");
         }
@@ -371,12 +421,13 @@
         if (ev.stripBelow) {
           var jf = document.createElement("figure"); jf.className = "evp-strip2";
           jf.innerHTML = '<div class="evp-lt"><p class="evp-lt-k">' + esc(t("Come as you are")) + '</p><h2 class="evp-lt-h" id="evp-lt-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="evp-lt-s">' + esc(t("Many talents. Many cultures. One meeting place.")).replace(/\s+([^.]+\.)$/, "<br>$1") + '</p><p class="evp-lt-p">' + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + '</p></div>' + (lapImgs() ? '<div class="evp-lapimg">' + lapImgs() + '</div>' : '') + '<div class="evp-jg">' + joinGroups() + "</div>";
-          if (!lang) jf.classList.add("evp-has-lapimg");
+          jf.classList.add("evp-has-lapimg");
+          if (lang) { fitOverlays(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitOverlays); setTimeout(fitOverlays, 400); }
           headSec.parentNode.insertBefore(jf, headSec);
           var oldClose = $(".evp-close"); if (oldClose) oldClose.remove();
-          if (!lang) {
+          {
             var cf = document.createElement("figure"); cf.className = "evp-close";
-            cf.innerHTML = '<img src="assets/img/events/latinova-join-bar-2580.webp?v=20261208b" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
+            cf.innerHTML = '<img src="' + LI('assets/img/events/latinova-join-bar-2580.webp?v=20261208e') + '" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
             headSec.parentNode.insertBefore(cf, headSec);
           }
         }
@@ -387,11 +438,6 @@
       var nf = document.createElement("p"); nf.className = "evp-notice"; nf.setAttribute("role", "note");
       nf.innerHTML = "<b>" + esc(t("Date provisional")) + "</b> " + esc(t("The date of this event is provisional and may still change. We will confirm it as soon as possible."));
       var firstEl = $(".evp-banner") || titleEl.closest("section"); firstEl.parentNode.insertBefore(nf, firstEl);
-    }
-    if (ev.id === "latinova-2027-04-25") {
-      var wf = document.createElement("p"); wf.className = "evp-notice"; wf.setAttribute("role", "note");
-      wf.innerHTML = "<b>" + esc(t("Information about Latinova")) + "</b> " + esc(t("This page is still being worked on."));
-      var fe = $(".evp-notice") || $(".evp-banner") || titleEl.closest("section"); fe.parentNode.insertBefore(wf, fe);
     }
     var ticket;
     if (past) ticket = '<p class="ev-flag">' + esc(t("This event has taken place.")) + "</p>";
