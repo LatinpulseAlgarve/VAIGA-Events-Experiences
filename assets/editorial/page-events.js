@@ -301,7 +301,7 @@
         var sp = ev.stripText && ev.description ? ev.description.split(/\n\s*\n/).map(function (x) { return t(x); }) : [];
         var sTxt = "";
         var nwTail = function (x) {
-          var k = ["entrepreneurs can", "there\u2019s something"], i = -1;
+          var k = ["meet interesting people", "entrepreneurs can", "there\u2019s something"], i = -1;
           for (var q = 0; q < k.length && i < 0; q++) i = x.indexOf(k[q]);
           return i > 0 ? esc(x.slice(0, i).replace(/\s+$/, "")) + ' <span class="evp-nw">' + esc(x.slice(i)) + "</span>" : esc(x);
         };
