@@ -396,12 +396,7 @@ body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp
   body.evp-nobar .evp-lapimg{margin-bottom:0!important}
 }
 
-/* Golvende onderrand header-banner (besluit gebruiker 2026-12-08): de navy balk loopt zacht over in het crème blok eronder, geen rechte afgesneden rand. Alleen laptop/tablet; op de telefoon staat de tekst vaiga.eu te dicht op de rand. */
+/* Header-banner loopt naar beneden door (besluit gebruiker 2026-12-08): de navy balk is onderaan langer gemaakt met een lange zachte golf die overloopt in het crème blok eronder; de banner zelf is niet ingekort. Alleen laptop/tablet; op de telefoon staat de tekst vaiga.eu te dicht op de rand. */
 @media (min-width:701px){
-  .evp-banner img{
-    -webkit-mask-image:linear-gradient(#000,#000),url(wave-mask.svg);mask-image:linear-gradient(#000,#000),url(wave-mask.svg);
-    -webkit-mask-repeat:no-repeat,repeat-x;mask-repeat:no-repeat,repeat-x;
-    -webkit-mask-size:100% calc(100% - 23px),clamp(360px,42vw,760px) 24px;mask-size:100% calc(100% - 23px),clamp(360px,42vw,760px) 24px;
-    -webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%;
-  }
+  main figure.evp-banner::after{content:"";position:static;inset:auto;display:block;width:auto;height:clamp(56px,6.5vw,128px);background:url(../img/events/latinova-header-ext.png?v=20261208a) 0 0/100% 100% no-repeat;-webkit-mask:url(wave-long.svg) 0 0/100% 100% no-repeat;mask:url(wave-long.svg) 0 0/100% 100% no-repeat}
 }
