@@ -1388,3 +1388,9 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 .next .cal-link:hover,.next .cal-link:focus-visible{background:#173F50;color:#fff}
 .next .agenda .poster:not(#x){aspect-ratio:auto;overflow:visible}
 .next .agenda .poster:not(#x) a,.next .agenda .poster:not(#x) img{height:auto;object-fit:contain}
+
+/* v196: geen blauw meer achter/boven de foto; de groene streep loopt een stukje over de foto (besluit gebruiker 2026-12-08) */
+main section.exp3 .exp-wave .wb{display:none}
+main section.exp3{overflow:visible!important;z-index:2!important}
+main section.exp3 .exp-wave{bottom:calc(clamp(40px,5vw,70px) * -.45);z-index:3;pointer-events:none}
+.quiet{background:transparent!important}
