@@ -353,6 +353,12 @@
             (P.title ? '<svg class="evp-st-wave" viewBox="0 0 1918 1080" aria-hidden="true" focusable="false">' + onPath("evp-w1", P.title, title, "w-h") + onPath("evp-w2", P.q, cta[0] || "", "w-q") + onPath("evp-w3", P.cta, cta[1] || "", "w-c", showJoin0) + "</svg>" : "");
         }
         sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="1080" alt="" loading="lazy" decoding="async">' + (sTxt ? '<div class="evp-st">' + sTxt + "</div>" : "");
+        if (sTxt && !lang && ev.ctaImg && showJoin0) {
+          sf.classList.add("evp-ctaimg");
+          var stEl = sf.querySelector(".evp-st"), aft = document.createElement("div"); aft.className = "evp-st-after";
+          ["evp-st-q", "evp-st-cta"].forEach(function (c) { var n = stEl.querySelector("." + c); if (n) aft.appendChild(n); });
+          sf.appendChild(aft);
+        }
         var oldWhat = $(".evp-what"); if (oldWhat) oldWhat.remove();
         if (ev.whatImg && !lang) {
           var wh = document.createElement("figure"); wh.className = "evp-what";
