@@ -179,7 +179,7 @@
     return u ? '<a class="ev-chip ev-route" rel="noopener" href="' + u + '">' + esc(t("Navigate")) + "</a>" : "";
   }
   function row(e) {
-    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + media(e, false) + "</div></div>" +
+    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '"><a class="ev-plink" href="' + link(e) + '" aria-label="' + esc(t("Explore event") + ": " + e.title) + '">' + media(e, false) + "</a></div></div>" +
       '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + "</a>" + "</div></li>";
   }
   function drawList() {
