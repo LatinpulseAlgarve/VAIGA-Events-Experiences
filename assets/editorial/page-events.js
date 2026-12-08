@@ -317,7 +317,7 @@
           var jf = document.createElement("figure"); jf.className = "evp-strip2";
           var mq = preview ? "&preview=1" : "";
           jf.innerHTML = '<span class="evp-s2w"><img src="' + esc(ev.stripBelow) + '" width="1024" height="361" decoding="async" alt="' + esc(t("Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.")) + '">' +
-            '<a class="evp-s2a" href="contact.html?topic=lat_musician' + mq + '" aria-label="' + esc(t("MUSICIAN") + ": " + t("Express your interest")) + '"></a><a class="evp-s2a evp-s2dj" href="contact.html?topic=lat_dj' + mq + '" aria-label="' + esc(t("DJ") + ": " + t("Express your interest")) + '"></a><a class="evp-s2a evp-s2food" href="contact.html?topic=lat_food' + mq + '" aria-label="' + esc(t("FOOD & DRINKS") + ": " + t("Join as a food vendor")) + '"></a></span>';
+            '<a class="evp-s2a" href="contact.html?topic=lat_musician' + mq + '" aria-label="' + esc(t("MUSICIAN") + ": " + t("Express your interest")) + '"></a><a class="evp-s2a evp-s2dj" href="contact.html?topic=lat_dj' + mq + '" aria-label="' + esc(t("DJ") + ": " + t("Express your interest")) + '"></a><a class="evp-s2a evp-s2food" href="contact.html?topic=lat_food' + mq + '" aria-label="' + esc(t("FOOD & DRINKS") + ": " + t("Join as a food vendor")) + '"></a><a class="evp-s2a evp-s2mk" href="contact.html?topic=lat_market' + mq + '" aria-label="' + esc(t("MARKET & PRODUCTS") + ": " + t("Join as an exhibitor")) + '"></a></span>';
           headSec.parentNode.insertBefore(jf, headSec);
         }
       }

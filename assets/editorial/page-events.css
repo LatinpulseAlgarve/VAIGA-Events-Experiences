@@ -193,6 +193,7 @@
 .evp-s2a{position:absolute;left:2%;top:44%;width:24%;height:55%;border-radius:10px;cursor:pointer}
 .evp-s2dj{left:27%}
 .evp-s2food{left:51.5%;width:21.5%}
+.evp-s2mk{left:75%;width:23%}
 .evp-s2a:hover,.evp-s2a:focus-visible{outline:3px solid #173F50;outline-offset:2px}
 .evp-st{padding:clamp(22px,5vw,36px) clamp(20px,5vw,48px) clamp(26px,5vw,44px);color:#29251F;text-align:center}
 .evp-st-h{margin:0 0 6px;font:600 clamp(1.8rem,6vw,2.4rem)/1.1 "Fraunces",Georgia,serif;color:#173F50}
