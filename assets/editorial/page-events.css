@@ -421,3 +421,11 @@ body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp
 
 @media (max-width:999px){.evp-st-q .evp-qs{display:block}}
 @media (max-width:999px){.evp-st-q .evp-q2{display:none}}
+
+/* Latinova telefoon/tablet: knop "We'd love to hear from you" en "Come as you are" dichter bij elkaar (2026-12-08) */
+@media (max-width:999px){
+  body.evp-nobar .evp-st-after{padding-bottom:0}
+  body.evp-nobar .evp-strip2{padding-top:0;margin-top:0}
+  body.evp-nobar .evp-lt{padding-top:0}
+  body.evp-nobar .evp-strip{margin-bottom:0}
+}
