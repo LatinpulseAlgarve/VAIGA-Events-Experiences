@@ -295,3 +295,5 @@ body.evp-nobar .evp-strip{margin-top:clamp(18px,3.4vw,52px)!important}
 @media(min-width:1000px){.evp-jg .evp-items.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.evp-jg .evp-items.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:999px){.evp-strip img{height:clamp(90px,26vw,200px)}}
 @media(min-width:600px) and (max-width:999px){.evp-jg .evp-items.c3>li:nth-child(3):not(#x){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
+/* telefoon: blauwe rand van de flyer (18 px van 1080) wegsnijden; laptop blijft de brede banner */
+@media (max-width:700px){.evp-banner{overflow:hidden}.evp-banner picture img{width:103.7%;max-width:none;margin:-1.85% 0 -1.85% -1.85%}}
