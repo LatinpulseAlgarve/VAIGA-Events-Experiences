@@ -1373,3 +1373,4 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 
 /* v192: blok "Don't miss a thing!" zonder omlijning (besluit gebruiker 2026-12-08) */
 .k-head form.fly{border:0!important;border-radius:0!important}
+.ev-plink{display:block;color:inherit;text-decoration:none;border:0}
