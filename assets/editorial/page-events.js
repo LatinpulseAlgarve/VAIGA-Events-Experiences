@@ -17,6 +17,7 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.": ["Vamos fazer o LATINOVA acontecer juntos! Muitos talentos. Muitas culturas. Um só ponto de encontro. No palco e no mercado: músico, DJ, comida e bebidas, mercado e produtos.", "¡Hagamos que LATINOVA suceda juntos! Muchos talentos. Muchas culturas. Un punto de encuentro. En el escenario y en el mercado: músico, DJ, comida y bebidas, mercado y productos.", "Laten we LATINOVA samen laten gebeuren! Veel talent. Veel culturen. Één ontmoetingsplek. Op het podium en op de markt: muzikant, DJ, eten en drinken, markt en producten."],
     "Date provisional": ["Data provisória", "Fecha provisional", "Datum onder voorbehoud"],
     "The date of this event is provisional and may still change. We will confirm it as soon as possible.": ["A data deste evento é provisória e ainda pode mudar. Confirmaremos assim que possível.", "La fecha de este evento es provisional y todavía puede cambiar. La confirmaremos lo antes posible.", "De datum van dit evenement is onder voorbehoud en kan nog wijzigen. We bevestigen hem zo snel mogelijk."],
     "LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences.": ["LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música ao vivo, sabores latinos, mercado de cultura e experiências.", "LATINOVA – Ritmos do Mundo, 25 de abril de 2027, Muralhas de Faro, Faro, Portugal. Música en vivo, sabores latinos, mercado de cultura y experiencias.", "LATINOVA – Ritmos do Mundo, 25 april 2027, Muralhas de Faro, Faro, Portugal. Live muziek, Latijnse smaken, cultuurmarkt en belevenissen."],
@@ -311,6 +312,12 @@
         }
         sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="1080" alt="" loading="lazy" decoding="async">' + (sTxt ? '<div class="evp-st">' + sTxt + "</div>" : "");
         headSec.parentNode.insertBefore(sf, headSec);
+        var oldJ = $(".evp-strip2"); if (oldJ) oldJ.remove();
+        if (ev.stripBelow) {
+          var jf = document.createElement("figure"); jf.className = "evp-strip2";
+          jf.innerHTML = '<img src="' + esc(ev.stripBelow) + '" width="1024" height="361" decoding="async" alt="' + esc(t("Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.")) + '">';
+          headSec.parentNode.insertBefore(jf, headSec);
+        }
       }
     }
     if (ev.status === "provisional") {
