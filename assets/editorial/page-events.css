@@ -245,3 +245,5 @@ body.evp-nobar .mast .tools{pointer-events:auto;margin-left:0}
 body.evp-nobar .mast .lang-btn,body.evp-nobar .mast .menu-btn{background:#F3EBDD;box-shadow:0 1px 6px rgba(0,0,0,.18)}
 body.evp-nobar .evp-notice{padding-right:210px}
 @media (max-width:700px){body.evp-nobar .evp-notice{padding-right:16px;padding-top:62px}}
+
+@media (min-width:1000px){.evp-st-body .evp-nw{display:block;white-space:nowrap}}
