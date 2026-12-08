@@ -1360,4 +1360,13 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 .next .agenda .poster.tall img,.ev-card.event img.ev-pimg:not(#x){border:0!important;background:#FCF0E0;box-sizing:border-box;border-radius:0!important;filter:none}
 
 /* Latinova poster v4 (square 1:1): the navy frame (1.67% of the width, like the other flyers) is part of the image, so no extra CSS border */
-.next .agenda .poster.tall img[src*="latinova-poster-v4"],img.ev-pimg[src*="latinova-poster-v4"]:not(#x):not(#y){border:0!important}
+.next .agenda .poster.tall img[src*="latinova-poster-v5"],img.ev-pimg[src*="latinova-poster-v5"]:not(#x):not(#y){border:0!important}
+
+/* v191: geen blauwe rand rond flyers (besluit gebruiker 2026-12-08); de Latinova-poster is zonder ingebakken rand bijgesneden (v5) */
+.rf::before{display:none!important}.rf>*,.rf>.rf-url{translate:none!important}
+.ev-thumb img,.ev-card.event img.ev-pimg,.poster img,.evp-poster img{border:0!important;outline:0!important}
+.ev-card.event:has(.rfx){display:block!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;translate:none!important;max-width:560px}
+.ev-card.event:has(.rfx) .ev-info{display:none}
+.ev-card.event:has(.rfx) .ev-thumb{max-width:none;background:none!important;border:0!important;padding:0!important;width:100%}
+.ev-list>li:has(.rfx){display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+@media(max-width:600px){.ev-list>li:has(.rfx){align-items:center}}
