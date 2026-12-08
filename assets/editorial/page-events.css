@@ -188,7 +188,10 @@
 .evp-strip{margin:0;padding:0;background:#F3EBDD;position:relative;container-type:inline-size}
 .evp-strip img{display:block;width:100%;height:auto}
 .evp-strip2{margin:0;padding:clamp(18px,3vw,44px) clamp(14px,4vw,48px) clamp(26px,4vw,56px);background:#FBFAF6;line-height:0;text-align:center}
-.evp-strip2 img{display:inline-block;width:100%;max-width:1024px;height:auto}
+.evp-s2w{position:relative;display:inline-block;width:100%;max-width:1024px}
+.evp-strip2 img{display:block;width:100%;height:auto}
+.evp-s2a{position:absolute;left:2%;top:44%;width:24%;height:55%;border-radius:10px;cursor:pointer}
+.evp-s2a:hover,.evp-s2a:focus-visible{outline:3px solid #173F50;outline-offset:2px}
 .evp-st{padding:clamp(22px,5vw,36px) clamp(20px,5vw,48px) clamp(26px,5vw,44px);color:#29251F;text-align:center}
 .evp-st-h{margin:0 0 6px;font:600 clamp(1.8rem,6vw,2.4rem)/1.1 "Fraunces",Georgia,serif;color:#173F50}
 .evp-st-wave{display:none}
