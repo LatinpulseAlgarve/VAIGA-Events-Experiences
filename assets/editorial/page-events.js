@@ -322,6 +322,7 @@
           if (ev.stripBelow2) jf.innerHTML += '<span class="evp-s2w"><img src="' + esc(ev.stripBelow2) + '" width="2046" height="744" decoding="async" alt="' + esc(t("Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu")) + '"><a class="evp-s2a evp-s2sp" href="contact.html?topic=lat_sponsor' + mq + '" aria-label="' + esc(t("SPONSOR") + ": " + t("Explore partnership")) + '"></a><a class="evp-s2a evp-s2vo" href="contact.html?topic=lat_volunteer' + mq + '" aria-label="' + esc(t("VOLUNTEER") + ": " + t("Join our team")) + '"></a><a class="evp-s2a evp-s2id" href="contact.html?topic=lat_other' + mq + '" aria-label="' + esc(t("OTHER IDEAS") + ": " + t("Tell us your idea")) + '"></a></span>';
           headSec.parentNode.insertBefore(jf, headSec);
         }
+        if (ev.stripOnly) { headSec.classList.add("evp-sronly"); var bodySec = $(".ev-body"); if (bodySec) bodySec.hidden = true; }
       }
     }
     if (ev.status === "provisional") {
