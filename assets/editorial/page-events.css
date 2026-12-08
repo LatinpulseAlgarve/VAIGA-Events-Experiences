@@ -209,6 +209,7 @@
   .evp-st-body{left:19.5%;width:62.5%;top:14%;height:58%;max-width:none;display:flex;flex-direction:column;justify-content:center}
   .evp-st-body p{font-size:1.35cqw;line-height:1.36;margin:0 0 .5em}
   .evp-st-body p:last-child{margin:0}
+  .evp-st-body .evp-st-r{position:relative;left:3cqw}
   .evp-st-q{left:21%;width:60%;top:73.4%;height:9.9%;display:flex;align-items:center;justify-content:center;font:700 1.55cqw/1.2 "Lato",sans-serif;color:#29251F;text-align:center}
   .evp-st-cta{left:5%;width:90%;top:84.9%;height:13.2%;display:flex;align-items:center;justify-content:center;background:none;color:#173F50;font-size:1.5cqw;font-weight:700;padding:0;border-radius:0;text-align:center}
 }
