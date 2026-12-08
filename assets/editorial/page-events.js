@@ -354,6 +354,12 @@
           var jf = document.createElement("figure"); jf.className = "evp-strip2";
           jf.innerHTML = '<div class="evp-lt"><p class="evp-lt-k">' + esc(t("Come as you are")) + '</p><h2 class="evp-lt-h" id="evp-lt-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="evp-lt-s">' + esc(t("Many talents. Many cultures. One meeting place.")).replace(/\s+([^.]+\.)$/, "<br>$1") + '</p><p class="evp-lt-p">' + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + '</p></div>' + '<div class="evp-jg">' + joinGroups() + "</div>";
           headSec.parentNode.insertBefore(jf, headSec);
+          var oldClose = $(".evp-close"); if (oldClose) oldClose.remove();
+          if (!lang) {
+            var cf = document.createElement("figure"); cf.className = "evp-close";
+            cf.innerHTML = '<img src="assets/img/events/latinova-join-bar-2580.webp?v=20261208a" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
+            headSec.parentNode.insertBefore(cf, headSec);
+          }
         }
         if (ev.stripOnly) { headSec.classList.add("evp-sronly"); var bodySec = $(".ev-body"); if (bodySec) bodySec.hidden = true; }
       }
