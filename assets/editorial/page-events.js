@@ -298,11 +298,16 @@
         var sp = ev.stripText && ev.description ? ev.description.split(/\n\s*\n/).map(function (x) { return t(x); }) : [];
         var sTxt = "";
         if (sp.length > 2) {
-          var cta = sp[sp.length - 1].split("\n");
-          sTxt = '<div class="evp-st-head"><h2 class="evp-st-h" id="evp-strip-h">' + esc(t(ev.descTitle || "About this event")) + '</h2><p class="evp-st-tag">' + esc(sp[0]) + "</p></div>" +
+          var cta = sp[sp.length - 1].split("\n"), P = ev.stripPaths || {}, title = t(ev.descTitle || "About this event");
+          var onPath = function (id, d, txt, cls, link) {
+            var tx = '<text class="' + cls + '" text-anchor="middle" dominant-baseline="central"><textPath href="#' + id + '" startOffset="50%">' + esc(txt) + "</textPath></text>";
+            return '<path id="' + id + '" d="' + d + '" fill="none"/>' + (link ? '<a href="#evp-join-h" tabindex="-1">' + tx + "</a>" : tx);
+          };
+          sTxt = '<div class="evp-st-head"><h2 class="evp-st-h" id="evp-strip-h">' + esc(title) + "</h2></div>" +
             '<div class="evp-st-body">' + sp.slice(1, -1).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
             '<p class="evp-st-q">' + esc(cta[0] || "") + "</p>" +
-            (showJoin0 ? '<a class="evp-st-cta" href="#evp-join-h">' + esc(cta[1] || "") + "</a>" : '<p class="evp-st-cta">' + esc(cta[1] || "") + "</p>");
+            (showJoin0 ? '<a class="evp-st-cta" href="#evp-join-h">' + esc(cta[1] || "") + "</a>" : '<p class="evp-st-cta">' + esc(cta[1] || "") + "</p>") +
+            (P.title ? '<svg class="evp-st-wave" viewBox="0 0 1918 1080" aria-hidden="true" focusable="false">' + onPath("evp-w1", P.title, title, "w-h") + onPath("evp-w2", P.q, cta[0] || "", "w-q") + onPath("evp-w3", P.cta, cta[1] || "", "w-c", showJoin0) + "</svg>" : "");
         }
         sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="1080" alt="" loading="lazy" decoding="async">' + (sTxt ? '<div class="evp-st">' + sTxt + "</div>" : "");
         headSec.parentNode.insertBefore(sf, headSec);
