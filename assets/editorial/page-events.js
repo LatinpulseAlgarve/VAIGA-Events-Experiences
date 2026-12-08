@@ -417,7 +417,7 @@
           }
           // laptop: kop en knop direct onder de laatste alinea, i.p.v. op een vaste plek (2026-12-08)
           var fitAfter = function () {
-            if (window.innerWidth < 1000) { aft.style.marginTop = ""; return; }
+            if (window.innerWidth < 701) { aft.style.marginTop = ""; return; }
             var ps = stEl.querySelectorAll(".evp-st-body p"), last = ps[ps.length - 1], im = sf.querySelector(":scope>img");
             if (!last || !im) return;
             var sw = sf.getBoundingClientRect().width;
