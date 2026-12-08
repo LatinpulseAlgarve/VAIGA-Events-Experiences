@@ -1405,3 +1405,7 @@ footer.label span:not(:first-child){color:#E4EBDD!important}
 main section.exp3 a.card h3::after{display:none!important;content:none!important}
 main section.exp3 a.card .tx{border-left:0!important}
 .exp3 a.card,.exp3 a.card:nth-child(n){border-top:0!important}
+
+/* v199: "Explore this event" lichter (zacht salie met petrol tekst), zodat de flyer de aandacht houdt (besluit gebruiker 2026-12-08) */
+.next a.explore:not(#x){background:#D5DFD0;color:#173F50;box-shadow:none}
+.next a.explore:not(#x):hover,.next a.explore:not(#x):focus-visible{background:#C3D3BC;color:#173F50}
