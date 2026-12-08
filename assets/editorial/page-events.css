@@ -208,6 +208,10 @@
 .evp-st-body p{margin:0 0 .85em;font-size:1.1rem;line-height:1.6}
 .evp-st-q{margin:22px auto 14px;font:600 1.25rem/1.35 "Fraunces",Georgia,serif;color:#173F50}
 .evp-st-cta{display:inline-block;margin:0;padding:12px 22px;background:#173F50;color:#fff;font-weight:700;font-size:1.05rem;line-height:1.4;border-radius:4px;text-decoration:none}
+.evp-st-cta.evp-st-img{display:block;padding:0;background:none;border-radius:0}
+.evp-st-cta.evp-st-img img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+@media (max-width:999px){.evp-strip .evp-st-cta.evp-st-img img{height:auto}}
+@media (min-width:1000px){.evp-st-cta.evp-st-img img{display:none}}
 @media (max-width:999px){.evp-strip img{height:clamp(120px,34vw,220px);object-fit:cover;object-position:center top}}
 @media (min-width:1000px){
   .evp-st{position:absolute;inset:0;padding:0;font-size:1.2cqw}
