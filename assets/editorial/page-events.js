@@ -288,7 +288,7 @@
   function drawDetail() {
     var titleEl = $("[data-event-title]"), metaEl = $("[data-event-meta]"), back = $("[data-event-back]");
     if (back) back.textContent = t("Events");
-    if (ev && ev.offline && !privatePreview) {
+    if (ev && ev.offline && !privatePreview && !(ev.laptopOnline && window.matchMedia("(min-width:1000px)").matches)) {
       var nr = document.createElement("meta"); nr.name = "robots"; nr.content = "noindex"; document.head.appendChild(nr);
       titleEl.textContent = ev.title; metaEl.hidden = true;
       detail.innerHTML = '<div class="empty ev-empty"><p>' + esc(t("The information page for this event is being worked on and will be back soon.")) + '</p><a class="go" href="events.html">' + esc(t("Upcoming events")) + '</a></div>';
@@ -449,4 +449,6 @@
   }
   render();
   $$("[data-lang]").forEach(function (b) { b.addEventListener("click", render); });
+  /* Latinova: laptop online, telefoon/tablet nog niet (wacht op goedkeuring): opnieuw tekenen als de breedte de 1000 px-grens over gaat */
+  if (window.matchMedia) { var lmq = window.matchMedia("(min-width:1000px)"); var lrd = function () { if (ev && ev.laptopOnline) render(); }; if (lmq.addEventListener) lmq.addEventListener("change", lrd); }
 })();
