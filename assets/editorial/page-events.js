@@ -27,6 +27,7 @@
     "You don't need to dance, speak Spanish or know the Latin scene. Come as you are, with your curiosity, your friends and your good mood. Everyone is welcome.": ["Não precisa de saber dançar, falar espanhol ou conhecer a cena latina. Venha como é, com a sua curiosidade, os seus amigos e o seu bom humor. Todos são bem-vindos.", "No hace falta saber bailar, hablar español ni conocer la escena latina. Ven como eres, con tu curiosidad, tus amigos y tu buen humor. Todos son bienvenidos.", "Je hoeft niet te kunnen dansen, geen Spaans te spreken en de Latijnse scene niet te kennen. Kom gewoon zoals je bent, met je nieuwsgierigheid, je vrienden en je goede humeur. Iedereen is welkom."],
     "Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu": ["Nos bastidores: patrocinador, voluntário, outras ideias. Junte-se ao LATINOVA! Música. Comida. Cultura. Pessoas. Vamos celebrar juntos em Faro! VAIGA Events & Experiences, info@vaiga.eu", "Entre bastidores: patrocinador, voluntario, otras ideas. ¡Únete a LATINOVA! Música. Comida. Cultura. Gente. ¡Celebremos juntos en Faro! VAIGA Events & Experiences, info@vaiga.eu", "Achter de schermen: sponsor, vrijwilliger, andere ideeën. Doe mee met LATINOVA! Muziek. Eten. Cultuur. Mensen. Laten we samen feesten in Faro! VAIGA Events & Experiences, info@vaiga.eu"],
     "Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.": ["Vamos fazer o LATINOVA acontecer juntos! Muitos talentos. Muitas culturas. Um só ponto de encontro. No palco e no mercado: músico, DJ, comida e bebidas, mercado e produtos.", "¡Hagamos que LATINOVA suceda juntos! Muchos talentos. Muchas culturas. Un punto de encuentro. En el escenario y en el mercado: músico, DJ, comida y bebidas, mercado y productos.", "Laten we LATINOVA samen laten gebeuren! Veel talent. Veel culturen. Één ontmoetingsplek. Op het podium en op de markt: muzikant, DJ, eten en drinken, markt en producten."],
+    "The information page for this event is being worked on and will be back soon.": ["A página de informação deste evento está a ser trabalhada e voltará em breve.", "La página de información de este evento está en preparación y volverá pronto.", "Er wordt gewerkt aan de informatiepagina van dit evenement; hij komt snel terug."],
     "Information about Latinova": ["Informação sobre o Latinova", "Información sobre Latinova", "Informatie over Latinova"],
     "This page is still being worked on.": ["Estamos a trabalhar nesta página.", "Estamos trabajando en esta página.", "Aan deze pagina wordt nog gewerkt."],
     "Date provisional": ["Data provisória", "Fecha provisional", "Datum onder voorbehoud"],
@@ -210,7 +211,8 @@
   if (detail) {
     var eventId = params.get("e") === "vaiga-latinova-2027-04-25" ? "latinova-2027-04-25" : params.get("e");
     var pm = location.pathname.match(/\/event\.([a-z0-9-]+?)(?:\.html)?$/);
-    if (!eventId && pm) eventId = pm[1];
+    if (!eventId && pm) eventId = pm[1].replace(/-voorbeeld-[a-z0-9]+$/, "");
+    var privatePreview = /-voorbeeld-[a-z0-9]+(?:\.html)?$/.test(location.pathname);
     ev = all().filter(function (e) { return e.id === eventId; })[0] || null;
     if (!ev) { var rm = document.createElement("meta"); rm.name = "robots"; rm.content = "noindex"; document.head.appendChild(rm); }
     else { url = (C.siteUrl || location.origin) + (ev.url ? "/" + ev.url.replace(/\.html$/, "") : "/event?e=" + encodeURIComponent(ev.id)); head(); }
@@ -283,6 +285,12 @@
   function drawDetail() {
     var titleEl = $("[data-event-title]"), metaEl = $("[data-event-meta]"), back = $("[data-event-back]");
     if (back) back.textContent = t("Events");
+    if (ev && ev.offline && !privatePreview) {
+      var nr = document.createElement("meta"); nr.name = "robots"; nr.content = "noindex"; document.head.appendChild(nr);
+      titleEl.textContent = ev.title; metaEl.hidden = true;
+      detail.innerHTML = '<div class="empty ev-empty"><p>' + esc(t("The information page for this event is being worked on and will be back soon.")) + '</p><a class="go" href="events.html">' + esc(t("Upcoming events")) + '</a></div>';
+      return;
+    }
     if (!ev) {
       titleEl.textContent = t("Event not found"); metaEl.textContent = t("This event does not exist (anymore) or the link is incomplete.");
       detail.innerHTML = '<div class="empty ev-empty"><p>' + esc(t("Have a look at all upcoming VAIGA events.")) + '</p><a class="go" href="events.html">' + esc(t("Upcoming events")) + '</a></div>';
