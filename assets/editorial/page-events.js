@@ -291,6 +291,12 @@
       var bAlt = esc(t("LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences."));
       bf.innerHTML = '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 1086w, ' + esc(ev.banner) + ' 2172w" sizes="100vw" width="2172" height="724" alt="' + bAlt + '" fetchpriority="high" decoding="async">';
       var headSec = titleEl.closest("section"); headSec.parentNode.insertBefore(bf, headSec);
+      var oldStrip = $(".evp-strip"); if (oldStrip) oldStrip.remove();
+      if (ev.strip) {
+        var sf = document.createElement("figure"); sf.className = "evp-strip";
+        sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="820" alt="" loading="lazy" decoding="async">';
+        headSec.parentNode.insertBefore(sf, headSec);
+      }
     }
     if (ev.status === "provisional") {
       var nf = document.createElement("p"); nf.className = "evp-notice"; nf.setAttribute("role", "note");

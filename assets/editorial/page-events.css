@@ -185,6 +185,8 @@
 /* Eventheader (2026-12-07): brede banner boven de titelband, rechte randen, volle breedte */
 .evp-banner{margin:0;padding:0;background:#F3EBDD;line-height:0}
 .evp-banner img{display:block;width:100%;height:auto;}
+.evp-strip{margin:0;padding:0;background:#F3EBDD;line-height:0}
+.evp-strip img{display:block;width:100%;height:auto}
 
 .evp-top.evp-nopost{grid-template-columns:minmax(0,1fr)!important}
 
