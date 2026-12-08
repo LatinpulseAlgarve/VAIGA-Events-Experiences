@@ -293,7 +293,7 @@
 
 /* Festa Retro flyer on the home page: same design as Latinova, next date (every 2nd Saturday, from January 2027) */
 (function () {
-  var img = document.querySelector('.poster img[src*="festa-retro"]'); if (!img) return;
+  var img = document.querySelector('.poster img[src*="festa-retro"]'); if (!img) return; return; /* new static flyer (festa-retro-v4) is shown as is */
   var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = new Date(2027, 0, 1), d = null;
   for (var i = 0; i < 24 && !d; i++) { var f = new Date(now.getFullYear(), now.getMonth() + i, 1), c = new Date(f.getFullYear(), f.getMonth(), 8 + (13 - f.getDay()) % 7); if (c >= today && c >= from) d = c; }
   if (!d) return;
