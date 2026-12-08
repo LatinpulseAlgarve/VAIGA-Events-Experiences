@@ -275,7 +275,7 @@
   function joinBlock() {
     return '<section class="evp-join" aria-labelledby="evp-join-h"><div class="evp-join-head"><div><h2 class="evp-join-h" id="evp-join-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2>' +
       '<svg class="evp-swoosh" viewBox="0 0 300 14" aria-hidden="true" focusable="false"><path d="M3 10C70 3 170 2 297 8" fill="none" stroke="#70A83B" stroke-width="5" stroke-linecap="round"/></svg></div>' +
-      '<div class="evp-join-intro"><p class="evp-join-sub">' + esc(t("Many talents. Many cultures. One meeting place.")) + "</p><p>" +
+      '<div class="evp-join-intro"><p class="evp-join-sub">' + esc(t("Many talents. Many cultures. One meeting place.")).replace(/\s+([^.]+\.)$/, "<br>$1") + "</p><p>" +
       esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + "</p></div></div>" +
       joinGroups() + "</section>";
   }
@@ -334,7 +334,7 @@
         var oldJ = $(".evp-strip2"); if (oldJ) oldJ.remove();
         if (ev.stripBelow) {
           var jf = document.createElement("figure"); jf.className = "evp-strip2";
-          jf.innerHTML = '<div class="evp-lt"><p class="evp-lt-k">' + esc(t("Come as you are")) + '</p><h2 class="evp-lt-h" id="evp-lt-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="evp-lt-s">' + esc(t("Many talents. Many cultures. One meeting place.")) + '</p><p class="evp-lt-p">' + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + '</p></div>' + '<div class="evp-jg">' + joinGroups() + "</div>";
+          jf.innerHTML = '<div class="evp-lt"><p class="evp-lt-k">' + esc(t("Come as you are")) + '</p><h2 class="evp-lt-h" id="evp-lt-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="evp-lt-s">' + esc(t("Many talents. Many cultures. One meeting place.")).replace(/\s+([^.]+\.)$/, "<br>$1") + '</p><p class="evp-lt-p">' + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + '</p></div>' + '<div class="evp-jg">' + joinGroups() + "</div>";
           headSec.parentNode.insertBefore(jf, headSec);
         }
         if (ev.stripOnly) { headSec.classList.add("evp-sronly"); var bodySec = $(".ev-body"); if (bodySec) bodySec.hidden = true; }
