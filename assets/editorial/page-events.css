@@ -273,3 +273,25 @@ body.evp-nobar .evp-b2{margin-top:clamp(16px,2.6vw,40px)}
 .evp-lt-p{margin:0 auto;max-width:44ch;font:400 clamp(1.05rem,1.5vw,1.25rem)/1.5 "Lato",sans-serif;color:#29251F;text-wrap:balance}
 body.evp-nobar .evp-lt{max-width:1320px}
 body.evp-nobar .evp-strip{margin-top:clamp(18px,3.4vw,52px)!important}
+
+/* 2026-12-08: doe-mee-blok onder de strook als echte tekstkaarten (geen plaatjes met tekst): telefoon 1 kolom, tablet 2, laptop 4 + 3 */
+.evp-strip2{font-size:1rem;line-height:1.5}
+.evp-jg{display:grid;gap:clamp(32px,5vw,56px);max-width:1320px;margin:0 auto;padding:clamp(20px,3vw,40px) var(--pad,20px) clamp(36px,5vw,72px);text-align:left}
+.evp-jg .evp-group{gap:16px}
+.evp-jg .evp-gl{text-align:center;font-size:.95rem;color:#173F50;display:flex;align-items:center;gap:14px}
+.evp-jg .evp-gl::before,.evp-jg .evp-gl::after{content:"";flex:1;height:2px;background:#70A83B;opacity:.55;border-radius:2px}
+.evp-jg .evp-items{grid-template-columns:1fr;gap:16px}
+.evp-jg .evp-items>li:not(#x){background:#FFFFFF;border:1px solid rgba(23,63,80,.14);border-top:5px solid var(--ac,#70A83B);border-radius:12px;padding:22px 20px 22px;text-align:center;justify-items:center;grid-template-rows:auto auto auto 1fr auto}
+.evp-jg .evp-items>li:nth-child(1):not(#x){--ac:#1F5FB0}
+.evp-jg .evp-items>li:nth-child(2):not(#x){--ac:#4E9A2B}
+.evp-jg .evp-items.c4>li:nth-child(3):not(#x){--ac:#E8731C}
+.evp-jg .evp-items.c4>li:nth-child(4):not(#x){--ac:#C2185B}
+.evp-jg .evp-items.c3>li:nth-child(3):not(#x){--ac:#E8731C}
+.evp-jg .evp-ic{color:var(--ac,#5E9B2F);width:42px;height:42px}
+.evp-jg .evp-cat{color:#173F50}
+.evp-jg .evp-items .evp-btn{justify-self:stretch;width:100%;margin-top:14px;background:var(--ac,#173F50);border-color:var(--ac,#173F50);color:#fff;font-size:.85rem}
+.evp-jg .evp-items .evp-btn:hover,.evp-jg .evp-items .evp-btn:focus-visible{background:#173F50;border-color:#173F50;color:#fff}
+@media(min-width:600px){.evp-jg .evp-items,.evp-jg .evp-items.c4,.evp-jg .evp-items.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.evp-jg .evp-items.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.evp-jg .evp-items.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:999px){.evp-strip img{height:clamp(90px,26vw,200px)}}
+@media(min-width:600px) and (max-width:999px){.evp-jg .evp-items.c3>li:nth-child(3):not(#x){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}

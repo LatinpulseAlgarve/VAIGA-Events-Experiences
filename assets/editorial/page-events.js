@@ -249,7 +249,7 @@
     people: '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20v-2.5a5.5 5.5 0 0 1 11 0V20zM1.5 18v-1.5a3.5 3.5 0 0 1 4-3.4M22.5 18v-1.5a3.5 3.5 0 0 0-4-3.4"/>',
     bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/>'
   };
-  function joinBlock() {
+  function joinGroups() {
     var q = preview ? "&preview=1" : "";
     var onStage = [
       ["mic", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Express your interest", "lat_musician"],
@@ -267,11 +267,15 @@
         '<h4 class="evp-cat">' + esc(t(x[1])) + '</h4><p class="evp-sayline">' + esc(t(x[2])) + "</p><p>" + esc(t(x[3])) + '</p><a class="evp-btn" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
     };
     var group = function (label, list, cls) { return '<div class="evp-group"><h3 class="evp-gl">' + esc(t(label)) + '</h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
+    return group("On stage and at the market", onStage, "c4") + group("Behind the scenes", behind, "c3");
+  }
+
+  function joinBlock() {
     return '<section class="evp-join" aria-labelledby="evp-join-h"><div class="evp-join-head"><div><h2 class="evp-join-h" id="evp-join-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2>' +
       '<svg class="evp-swoosh" viewBox="0 0 300 14" aria-hidden="true" focusable="false"><path d="M3 10C70 3 170 2 297 8" fill="none" stroke="#70A83B" stroke-width="5" stroke-linecap="round"/></svg></div>' +
       '<div class="evp-join-intro"><p class="evp-join-sub">' + esc(t("Many talents. Many cultures. One meeting place.")) + "</p><p>" +
       esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + "</p></div></div>" +
-      group("On stage and at the market", onStage, "c4") + group("Behind the scenes", behind, "c3") + "</section>";
+      joinGroups() + "</section>";
   }
 
   function drawDetail() {
@@ -328,11 +332,7 @@
         var oldJ = $(".evp-strip2"); if (oldJ) oldJ.remove();
         if (ev.stripBelow) {
           var jf = document.createElement("figure"); jf.className = "evp-strip2";
-          var mq = preview ? "&preview=1" : "";
-          jf.innerHTML = '<div class="evp-lt"><p class="evp-lt-k">' + esc(t("Come as you are")) + '</p><h2 class="evp-lt-h" id="evp-lt-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="evp-lt-s">' + esc(t("Many talents. Many cultures. One meeting place.")) + '</p><p class="evp-lt-p">' + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + '</p></div>' +
-            '<div class="evp-b evp-b1"><span class="evp-s2w"><img src="' + esc(ev.stripBelow) + '" width="2048" height="598" decoding="async" alt="' + esc(t("Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.")) + '">' +
-            '<a class="evp-s2a" href="contact.html?topic=lat_musician' + mq + '" aria-label="' + esc(t("MUSICIAN") + ": " + t("Express your interest")) + '"></a><a class="evp-s2a evp-s2dj" href="contact.html?topic=lat_dj' + mq + '" aria-label="' + esc(t("DJ") + ": " + t("Express your interest")) + '"></a><a class="evp-s2a evp-s2food" href="contact.html?topic=lat_food' + mq + '" aria-label="' + esc(t("FOOD & DRINKS") + ": " + t("Join as a food vendor")) + '"></a><a class="evp-s2a evp-s2mk" href="contact.html?topic=lat_market' + mq + '" aria-label="' + esc(t("MARKET & PRODUCTS") + ": " + t("Join as an exhibitor")) + '"></a></span></div>'
-          if (ev.stripBelow2) jf.innerHTML += '<div class="evp-b evp-b2"><span class="evp-s2w"><img src="' + esc(ev.stripBelow2) + '" width="2046" height="652" decoding="async" alt="' + esc(t("Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu")) + '"><a class="evp-s2a evp-s2sp" href="contact.html?topic=lat_sponsor' + mq + '" aria-label="' + esc(t("SPONSOR") + ": " + t("Explore partnership")) + '"></a><a class="evp-s2a evp-s2vo" href="contact.html?topic=lat_volunteer' + mq + '" aria-label="' + esc(t("VOLUNTEER") + ": " + t("Join our team")) + '"></a><a class="evp-s2a evp-s2id" href="contact.html?topic=lat_other' + mq + '" aria-label="' + esc(t("OTHER IDEAS") + ": " + t("Tell us your idea")) + '"></a></span></div>';
+          jf.innerHTML = '<div class="evp-lt"><p class="evp-lt-k">' + esc(t("Come as you are")) + '</p><h2 class="evp-lt-h" id="evp-lt-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="evp-lt-s">' + esc(t("Many talents. Many cultures. One meeting place.")) + '</p><p class="evp-lt-p">' + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + '</p></div>' + '<div class="evp-jg">' + joinGroups() + "</div>";
           headSec.parentNode.insertBefore(jf, headSec);
         }
         if (ev.stripOnly) { headSec.classList.add("evp-sronly"); var bodySec = $(".ev-body"); if (bodySec) bodySec.hidden = true; }
