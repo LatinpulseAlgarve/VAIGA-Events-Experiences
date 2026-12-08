@@ -305,3 +305,5 @@ body.evp-nobar .evp-strip{background:#FDF8EE!important}
 @media (max-width:700px){body.evp-nobar .evp-strip>img{display:none}}
 /* Latinova: kaarten met iconen vierkant (niet rond), zelfde crème zand als de pagina (2026-12-08) */
 body.evp-nobar .evp-jg .evp-items>li:not(#x){border-radius:0;background:#FDF8EE;box-shadow:none}
+/* Latinova: geen lijnen op de kaarten (rand en gekleurde streep boven) (2026-12-08) */
+body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0}
