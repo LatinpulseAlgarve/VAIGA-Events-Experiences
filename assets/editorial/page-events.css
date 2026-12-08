@@ -261,3 +261,4 @@ body.evp-nobar .evp-b2 img{mix-blend-mode:normal}
 body.evp-nobar .evp-b2{background-color:transparent;background-blend-mode:normal}
 body.evp-nobar .evp-b2{position:relative}
 body.evp-nobar .evp-b2::before{content:"";position:absolute;left:0;right:0;top:0;height:3.2%;z-index:1;pointer-events:none;background:linear-gradient(#FDF8EE,rgba(253,248,238,0))}
+body.evp-nobar .evp-b2{margin-top:clamp(16px,2.6vw,40px)}
