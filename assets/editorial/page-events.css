@@ -395,3 +395,13 @@ body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp
   body.evp-nobar .evp-has-lapimg{padding-bottom:0!important;margin-bottom:0!important}
   body.evp-nobar .evp-lapimg{margin-bottom:0!important}
 }
+
+/* Golvende onderrand header-banner (besluit gebruiker 2026-12-08): de navy balk loopt zacht over in het crème blok eronder, geen rechte afgesneden rand. Alleen laptop/tablet; op de telefoon staat de tekst vaiga.eu te dicht op de rand. */
+@media (min-width:701px){
+  .evp-banner img{
+    -webkit-mask-image:linear-gradient(#000,#000),url(wave-mask.svg);mask-image:linear-gradient(#000,#000),url(wave-mask.svg);
+    -webkit-mask-repeat:no-repeat,repeat-x;mask-repeat:no-repeat,repeat-x;
+    -webkit-mask-size:100% calc(100% - 23px),clamp(360px,42vw,760px) 24px;mask-size:100% calc(100% - 23px),clamp(360px,42vw,760px) 24px;
+    -webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%;
+  }
+}
