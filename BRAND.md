@@ -71,3 +71,6 @@ Het originele ontwerp blijft: groen blad #70B52C + navy letters #124A78 (op donk
 ## 7. Techniek in het kort
 
 Alleen HTML, CSS en vanilla JavaScript, geen framework of bouwstap. Stijl in `assets/redesign/theme.css` (bij elke wijziging `?v=` op alle pagina's ophogen). Teksten in `assets/editorial/copy.js` als [EN, PT, ES, NL]. Voorbeeldpagina van de stijl: `design-system.html`.
+
+## Homepage-kleurverdeling (besluit 2026-12-08)
+De homepage is één licht, samenhangend geheel: ca. 80% linnen/crème, 15% zacht salie, 5% petrol als accent. Geen donkere secties meer behalve de foto-strook en de footer. "Dates" (Next up + Featured event) staat op licht linnen met petrol tekst, serif-datum en petrol knoppen met witte tekst; posters volledig zichtbaar, zonder rand of schaduw. De posters brengen de kleur.
