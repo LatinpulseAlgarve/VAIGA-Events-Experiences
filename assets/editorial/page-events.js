@@ -265,10 +265,11 @@
       ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
       ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
-    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208a", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208a" };
-    var CARDALT = { lat_dj: "DJ. Bring your rhythm to LATINOVA. Are you a DJ with a passion for Latin and international music? Get in touch. Express your interest", lat_musician: "Musician. Bring your music to LATINOVA. Are you a singer, band or musician? We'd love to discover your sound. Express your interest" };
+    var CARDIMG = { lat_musician: "assets/img/events/latinova-card-musician-1024.webp?v=20261208a", lat_dj: "assets/img/events/latinova-card-dj-1308.webp?v=20261208a", lat_food: "assets/img/events/latinova-card-food-1413.webp?v=20261208a" };
+    var CARDSZ = { lat_musician: [1024, 884], lat_dj: [1308, 1236], lat_food: [1413, 1206] };
+    var CARDALT = { lat_food: "Food & drinks. Share your flavours. Restaurants, food trucks, caterers and creative food concepts are welcome. Join as a food vendor", lat_dj: "DJ. Bring your rhythm to LATINOVA. Are you a DJ with a passion for Latin and international music? Get in touch. Express your interest", lat_musician: "Musician. Bring your music to LATINOVA. Are you a singer, band or musician? We'd love to discover your sound. Express your interest" };
     var item = function (x) {
-      var ci = CARDIMG[x[5]] && !lang ? '<a class="evp-card-img" href="contact.html?topic=' + x[5] + q + '"><img src="' + CARDIMG[x[5]] + '" width="' + (x[5] === "lat_dj" ? "1308" : "1024") + '" height="' + (x[5] === "lat_dj" ? "1236" : "884") + '" alt="' + esc(CARDALT[x[5]]) + '" decoding="async"></a>' : "";
+      var ci = CARDIMG[x[5]] && !lang ? '<a class="evp-card-img" href="contact.html?topic=' + x[5] + q + '"><img src="' + CARDIMG[x[5]] + '" width="' + CARDSZ[x[5]][0] + '" height="' + CARDSZ[x[5]][1] + '" alt="' + esc(CARDALT[x[5]]) + '" decoding="async"></a>' : "";
       return '<li' + (ci ? ' class="evp-li-img"' : "") + '>' + ci + '<svg class="evp-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x[0]] + "</svg>" +
         '<h4 class="evp-cat">' + esc(t(x[1])) + '</h4><p class="evp-sayline">' + esc(t(x[2])) + "</p><p>" + esc(t(x[3])) + '</p><a class="evp-btn" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
     };
