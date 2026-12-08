@@ -286,6 +286,7 @@
     if (metaEl) { metaEl.textContent = ""; metaEl.hidden = true; }
     var oldNote = $(".evp-notice"); if (oldNote) oldNote.remove();
     var oldBanner = $(".evp-banner"); if (oldBanner) oldBanner.remove();
+    var showJoin0 = !!(ev.join && !past && ev.status !== "cancelled");
     if (ev.banner) {
       var bf = document.createElement("figure"); bf.className = "evp-banner";
       var bAlt = esc(t("LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences."));
@@ -293,8 +294,17 @@
       var headSec = titleEl.closest("section"); headSec.parentNode.insertBefore(bf, headSec);
       var oldStrip = $(".evp-strip"); if (oldStrip) oldStrip.remove();
       if (ev.strip) {
-        var sf = document.createElement("figure"); sf.className = "evp-strip";
-        sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="820" alt="" loading="lazy" decoding="async">';
+        var sf = document.createElement("section"); sf.className = "evp-strip"; sf.setAttribute("aria-labelledby", "evp-strip-h");
+        var sp = ev.stripText && ev.description ? ev.description.split(/\n\s*\n/).map(function (x) { return t(x); }) : [];
+        var sTxt = "";
+        if (sp.length > 2) {
+          var cta = sp[sp.length - 1].split("\n");
+          sTxt = '<div class="evp-st-head"><h2 class="evp-st-h" id="evp-strip-h">' + esc(t(ev.descTitle || "About this event")) + '</h2><p class="evp-st-tag">' + esc(sp[0]) + "</p></div>" +
+            '<div class="evp-st-body">' + sp.slice(1, -1).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+            '<p class="evp-st-q">' + esc(cta[0] || "") + "</p>" +
+            (showJoin0 ? '<a class="evp-st-cta" href="#evp-join-h">' + esc(cta[1] || "") + "</a>" : '<p class="evp-st-cta">' + esc(cta[1] || "") + "</p>");
+        }
+        sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="1080" alt="" loading="lazy" decoding="async">' + (sTxt ? '<div class="evp-st">' + sTxt + "</div>" : "");
         headSec.parentNode.insertBefore(sf, headSec);
       }
     }
@@ -322,7 +332,7 @@
     if (ev.price) facts.push(fact("Price", esc(ev.price)));
     if (!(ev.practical && ev.practical.length)) facts.push(fact("Practical information", esc(t("To be announced"))));
     var paras = ev.description ? ev.description.split(/\n\s*\n/) : [];
-    var aboutHtml = paras.length ? '<div class="evp-about">' + h(ev.descTitle || "About this event") + '<div class="ev-desc">' +
+    var aboutHtml = paras.length && !(ev.strip && ev.stripText) ? '<div class="evp-about">' + h(ev.descTitle || "About this event") + '<div class="ev-desc">' +
       paras.map(function (x, i) { return i === 0 && showJoin ? '<p class="evp-lead">' + esc(t(x)) + "</p>" : "<p>" + esc(t(x)) + "</p>"; }).join("") + "</div></div>" : "";
     var way = wayUrl(ev) ? '<a class="evp-btn evp-btn-line" rel="noopener" href="' + wayUrl(ev) + '">' + esc(t("Show me the way")) + "</a>" : "";
     var tk = ticket ? ticket.replace('class="go dark"', 'class="evp-btn evp-off"').replace('class="go"', 'class="evp-btn"') : "";

@@ -185,8 +185,29 @@
 /* Eventheader (2026-12-07): brede banner boven de titelband, rechte randen, volle breedte */
 .evp-banner{margin:0;padding:0;background:#F3EBDD;line-height:0}
 .evp-banner img{display:block;width:100%;height:auto;}
-.evp-strip{margin:0;padding:0;background:#F3EBDD;line-height:0}
+.evp-strip{margin:0;padding:0;background:#F3EBDD;position:relative;container-type:inline-size}
 .evp-strip img{display:block;width:100%;height:auto}
+.evp-st{padding:clamp(22px,5vw,36px) clamp(20px,5vw,48px) clamp(26px,5vw,44px);color:#29251F;text-align:center}
+.evp-st-h{margin:0 0 6px;font:600 clamp(1.8rem,6vw,2.4rem)/1.1 "Fraunces",Georgia,serif;color:#173F50}
+.evp-st-tag{margin:0 0 18px;font-size:1.1rem;color:#4D7C22;font-weight:700}
+.evp-st-body{max-width:62ch;margin:0 auto}
+.evp-st-body p{margin:0 0 .85em;font-size:1.1rem;line-height:1.6}
+.evp-st-q{margin:22px auto 14px;font:600 1.25rem/1.35 "Fraunces",Georgia,serif;color:#173F50}
+.evp-st-cta{display:inline-block;margin:0;padding:12px 22px;background:#173F50;color:#fff;font-weight:700;font-size:1.05rem;line-height:1.4;border-radius:4px;text-decoration:none}
+@media (max-width:999px){.evp-strip img{height:clamp(120px,34vw,220px);object-fit:cover;object-position:center top}}
+@media (min-width:1000px){
+  .evp-st{position:absolute;inset:0;padding:0;font-size:1.2cqw}
+  .evp-st>*{position:absolute;margin:0}
+  .evp-st-head{left:27%;width:46%;top:1.6%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .evp-st-h{font-size:2.3cqw;margin:0;line-height:1.05}
+  .evp-st-tag{font-size:1.25cqw;margin:.25em 0 0;color:#29251F;font-weight:600}
+  .evp-st-body{left:19.5%;width:62.5%;top:15%;height:56%;max-width:none;display:flex;flex-direction:column;justify-content:center}
+  .evp-st-body p{font-size:1.35cqw;line-height:1.4;margin:0 0 .7em}
+  .evp-st-body p:last-child{margin:0}
+  .evp-st-q{left:21%;width:60%;top:73.4%;height:9.9%;display:flex;align-items:center;justify-content:center;font:700 1.55cqw/1.2 "Lato",sans-serif;color:#29251F;text-align:center}
+  .evp-st-cta{left:5%;width:90%;top:84.9%;height:13.2%;display:flex;align-items:center;justify-content:center;background:none;color:#173F50;font-size:1.5cqw;font-weight:700;padding:0;border-radius:0;text-align:center}
+}
+}
 
 .evp-top.evp-nopost{grid-template-columns:minmax(0,1fr)!important}
 
