@@ -408,11 +408,11 @@
           var stEl = sf.querySelector(".evp-st"), aft = document.createElement("div"); aft.className = "evp-st-after";
           ["evp-st-q", "evp-st-cta"].forEach(function (c) { var n = stEl.querySelector("." + c); if (n) aft.appendChild(n); });
           sf.appendChild(aft);
-          // kop in 2 regels: de eerste twee vragen boven, de laatste vraag eronder (2026-12-08)
+          // laptop: kop in 2 regels (eerste twee vragen boven, laatste vraag eronder); telefoon houdt 3 regels (2026-12-08)
           var qEl = aft.querySelector(".evp-st-q");
           if (qEl) {
-            var qp = qEl.textContent.trim().split(/(?<=\?)\s+/);
-            if (qp.length >= 3) qEl.innerHTML = esc(qp.slice(0, -1).join(" ")) + "<br>" + esc(qp[qp.length - 1]);
+            var qs = qEl.querySelectorAll(".evp-qs");
+            if (qs.length >= 3) { var br = document.createElement("br"); br.className = "evp-q2"; qs[qs.length - 2].after(br); }
           }
           // laptop: kop en knop direct onder de laatste alinea, i.p.v. op een vaste plek (2026-12-08)
           var fitAfter = function () {

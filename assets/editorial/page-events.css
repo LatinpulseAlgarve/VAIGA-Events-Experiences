@@ -420,3 +420,4 @@ body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp
 @media (max-width:700px){main figure.evp-banner::after{height:clamp(44px,13vw,80px);background-image:url(../img/events/latinova-header-ext-phone.png?v=20261208a)}}
 
 @media (max-width:999px){.evp-st-q .evp-qs{display:block}}
+@media (max-width:999px){.evp-st-q .evp-q2{display:none}}
