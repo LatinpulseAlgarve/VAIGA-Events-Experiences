@@ -1,0 +1,7 @@
+<option value="lat_musician" data-t="o_lat_musician">LATINOVA – Musician</option>
+<option value="lat_dj" data-t="o_lat_dj">LATINOVA – DJ</option>
+<option value="lat_food" data-t="o_lat_food">LATINOVA – Food &amp; drinks vendor</option>
+<option value="lat_market" data-t="o_lat_market">LATINOVA – Market &amp; products exhibitor</option>
+<option value="lat_sponsor" data-t="o_lat_sponsor">LATINOVA – Sponsor / partnership</option>
+<option value="lat_volunteer" data-t="o_lat_volunteer">LATINOVA – Volunteer</option>
+<option value="lat_other" data-t="o_lat_other">LATINOVA – Other ideas</option>

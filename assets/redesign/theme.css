@@ -1413,3 +1413,6 @@ main section.exp3 a.card .tx{border-left:0!important}
 /* Header iets hoger: meer ruimte boven en onder het logo, zodat het logo niet tegen de bovenrand zit (besluit gebruiker 2026-12-08) */
 body .mast:not(#x){padding-block:20px}
 @media (min-width:1000px){body .mast:not(#x){padding-block:26px}}
+
+/* Latinova tijdelijk offline (2026-12-08): "Next up" staat alleen op de homepage, gecentreerd en niet te breed; vanzelf weg zodra er weer twee blokken zijn */
+@media (min-width:760px){.next .agenda>article:only-child:not(#x){grid-column:1/-1;justify-self:center;width:min(100%,560px)}}
