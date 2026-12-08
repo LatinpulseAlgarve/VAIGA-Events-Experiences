@@ -218,8 +218,8 @@
   .evp-strip.evp-ctaimg .evp-st-wave .w-q,.evp-strip.evp-ctaimg .evp-st-wave .w-c{display:none}
   .evp-strip.evp-ctaimg .evp-st{inset:auto;top:0;left:0;right:0;height:56.3cqw}
   .evp-strip.evp-ctaimg .evp-st-after{position:relative;margin-top:-14cqw;padding:0 0 3cqw}
-  .evp-strip.evp-ctaimg .evp-st-after .evp-st-q{clip:auto!important;clip-path:none!important;overflow:visible!important;white-space:normal!important;width:auto!important;height:auto!important;display:block;margin:0 auto 1.5cqw;max-width:90%;font:600 2.3cqw/1.25 "Fraunces",Georgia,serif;color:#29251F;text-align:center}
-  .evp-strip.evp-ctaimg .evp-st-after .evp-st-cta.evp-st-img{clip:auto!important;clip-path:none!important;overflow:visible!important;width:min(46%,640px)!important;height:auto!important;display:block;margin:0 auto;padding:0}
+  .evp-strip.evp-ctaimg .evp-st-after .evp-st-q{clip:auto!important;clip-path:none!important;overflow:visible!important;white-space:normal!important;width:auto!important;height:auto!important;display:block;margin:0 auto;max-width:90%;font:600 2.3cqw/1.25 "Fraunces",Georgia,serif;color:#29251F;text-align:center}
+  .evp-strip.evp-ctaimg .evp-st-after .evp-st-cta.evp-st-img{clip:auto!important;clip-path:none!important;overflow:visible!important;width:min(46%,640px)!important;height:auto!important;display:block;margin:-2.5cqw auto 0;padding:0}
 }
 @media (max-width:999px){.evp-strip img{height:clamp(120px,34vw,220px);object-fit:cover;object-position:center top}}
 @media (min-width:1000px){
@@ -420,3 +420,4 @@ body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp
 @media (max-width:700px){main figure.evp-banner::after{height:clamp(44px,13vw,80px);background-image:url(../img/events/latinova-header-ext-phone.png?v=20261208a)}}
 
 @media (max-width:999px){.evp-st-q .evp-qs{display:block}}
+@media (max-width:999px){.evp-st-q .evp-q2{display:none}}
