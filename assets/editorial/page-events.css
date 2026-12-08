@@ -348,3 +348,6 @@ body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0;border-top:5px solid var(-
 
 /* telefoon: kop "Behind the scenes" weg (alleen telefoon) */
 @media (max-width:700px){.evp-group-behind>.evp-gl{display:none!important}}
+
+/* telefoon: gekleurde lijnen tussen de kaartafbeeldingen weg (alleen telefoon) */
+@media (max-width:700px){body.evp-nobar .evp-jg .evp-items>li.evp-li-img:not(#x){border:0!important}}
