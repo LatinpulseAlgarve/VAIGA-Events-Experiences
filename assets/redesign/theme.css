@@ -1409,3 +1409,7 @@ main section.exp3 a.card .tx{border-left:0!important}
 /* v199: "Explore this event" lichter (zacht salie met petrol tekst), zodat de flyer de aandacht houdt (besluit gebruiker 2026-12-08) */
 .next a.explore:not(#x){background:#D5DFD0;color:#173F50;box-shadow:none}
 .next a.explore:not(#x):hover,.next a.explore:not(#x):focus-visible{background:#C3D3BC;color:#173F50}
+
+/* Header iets hoger: meer ruimte boven en onder het logo, zodat het logo niet tegen de bovenrand zit (besluit gebruiker 2026-12-08) */
+body .mast:not(#x){padding-block:20px}
+@media (min-width:1000px){body .mast:not(#x){padding-block:26px}}
