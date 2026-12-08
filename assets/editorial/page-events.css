@@ -308,10 +308,10 @@ body.evp-nobar .evp-jg .evp-items>li:not(#x){border-radius:0;background:#FDF8EE;
 /* Latinova: geen lijnen op de kaarten (rand en gekleurde streep boven) (2026-12-08) */
 body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0;border-top:5px solid var(--ac,#70A83B)}
 
-/* "What is LATINOVA?" als scherpe afbeelding direct onder de banner (EN, tot 999 px); de beeldbestand is 1162 px breed = 1:1 op een telefoon van 390 px (3x) */
+/* "What is LATINOVA?" als scherpe afbeelding direct onder de banner (EN, alleen telefoon, tot 700 px); de beeldbestand is 1162 px breed = 1:1 op een telefoon van 390 px (3x) */
 .evp-what{display:none;margin:0;padding:0;background:#FDF8EE;line-height:0}
 .evp-what img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-@media(max-width:999px){
+@media(max-width:700px){
   .evp-what{display:block}
   .evp-strip.evp-has-what>img{display:none}
   .evp-strip.evp-has-what .evp-st-head,.evp-strip.evp-has-what .evp-st-body{display:none}
@@ -321,9 +321,9 @@ body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0;border-top:5px solid var(-
 .evp-what{position:relative}
 .evp-what::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7%;background:linear-gradient(180deg,rgba(253,248,238,0),#FDF8EE);pointer-events:none}
 
-/* kop "On stage and at the market" als scherpe penseelafbeelding (EN, tot 999 px); beeld 851 px breed = 1:1 op 2-3x schermen */
+/* kop "On stage and at the market" als scherpe penseelafbeelding (EN, alleen telefoon, tot 700 px); beeld 851 px breed = 1:1 op 2-3x schermen */
 .evp-gl .evp-gl-img{display:none!important}
-@media(max-width:999px){
+@media(max-width:700px){
   .evp-gl-has .evp-gl-img{display:block!important;width:100%;max-width:560px;height:auto;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
   .evp-gl-has .evp-gl-t{display:none}
   h3.evp-gl.evp-gl-has{padding:0;background:none;line-height:0}
