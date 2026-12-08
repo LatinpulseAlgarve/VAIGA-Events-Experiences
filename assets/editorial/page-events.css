@@ -327,9 +327,13 @@ body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0;border-top:5px solid var(-
 @media(max-width:700px){
   .evp-what{display:block}
   .evp-strip.evp-has-what>img{display:none}
-  .evp-strip.evp-has-what .evp-st-head,.evp-strip.evp-has-what .evp-st-body{display:none}
+  .evp-strip.evp-has-what .evp-st-head{display:none}
   body.evp-nobar .evp-strip.evp-has-what{margin-top:0!important}
   .evp-strip.evp-has-what .evp-st{padding-top:6px}
+  /* alleen de kop als afbeelding (bovenste deel); de tekst eronder is echte, grotere tekst (2026-12-08) */
+  .evp-what img{aspect-ratio:1162/215;object-fit:cover;object-position:top}
+  .evp-strip.evp-has-what .evp-st-body{max-width:34ch}
+  .evp-strip.evp-has-what .evp-st-body p{font-size:clamp(1.2rem,5.2vw,1.5rem);line-height:1.5;margin:0 0 1em;hyphens:manual;-webkit-hyphens:manual}
 }
 .evp-what{position:relative}
 .evp-what::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7%;background:linear-gradient(180deg,rgba(253,248,238,0),#FDF8EE);pointer-events:none}
