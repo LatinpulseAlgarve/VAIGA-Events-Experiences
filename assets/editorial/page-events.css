@@ -296,7 +296,7 @@ body.evp-nobar .evp-strip{margin-top:clamp(18px,3.4vw,52px)!important}
 @media(max-width:999px){.evp-strip img{height:clamp(90px,26vw,200px)}}
 @media(min-width:600px) and (max-width:999px){.evp-jg .evp-items.c3>li:nth-child(3):not(#x){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
 /* telefoon: blauwe rand van de flyer (18 px van 1080) wegsnijden; laptop blijft de brede banner */
-@media (max-width:700px){.evp-banner{overflow:hidden}.evp-banner picture img{width:103.7%;max-width:none;margin:-1.85% 0 -1.85% -1.85%}}
+@media (max-width:700px){.evp-banner{overflow:hidden}.evp-banner picture img{width:103.7%;max-width:none;margin:0 0 0 -1.85%}}
 /* Latinova: onder de header overal dezelfde zandkleur #FDF8EE, ook de vlakken bij deelnemers/samenwerkers (2026-12-08) */
 body.evp-nobar .evp-banner,body.evp-nobar .evp-join,body.evp-nobar .evp-jg{background:#FDF8EE}
 body.evp-nobar .evp-jg .evp-items>li:not(#x){background:#FDF8EE}
@@ -351,3 +351,6 @@ body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0;border-top:5px solid var(-
 
 /* telefoon: gekleurde lijnen tussen de kaartafbeeldingen weg (alleen telefoon) */
 @media (max-width:700px){body.evp-nobar .evp-jg .evp-items>li.evp-li-img:not(#x){border:0!important}}
+
+/* telefoon: bovenrand van de headerafbeelding niet meer wegvagen (logo werd afgesneden) */
+@media (max-width:700px){body.evp-nobar .evp-b2::before{display:none}}
