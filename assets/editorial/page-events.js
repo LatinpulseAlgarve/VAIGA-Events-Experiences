@@ -408,6 +408,26 @@
           var stEl = sf.querySelector(".evp-st"), aft = document.createElement("div"); aft.className = "evp-st-after";
           ["evp-st-q", "evp-st-cta"].forEach(function (c) { var n = stEl.querySelector("." + c); if (n) aft.appendChild(n); });
           sf.appendChild(aft);
+          // kop in 2 regels: de eerste twee vragen boven, de laatste vraag eronder (2026-12-08)
+          var qEl = aft.querySelector(".evp-st-q");
+          if (qEl) {
+            var qp = qEl.textContent.trim().split(/(?<=\?)\s+/);
+            if (qp.length >= 3) qEl.innerHTML = esc(qp.slice(0, -1).join(" ")) + "<br>" + esc(qp[qp.length - 1]);
+          }
+          // laptop: kop en knop direct onder de laatste alinea, i.p.v. op een vaste plek (2026-12-08)
+          var fitAfter = function () {
+            if (window.innerWidth < 1000) { aft.style.marginTop = ""; return; }
+            var ps = stEl.querySelectorAll(".evp-st-body p"), last = ps[ps.length - 1], im = sf.querySelector(":scope>img");
+            if (!last || !im) return;
+            var sw = sf.getBoundingClientRect().width;
+            aft.style.marginTop = Math.round(last.getBoundingClientRect().bottom - im.getBoundingClientRect().bottom + sw * 0.025) + "px";
+          };
+          fitAfter();
+          window.addEventListener("resize", fitAfter);
+          window.addEventListener("load", fitAfter);
+          var imE = sf.querySelector(":scope>img"); if (imE && !imE.complete) imE.addEventListener("load", fitAfter);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAfter);
+          setTimeout(fitAfter, 400);
         }
         var oldWhat = $(".evp-what"); if (oldWhat) oldWhat.remove();
         if (ev.whatImg) {
