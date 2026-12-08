@@ -371,3 +371,17 @@ body.evp-nobar .evp-notice{border-bottom-color:rgba(23,63,80,.18)}
 
 /* Latinova: geen kleurfilter over de afbeeldingen, zodat de crème overal exact gelijk is aan de pagina (2026-12-08) */
 body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp-what img,body.evp-nobar .evp-gl-img,body.evp-nobar .evp-card-img img,body.evp-nobar .evp-b img,body.evp-nobar .evp-strip img{filter:none!important}
+
+/* Latinova laptop, PT/ES/NL: vertaalde tekst als echte tekst over de tekstloze afbeeldingen (2026-12-08) */
+.evp-s2w{container-type:inline-size}
+.evp-ot{position:absolute;pointer-events:none;box-sizing:border-box;margin:0;color:#101a45;font-family:"Lato",system-ui,sans-serif;line-height:1.1;text-align:left;text-wrap:balance}
+.evp-ot-ban{display:flex;align-items:center;justify-content:center;color:#fff;font:italic 700 1em/1 "Fraunces",Georgia,serif;white-space:nowrap}
+.evp-ot-h{display:flex;align-items:center;font:800 1em/1.02 "Fraunces",Georgia,serif;text-transform:uppercase;color:#0E1A47;letter-spacing:-.005em}
+.evp-ot-b{overflow:hidden}
+.evp-ot-b b{display:block;font:italic 700 1em/1.1 "Fraunces",Georgia,serif;color:#0E1A47;margin:0 0 .12em}
+.evp-ot-b span{display:block;font:500 .86em/1.12 "Lato",system-ui,sans-serif;color:#15181f;text-wrap:pretty}
+.evp-ot-btn{display:flex;align-items:center;justify-content:center;gap:.6em;color:#fff;font:italic 700 1em/1.05 "Fraunces",Georgia,serif;white-space:nowrap}
+.evp-ot-btn i{font-style:normal;font-family:"Lato",system-ui,sans-serif;font-weight:400}
+.evp-ot-join{display:flex;align-items:center;justify-content:center;font:italic 600 1em/1 "Fraunces",Georgia,serif;color:#16255a;white-space:nowrap;padding-bottom:.18em}
+.evp-ot-1{white-space:nowrap}
+.evp-ot-btn{padding:0 2.4em}
