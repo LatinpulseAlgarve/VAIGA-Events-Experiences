@@ -420,7 +420,7 @@
             var ps = stEl.querySelectorAll(".evp-st-body p"), last = ps[ps.length - 1], im = sf.querySelector(":scope>img");
             if (!last || !im) return;
             var sw = sf.getBoundingClientRect().width;
-            aft.style.marginTop = Math.round(last.getBoundingClientRect().bottom - im.getBoundingClientRect().bottom + sw * 0.025) + "px";
+            aft.style.marginTop = Math.round(last.getBoundingClientRect().bottom - im.getBoundingClientRect().bottom + sw * 0.008) + "px";
           };
           fitAfter();
           window.addEventListener("resize", fitAfter);
