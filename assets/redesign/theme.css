@@ -1400,3 +1400,8 @@ footer.label{background:#2A5668!important;border-top:5px solid #70A83B!important
 footer.label span{color:#F3EBDD!important}
 footer.label span:first-child{font-family:"Fraunces",Georgia,serif!important;font-weight:700!important;font-size:1.7rem!important;letter-spacing:.01em!important}
 footer.label span:not(:first-child){color:#E4EBDD!important}
+
+/* v198: geen lijnen om/onder de kaarttitels bij "What we do" (besluit gebruiker 2026-12-08) */
+main section.exp3 a.card h3::after{display:none!important;content:none!important}
+main section.exp3 a.card .tx{border-left:0!important}
+.exp3 a.card,.exp3 a.card:nth-child(n){border-top:0!important}
