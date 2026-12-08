@@ -1414,5 +1414,18 @@ main section.exp3 a.card .tx{border-left:0!important}
 body .mast:not(#x){padding-block:20px}
 @media (min-width:1000px){body .mast:not(#x){padding-block:26px}}
 
-/* Latinova tijdelijk offline (2026-12-08): "Next up" staat alleen op de homepage, gecentreerd en niet te breed; vanzelf weg zodra er weer twee blokken zijn */
-@media (min-width:760px){.next .agenda>article:only-child:not(#x){grid-column:1/-1;justify-self:center;width:min(100%,560px)}}
+
+/* Home "Next up" (2026-12-08): één blok; poster links, tekst en feiten ernaast (op telefoon eronder) */
+.next .agenda>article:only-child:not(#x){grid-column:1/-1;justify-self:center;width:min(100%,1080px)}
+.next .nextrow{display:grid;gap:28px;width:100%;align-items:start}
+.next .nextinfo{text-align:center}
+.next .nextinfo[hidden]{display:none}
+.next .nfacts{margin:0 0 22px}
+.next .nfacts>div{padding:12px 0;border-top:1px solid rgba(245,235,221,.3)}
+.next .nfacts dt{font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-lt)}
+.next .nfacts dd{margin:4px 0 0;font-size:1.1rem}
+.next .nextinfo h4{margin:0 0 10px;font:700 .9rem/1.2 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-lt)}
+.next .nextinfo p{margin:0 0 14px;font-size:1.1rem;line-height:1.6;max-width:none}
+.next .nextinfo .nlead{font:800 clamp(1.4rem,2.4vw,1.9rem)/1.2 "Fraunces",Georgia,serif;color:var(--cream)}
+.next .nextinfo .nclose{font-weight:700}
+@media (min-width:760px){.next .nextrow{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(32px,4vw,64px)}.next .nextinfo{text-align:left}}
