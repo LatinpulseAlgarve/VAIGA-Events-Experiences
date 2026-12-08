@@ -301,7 +301,7 @@
     if (ev.banner) {
       var bf = document.createElement("figure"); bf.className = "evp-banner";
       var bAlt = esc(t("LATINOVA – Ritmos do Mundo, 25 April 2027, Muralhas de Faro, Faro, Portugal. Live music, Latin flavours, culture market and experiences."));
-      bf.innerHTML = '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 1086w, ' + esc(ev.banner) + ' 2172w" sizes="100vw" width="2172" height="724" alt="' + bAlt + '" fetchpriority="high" decoding="async">';
+      bf.innerHTML = (ev.bannerPhone ? '<picture><source media="(max-width:700px)" srcset="' + esc(ev.bannerPhone) + '">' : "") + '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 1086w, ' + esc(ev.banner) + ' 2172w" sizes="100vw" width="2172" height="724" alt="' + bAlt + '" fetchpriority="high" decoding="async">' + (ev.bannerPhone ? "</picture>" : "");
       var headSec = titleEl.closest("section"); headSec.parentNode.insertBefore(bf, headSec);
       var oldStrip = $(".evp-strip"); if (oldStrip) oldStrip.remove();
       if (ev.strip) {
