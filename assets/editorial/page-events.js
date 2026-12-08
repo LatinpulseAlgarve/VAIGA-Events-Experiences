@@ -97,15 +97,14 @@
   function where(e) { return [e.venue, e.city].filter(Boolean).join(" · ") || t("Location to be announced"); }
   function timeOf(e) { return e.start ? e.start + (e.end ? " – " + e.end : "") : ""; }
 
-  /* Festa Retro: the same flyer design as Latinova, built per date (date + location filled in) */
+  /* Festa Retro: the fixed flyer (festa-retro-v4) with the date of this event printed over "Date to be announced" (and the venue over the location line when known) */
   function retroFlyer(e) {
     var d = parseDate(e.date), v = [e.venue, e.city].filter(Boolean);
-    return '<span class="rf" role="img" aria-label="' + esc(e.title + ", " + longDate(d)) + '"><span class="rf-logo"></span>' +
-      '<span class="rf-date"><b>' + d.getDate() + "</b><em>" + esc(fmt(d, { month: "long", year: "numeric" })) + '</em></span><span class="rf-day">' + esc(fmt(d, { weekday: "long" })) + "</span>" +
-      '<span class="rf-title">Festa Retro</span><span class="rf-pic" style="background-image:url(' + esc(e.image) + ')"><img src="' + esc(e.image) + '" alt="" decoding="async"></span>' +
-      '<span class="rf-green">80\u2019s &amp; 90\u2019s</span><span class="rf-tag">' + esc(t("Vinyl")) + " \u00b7 " + esc(t("Dance")) + " \u00b7 " + esc(t("Joy")) + "</span>" +
-      '<span class="rf-place"><b>' + esc(v[0] || t("Location to be announced")) + "</b>" + (v[1] ? "<i>" + esc(v.slice(1).join(" \u00b7 ")) + "</i>" : "") + "</span>" +
-      '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
+    var box = "position:absolute;left:58.4%;width:34.6%;background:#013644;color:#fff;font:700 2.5cqw/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;box-sizing:border-box;padding-left:.7cqw;display:flex;align-items:center;";
+    var txt = fmt(d, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).replace(/,/g, "");
+    return '<span class="rfx" role="img" aria-label="' + esc(e.title + ", " + longDate(d)) + '" style="display:block;position:relative;container-type:inline-size;line-height:0"><img src="' + esc(e.image) + '" alt="" decoding="async" style="display:block;width:100%;height:auto">' +
+      '<span style="' + box + 'top:69.6%;height:3.8%">' + esc(txt) + "</span>" +
+      (v.length ? '<span style="' + box.replace("left:58.4%;width:34.6%", "left:52.3%;width:40.7%") + 'top:75.5%;height:3.4%">' + esc(v.join(" \u00b7 ")) + "</span>" : "") + "</span>";
   }
   /* Every other event with a photo: the same flyer design as Latinova (thin blue frame, logo, date, title, photo, green box, place) */
   function eventFlyer(e) {
@@ -120,7 +119,8 @@
       '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
   }
   function media(e, big) {
-        if (e.image && !e.flyer && parseDate(e.date)) return eventFlyer(e);
+        if (e.image && e.category === "retro" && e.flyer && parseDate(e.date)) return retroFlyer(e);
+    if (e.image && !e.flyer && parseDate(e.date)) return eventFlyer(e);
     return mediaImg(e, big);
   }
   function mediaImg(e, big) {
