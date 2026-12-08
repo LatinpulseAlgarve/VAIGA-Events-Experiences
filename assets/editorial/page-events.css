@@ -189,11 +189,11 @@
 .evp-strip img{display:block;width:100%;height:auto}
 .evp-strip2{margin:0;padding:0;font-size:0;background:#FBFAF6;line-height:0;text-align:center}
 .evp-b{display:block;width:100%;background-repeat:no-repeat;background-size:50% 100%,50% 100%;background-position:left top,right top}
-.evp-b1{background-image:url(../img/events/latinova-fill1-l.png),url(../img/events/latinova-fill1-r.png)}
+.evp-b1{background-image:url(../img/events/latinova-fill1v2-l.png),url(../img/events/latinova-fill1v2-r.png)}
 .evp-b2{background-image:url(../img/events/latinova-fill2-l.png),url(../img/events/latinova-fill2-r.png)}
 .evp-s2w{position:relative;display:block;width:100%;max-width:1600px;margin:0 auto}
 .evp-strip2 img{display:block;width:100%;height:auto}
-.evp-s2a{position:absolute;left:2%;top:44%;width:24%;height:55%;border-radius:10px;cursor:pointer}
+.evp-s2a{position:absolute;left:2%;top:48.6%;width:24%;height:50.5%;border-radius:10px;cursor:pointer}
 .evp-s2dj{left:27%}
 .evp-s2food{left:51.5%;width:21.5%}
 .evp-s2mk{left:75%;width:23%}
