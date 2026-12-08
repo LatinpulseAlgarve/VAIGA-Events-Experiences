@@ -337,6 +337,13 @@
             (P.title ? '<svg class="evp-st-wave" viewBox="0 0 1918 1080" aria-hidden="true" focusable="false">' + onPath("evp-w1", P.title, title, "w-h") + onPath("evp-w2", P.q, cta[0] || "", "w-q") + onPath("evp-w3", P.cta, cta[1] || "", "w-c", showJoin0) + "</svg>" : "");
         }
         sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="1080" alt="" loading="lazy" decoding="async">' + (sTxt ? '<div class="evp-st">' + sTxt + "</div>" : "");
+        var oldWhat = $(".evp-what"); if (oldWhat) oldWhat.remove();
+        if (ev.whatImg && !lang) {
+          var wh = document.createElement("figure"); wh.className = "evp-what";
+          wh.innerHTML = '<img src="' + esc(ev.whatImg) + '" width="1162" height="757" alt="' + esc(t("What is LATINOVA? LATINOVA is a celebration of Latin culture. Enjoy great music, discover new flavours, feel the rhythm, meet interesting people and have a good time. You don't need to know how to dance. Everyone is welcome.")) + '" decoding="async">';
+          headSec.parentNode.insertBefore(wh, headSec);
+          sf.classList.add("evp-has-what");
+        }
         headSec.parentNode.insertBefore(sf, headSec);
         var oldJ = $(".evp-strip2"); if (oldJ) oldJ.remove();
         if (ev.stripBelow) {

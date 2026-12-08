@@ -307,3 +307,16 @@ body.evp-nobar .evp-strip{background:#FDF8EE!important}
 body.evp-nobar .evp-jg .evp-items>li:not(#x){border-radius:0;background:#FDF8EE;box-shadow:none}
 /* Latinova: geen lijnen op de kaarten (rand en gekleurde streep boven) (2026-12-08) */
 body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0;border-top:5px solid var(--ac,#70A83B)}
+
+/* "What is LATINOVA?" als scherpe afbeelding direct onder de banner (EN, tot 999 px); de beeldbestand is 1162 px breed = 1:1 op een telefoon van 390 px (3x) */
+.evp-what{display:none;margin:0;padding:0;background:#FDF8EE;line-height:0}
+.evp-what img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+@media(max-width:999px){
+  .evp-what{display:block}
+  .evp-strip.evp-has-what>img{display:none}
+  .evp-strip.evp-has-what .evp-st-head,.evp-strip.evp-has-what .evp-st-body{display:none}
+  body.evp-nobar .evp-strip.evp-has-what{margin-top:0!important}
+  .evp-strip.evp-has-what .evp-st{padding-top:6px}
+}
+.evp-what{position:relative}
+.evp-what::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7%;background:linear-gradient(180deg,rgba(253,248,238,0),#FDF8EE);pointer-events:none}
