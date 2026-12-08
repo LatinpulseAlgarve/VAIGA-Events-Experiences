@@ -291,22 +291,18 @@
   document.fonts.ready.then(settle);
 })();
 
-/* Festa Retro flyer on the home page: same design as Latinova, next date (every 2nd Saturday, from January 2027) */
+/* Festa Retro flyer on the home page: the fixed flyer with the date of the next event (every 2nd Saturday, from January 2027) printed over "Date to be announced" */
 (function () {
   var img = document.querySelector('.poster img[src*="festa-retro"]'); if (!img) return; return; /* new static flyer (festa-retro-v4) is shown as is */
   var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = new Date(2027, 0, 1), d = null;
   for (var i = 0; i < 24 && !d; i++) { var f = new Date(now.getFullYear(), now.getMonth() + i, 1), c = new Date(f.getFullYear(), f.getMonth(), 8 + (13 - f.getDay()) % 7); if (c >= today && c >= from) d = c; }
   if (!d) return;
   var lg = 0; try { lg = ["en", "pt", "es", "nl"].indexOf((localStorage.getItem("vaiga-lang") || "en").slice(0, 2)); } catch (x) {} if (lg < 0) lg = 0;
-  var loc = ["en-GB", "pt-PT", "es-ES", "nl-NL"][lg], T = { vi: ["Vinyl", "Vinil", "Vinilo", "Vinyl"], da: ["Dance", "Dança", "Baile", "Dans"], jo: ["Joy", "Alegria", "Alegría", "Vreugde"], lo: ["Location to be announced", "Local a anunciar", "Lugar por confirmar", "Locatie volgt"] };
-  var root = document.createElement("span"); root.className = "rf"; root.setAttribute("role", "img"); root.setAttribute("aria-label", img.alt);
-  function add(cls, txt, tag) { var n = document.createElement(tag || "span"); n.className = cls; if (txt != null) n.textContent = txt; root.appendChild(n); return n; }
-  add("rf-logo");
-  var dt = add("rf-date"); dt.appendChild(document.createElement("b")).textContent = d.getDate(); dt.appendChild(document.createElement("em")).textContent = d.toLocaleDateString(loc, { month: "long", year: "numeric" });
-  add("rf-day", d.toLocaleDateString(loc, { weekday: "long" })); add("rf-title", "Festa Retro");
-  var pic = add("rf-pic"); pic.style.backgroundImage = "url(" + img.getAttribute("src") + ")"; var pi = document.createElement("img"); pi.src = img.getAttribute("src"); pi.alt = ""; pi.decoding = "async"; pic.appendChild(pi);
-  add("rf-green", "80\u2019s & 90\u2019s"); add("rf-tag", T.vi[lg] + " \u00b7 " + T.da[lg] + " \u00b7 " + T.jo[lg]);
-  var pl = add("rf-place"); pl.appendChild(document.createElement("b")).textContent = T.lo[lg];
-  add("rf-foot", "LET\u2019S GO. LET\u2019S CELEBRATE."); add("rf-url", "VAIGA.EU");
+  var loc = ["en-GB", "pt-PT", "es-ES", "nl-NL"][lg];
+  var root = document.createElement("span"); root.className = "rfx"; root.setAttribute("role", "img"); root.setAttribute("aria-label", img.alt);
+  root.style.cssText = "display:block;position:relative;container-type:inline-size;line-height:0";
+  var pi = document.createElement("img"); pi.src = img.getAttribute("src"); pi.alt = ""; pi.decoding = "async"; pi.style.cssText = "display:block;width:100%;height:auto"; root.appendChild(pi);
+  var t = document.createElement("span"); t.style.cssText = "position:absolute;left:58.4%;width:34.6%;top:69.6%;height:3.8%;background:#013644;color:#fff;font:700 2.5cqw/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;box-sizing:border-box;padding-left:.7cqw;display:flex;align-items:center";
+  t.textContent = d.toLocaleDateString(loc, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).replace(/,/g, ""); root.appendChild(t);
   img.parentNode.replaceChild(root, img);
 })();
