@@ -17,6 +17,11 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "Join as a musician": ["Participe como músico", "Participa como músico", "Doe mee als muzikant"],
+    "Join as a DJ": ["Participe como DJ", "Participa como DJ", "Doe mee als DJ"],
+    "Become a sponsor": ["Torne-se patrocinador", "Hazte patrocinador", "Word sponsor"],
+    "Join as a volunteer": ["Participe como voluntário", "Participa como voluntario", "Doe mee als vrijwilliger"],
+    "Music. Food. Culture. People. Let's celebrate together in Faro!": ["Música. Comida. Cultura. Pessoas. Vamos celebrar juntos em Faro!", "Música. Comida. Cultura. Gente. ¡Celebremos juntos en Faro!", "Muziek. Eten. Cultuur. Mensen. Laten we samen feesten in Faro!"],
     "LATINOVA is a celebration of Latin culture in the heart of Faro: live music, dance, authentic Latin food, art and good company.": ["O LATINOVA é uma celebração da cultura latina no coração de Faro: música ao vivo, dança, comida latina autêntica, arte e boa companhia.", "LATINOVA es una celebración de la cultura latina en el corazón de Faro: música en directo, baile, auténtica comida latina, arte y buena compañía.", "LATINOVA is een viering van de Latijnse cultuur in het hart van Faro: live muziek, dans, authentiek Latijns eten, kunst en goed gezelschap."],
     "You don't need to dance, speak Spanish or know the Latin scene. Come as you are, with your curiosity, your friends and your good mood. Everyone is welcome.": ["Não precisa de saber dançar, falar espanhol ou conhecer a cena latina. Venha como é, com a sua curiosidade, os seus amigos e o seu bom humor. Todos são bem-vindos.", "No hace falta saber bailar, hablar español ni conocer la escena latina. Ven como eres, con tu curiosidad, tus amigos y tu buen humor. Todos son bienvenidos.", "Je hoeft niet te kunnen dansen, geen Spaans te spreken en de Latijnse scene niet te kennen. Kom gewoon zoals je bent, met je nieuwsgierigheid, je vrienden en je goede humeur. Iedereen is welkom."],
     "Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu": ["Nos bastidores: patrocinador, voluntário, outras ideias. Junte-se ao LATINOVA! Música. Comida. Cultura. Pessoas. Vamos celebrar juntos em Faro! VAIGA Events & Experiences, info@vaiga.eu", "Entre bastidores: patrocinador, voluntario, otras ideas. ¡Únete a LATINOVA! Música. Comida. Cultura. Gente. ¡Celebremos juntos en Faro! VAIGA Events & Experiences, info@vaiga.eu", "Achter de schermen: sponsor, vrijwilliger, andere ideeën. Doe mee met LATINOVA! Muziek. Eten. Cultuur. Mensen. Laten we samen feesten in Faro! VAIGA Events & Experiences, info@vaiga.eu"],
@@ -251,14 +256,14 @@
   function joinBlock() {
     var q = preview ? "&preview=1" : "";
     var onStage = [
-      ["mic", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Express your interest", "lat_musician"],
-      ["dj", "DJ", "Bring your rhythm to LATINOVA", "Are you a DJ with a passion for Latin and international music? Get in touch.", "Express your interest", "lat_dj"],
+      ["mic", "MUSICIAN", "Bring your music to LATINOVA", "Are you a singer, band or musician? We'd love to discover your sound.", "Join as a musician", "lat_musician"],
+      ["dj", "DJ", "Bring your rhythm to LATINOVA", "Are you a DJ with a passion for Latin and international music? Get in touch.", "Join as a DJ", "lat_dj"],
       ["food", "FOOD & DRINKS", "Share your flavours", "Restaurants, food trucks, caterers and creative food concepts are welcome.", "Join as a food vendor", "lat_food"],
       ["market", "MARKET & PRODUCTS", "Show what you have to offer", "Handmade products, crafts, local brands and unique creations.", "Join as an exhibitor", "lat_market"]
     ];
     var behind = [
-      ["hands", "SPONSOR", "Let's create something together", "Support LATINOVA and become part of an international cultural initiative.", "Explore partnership", "lat_sponsor"],
-      ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join our team", "lat_volunteer"],
+      ["hands", "SPONSOR", "Let's create something together", "Support LATINOVA and become part of an international cultural initiative.", "Become a sponsor", "lat_sponsor"],
+      ["people", "VOLUNTEER", "Be part of the team", "Meet new people, share the experience and help bring LATINOVA to life.", "Join as a volunteer", "lat_volunteer"],
       ["bulb", "OTHER IDEAS", "Have something else in mind?", "We are open to creative ideas, cultural projects and unexpected collaborations.", "Tell us your idea", "lat_other"]
     ];
     var item = function (x) {
@@ -270,7 +275,8 @@
       '<svg class="evp-swoosh" viewBox="0 0 300 14" aria-hidden="true" focusable="false"><path d="M3 10C70 3 170 2 297 8" fill="none" stroke="#70A83B" stroke-width="5" stroke-linecap="round"/></svg></div>' +
       '<div class="evp-join-intro"><p class="evp-join-sub">' + esc(t("Many talents. Many cultures. One meeting place.")) + "</p><p>" +
       esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share, there's a place for you at LATINOVA.")) + "</p></div></div>" +
-      group("On stage and at the market", onStage, "c4") + group("Behind the scenes", behind, "c3") + "</section>";
+      group("On stage and at the market", onStage, "c4") + group("Behind the scenes", behind, "c3") +
+      '<p class="evp-close">' + esc(t("Music. Food. Culture. People. Let's celebrate together in Faro!")) + "</p></section>";
   }
 
   function drawDetail() {
@@ -301,7 +307,12 @@
         var sf = document.createElement("section"); sf.className = "evp-strip"; sf.setAttribute("aria-labelledby", "evp-strip-h");
         var sp = ev.stripText && ev.description ? ev.description.split(/\n\s*\n/).map(function (x) { return t(x); }) : [];
         var sTxt = "";
-        if (sp.length > 2) {
+        if (ev.calm && sp.length >= 1) {
+          var ttl = t(ev.descTitle || "About this event"), P0 = ev.stripPaths || {};
+          sTxt = '<div class="evp-st-head"><h2 class="evp-st-h" id="evp-strip-h">' + esc(ttl) + "</h2></div>" +
+            '<div class="evp-st-body">' + sp.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+            (P0.title ? '<svg class="evp-st-wave" viewBox="0 0 1918 750" aria-hidden="true" focusable="false"><path id="evp-w1" d="' + P0.title + '" fill="none"/><text class="w-h" text-anchor="middle" dominant-baseline="central"><textPath href="#evp-w1" startOffset="50%">' + esc(ttl) + "</textPath></text></svg>" : "");
+        } else if (sp.length > 2) {
           var cta = sp[sp.length - 1].split("\n"), P = ev.stripPaths || {}, title = t(ev.descTitle || "About this event");
           var onPath = function (id, d, txt, cls, link) {
             var tx = '<text class="' + cls + '" text-anchor="middle" dominant-baseline="central"><textPath href="#' + id + '" startOffset="50%">' + esc(txt) + "</textPath></text>";
@@ -313,7 +324,7 @@
             (showJoin0 ? '<a class="evp-st-cta" href="#evp-join-h">' + esc(cta[1] || "") + "</a>" : '<p class="evp-st-cta">' + esc(cta[1] || "") + "</p>") +
             (P.title ? '<svg class="evp-st-wave" viewBox="0 0 1918 1080" aria-hidden="true" focusable="false">' + onPath("evp-w1", P.title, title, "w-h") + onPath("evp-w2", P.q, cta[0] || "", "w-q") + onPath("evp-w3", P.cta, cta[1] || "", "w-c", showJoin0) + "</svg>" : "");
         }
-        sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="1080" alt="" loading="lazy" decoding="async">' + (sTxt ? '<div class="evp-st">' + sTxt + "</div>" : "");
+        sf.innerHTML = '<img src="' + esc(ev.strip) + '" srcset="' + esc(ev.stripSmall || ev.strip) + ' 960w, ' + esc(ev.strip) + ' 1918w" sizes="100vw" width="1918" height="750" alt="" loading="lazy" decoding="async">' + (sTxt ? '<div class="evp-st">' + sTxt + "</div>" : "");
         headSec.parentNode.insertBefore(sf, headSec);
         var oldJ = $(".evp-strip2"); if (oldJ) oldJ.remove();
         if (ev.stripBelow) {
@@ -324,6 +335,7 @@
           if (ev.stripBelow2) jf.innerHTML += '<div class="evp-b evp-b2"><span class="evp-s2w"><img src="' + esc(ev.stripBelow2) + '" width="2046" height="744" decoding="async" alt="' + esc(t("Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu")) + '"><a class="evp-s2a evp-s2sp" href="contact.html?topic=lat_sponsor' + mq + '" aria-label="' + esc(t("SPONSOR") + ": " + t("Explore partnership")) + '"></a><a class="evp-s2a evp-s2vo" href="contact.html?topic=lat_volunteer' + mq + '" aria-label="' + esc(t("VOLUNTEER") + ": " + t("Join our team")) + '"></a><a class="evp-s2a evp-s2id" href="contact.html?topic=lat_other' + mq + '" aria-label="' + esc(t("OTHER IDEAS") + ": " + t("Tell us your idea")) + '"></a></span></div>';
           headSec.parentNode.insertBefore(jf, headSec);
         }
+        if (ev.calm) { headSec.classList.add("evp-sronly"); var cb = $(".ev-body"); if (cb) cb.classList.add("evp-calm"); }
         if (ev.stripOnly) { headSec.classList.add("evp-sronly"); var bodySec = $(".ev-body"); if (bodySec) bodySec.hidden = true; }
       }
     }
