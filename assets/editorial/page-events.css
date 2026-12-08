@@ -361,3 +361,10 @@ body.evp-nobar .evp-notice{border-bottom-color:rgba(23,63,80,.18)}
   body.evp-nobar .evp-strip2{padding-top:0}
   body.evp-nobar .evp-lt{padding-top:clamp(12px,1.6vw,24px)}
 }
+
+/* Latinova laptop (>= 1000 px, EN): afbeeldingen met klikbare kaarten (links naar de formulieren); de tekstkaarten blijven voor telefoon, tablet en andere talen (2026-12-08) */
+.evp-lapimg{display:none}
+@media (min-width:1000px){
+  .evp-has-lapimg .evp-lapimg{display:block;font-size:0;line-height:0}
+  .evp-has-lapimg .evp-jg{display:none}
+}

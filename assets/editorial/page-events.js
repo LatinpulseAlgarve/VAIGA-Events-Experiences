@@ -277,6 +277,18 @@
     return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208b") + group("Behind the scenes", behind, "c3");
   }
 
+  /* laptop (>= 1000 px, EN): de afbeeldingen met de kaarten; elke kaart is een link naar het bijbehorende formulier (de tekstkaarten blijven voor telefoon, tablet en andere talen) */
+  function lapImgs() {
+    if (lang || !ev || !ev.stripBelow) return "";
+    var mq = preview ? "&preview=1" : "";
+    var a = function (cls, topic, label, action) { return '<a class="evp-s2a' + (cls ? " " + cls : "") + '" href="contact.html?topic=' + topic + mq + '" aria-label="' + esc(t(label) + ": " + t(action)) + '"></a>'; };
+    var h = '<div class="evp-b evp-b1"><span class="evp-s2w"><img src="' + esc(ev.stripBelow) + '" width="2048" height="598" decoding="async" alt="' + esc(t("Let's make LATINOVA happen together! Many talents. Many cultures. One meeting place. On stage and at the market: musician, DJ, food and drinks, market and products.")) + '">' +
+      a("", "lat_musician", "MUSICIAN", "Express your interest") + a("evp-s2dj", "lat_dj", "DJ", "Express your interest") + a("evp-s2food", "lat_food", "FOOD & DRINKS", "Join as a food vendor") + a("evp-s2mk", "lat_market", "MARKET & PRODUCTS", "Join as an exhibitor") + "</span></div>";
+    if (ev.stripBelow2) h += '<div class="evp-b evp-b2"><span class="evp-s2w"><img src="' + esc(ev.stripBelow2) + '" width="2046" height="652" decoding="async" alt="' + esc(t("Behind the scenes: sponsor, volunteer, other ideas. Join LATINOVA! Music. Food. Culture. People. Let's celebrate together in Faro! VAIGA Events & Experiences, info@vaiga.eu")) + '">' +
+      a("evp-s2sp", "lat_sponsor", "SPONSOR", "Explore partnership") + a("evp-s2vo", "lat_volunteer", "VOLUNTEER", "Join our team") + a("evp-s2id", "lat_other", "OTHER IDEAS", "Tell us your idea") + "</span></div>";
+    return h;
+  }
+
   function joinBlock() {
     return '<section class="evp-join" aria-labelledby="evp-join-h"><div class="evp-join-head"><div><h2 class="evp-join-h" id="evp-join-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2>' +
       '<svg class="evp-swoosh" viewBox="0 0 300 14" aria-hidden="true" focusable="false"><path d="M3 10C70 3 170 2 297 8" fill="none" stroke="#70A83B" stroke-width="5" stroke-linecap="round"/></svg></div>' +
@@ -352,7 +364,8 @@
         var oldJ = $(".evp-strip2"); if (oldJ) oldJ.remove();
         if (ev.stripBelow) {
           var jf = document.createElement("figure"); jf.className = "evp-strip2";
-          jf.innerHTML = '<div class="evp-lt"><p class="evp-lt-k">' + esc(t("Come as you are")) + '</p><h2 class="evp-lt-h" id="evp-lt-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="evp-lt-s">' + esc(t("Many talents. Many cultures. One meeting place.")).replace(/\s+([^.]+\.)$/, "<br>$1") + '</p><p class="evp-lt-p">' + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + '</p></div>' + '<div class="evp-jg">' + joinGroups() + "</div>";
+          jf.innerHTML = '<div class="evp-lt"><p class="evp-lt-k">' + esc(t("Come as you are")) + '</p><h2 class="evp-lt-h" id="evp-lt-h">' + esc(t("LET'S MAKE LATINOVA HAPPEN TOGETHER!")) + '</h2><p class="evp-lt-s">' + esc(t("Many talents. Many cultures. One meeting place.")).replace(/\s+([^.]+\.)$/, "<br>$1") + '</p><p class="evp-lt-p">' + esc(t("Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.")) + '</p></div>' + (lapImgs() ? '<div class="evp-lapimg">' + lapImgs() + '</div>' : '') + '<div class="evp-jg">' + joinGroups() + "</div>";
+          if (!lang) jf.classList.add("evp-has-lapimg");
           headSec.parentNode.insertBefore(jf, headSec);
           var oldClose = $(".evp-close"); if (oldClose) oldClose.remove();
           if (!lang) {
