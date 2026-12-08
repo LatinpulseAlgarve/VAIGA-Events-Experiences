@@ -4,7 +4,7 @@ Besluit gebruiker 2026-12-08: alles over Latinova is offline tot de datum bevest
 Deze map bewaart wat uit de live bestanden is gehaald. De bestanden hebben `.txt` achter de naam, zodat ze niet als pagina werken.
 De afbeeldingen (`assets/img/events/latinova-*`), de opmaak (`page-events.css`, `theme.css`) en de vertalingen (`page-events.js`, `translations.js`) staan nog gewoon in de site; ze worden nu nergens meer gebruikt.
 
-Laatste online versie: git-tag `latinova-online-2026-12-08` (`git checkout latinova-online-2026-12-08 -- <bestand>` haalt elk bestand terug).
+Laatste online versie: branch `latinova-laatste-online` (commit f19f1ee) (`git checkout latinova-laatste-online -- <bestand>` haalt elk bestand terug).
 
 ## Terugzetten (alles in één keer)
 Eenvoudigst: `git revert` van de merge-commit van de PR "Latinova tijdelijk offline", daarna cache-versies ophogen.
