@@ -273,7 +273,7 @@
       return '<li' + (ci ? ' class="evp-li-img"' : "") + '>' + ci + '<svg class="evp-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[x[0]] + "</svg>" +
         '<h4 class="evp-cat">' + esc(t(x[1])) + '</h4><p class="evp-sayline">' + esc(t(x[2])) + "</p><p>" + esc(t(x[3])) + '</p><a class="evp-btn" href="contact.html?topic=' + x[5] + q + '">' + esc(t(x[4])) + "</a></li>";
     };
-    var group = function (label, list, cls, img) { return '<div class="evp-group"><h3 class="evp-gl' + (img && !lang ? " evp-gl-has" : "") + '">' + (img && !lang ? '<img class="evp-gl-img" src="' + img + '" width="851" height="157" alt="' + esc(label) + '" decoding="async">' : "") + '<span class="evp-gl-t">' + esc(t(label)) + '</span></h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
+    var group = function (label, list, cls, img) { return '<div class="evp-group' + (label === "Behind the scenes" ? " evp-group-behind" : "") + '"><h3 class="evp-gl' + (img && !lang ? " evp-gl-has" : "") + '">' + (img && !lang ? '<img class="evp-gl-img" src="' + img + '" width="851" height="157" alt="' + esc(label) + '" decoding="async">' : "") + '<span class="evp-gl-t">' + esc(t(label)) + '</span></h3><ul class="evp-items ' + cls + '">' + list.map(item).join("") + "</ul></div>"; };
     return group("On stage and at the market", onStage, "c4", "assets/img/events/latinova-onstage-851.webp?v=20261208a") + group("Behind the scenes", behind, "c3");
   }
 

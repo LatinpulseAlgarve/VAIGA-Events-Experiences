@@ -345,3 +345,6 @@ body.evp-nobar .evp-jg .evp-items>li:not(#x){border:0;border-top:5px solid var(-
   .evp-close{display:block;margin:0;padding:8px 0 0;background:#FDF8EE;line-height:0}
   .evp-close img{display:block;width:100%;height:auto}
 }
+
+/* telefoon: kop "Behind the scenes" weg (alleen telefoon) */
+@media (max-width:700px){.evp-group-behind>.evp-gl{display:none!important}}
