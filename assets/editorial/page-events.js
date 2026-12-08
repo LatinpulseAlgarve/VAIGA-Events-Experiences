@@ -301,9 +301,13 @@
         var sp = ev.stripText && ev.description ? ev.description.split(/\n\s*\n/).map(function (x) { return t(x); }) : [];
         var sTxt = "";
         var nwTail = function (x) {
-          var k = ["meet interesting people", "entrepreneurs can", "there\u2019s something"], i = -1;
-          for (var q = 0; q < k.length && i < 0; q++) i = x.indexOf(k[q]);
-          return i > 0 ? esc(x.slice(0, i).replace(/\s+$/, "")) + ' <span class="evp-nw">' + esc(x.slice(i)) + "</span>" : esc(x);
+          var k = ["meet interesting people", "entrepreneurs can", "there\u2019s something", "Bring your curiosity", "Everyone is welcome"], ix = [];
+          k.forEach(function (w) { var n = x.indexOf(w); if (n > 0) ix.push(n); });
+          if (!ix.length) return esc(x);
+          ix.sort(function (a, b) { return a - b; });
+          var out = esc(x.slice(0, ix[0]).replace(/\s+$/, ""));
+          ix.forEach(function (n, q) { out += ' <span class="evp-nw">' + esc(x.slice(n, ix[q + 1] || x.length).replace(/\s+$/, "")) + "</span>"; });
+          return out;
         };
         if (sp.length > 2) {
           var cta = sp[sp.length - 1].split("\n"), P = ev.stripPaths || {}, title = t(ev.descTitle || "About this event");
