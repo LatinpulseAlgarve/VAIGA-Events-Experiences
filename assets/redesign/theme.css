@@ -1394,3 +1394,9 @@ main section.exp3 .exp-wave .wb{display:none}
 main section.exp3{overflow:visible!important;z-index:2!important}
 main section.exp3 .exp-wave{bottom:calc(clamp(40px,5vw,70px) * -.45);z-index:3;pointer-events:none}
 .quiet{background:transparent!important}
+
+/* v197: voettekst zachter en uitnodigender (besluit gebruiker 2026-12-08): lichter middellandse-zeeblauw, groene lijn bovenaan, VAIGA in de serif, meer lucht */
+footer.label{background:#2A5668!important;border-top:5px solid #70A83B!important;padding-top:44px!important}
+footer.label span{color:#F3EBDD!important}
+footer.label span:first-child{font-family:"Fraunces",Georgia,serif!important;font-weight:700!important;font-size:1.7rem!important;letter-spacing:.01em!important}
+footer.label span:not(:first-child){color:#E4EBDD!important}
