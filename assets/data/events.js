@@ -38,8 +38,6 @@ window.VAIGA_EVENTS = [
 
 LATINOVA is a celebration of Latin culture. Enjoy great music, discover new flavours, feel the rhythm, meet interesting people and have a good time.
 
-Musicians, DJs, performers, food vendors, independent businesses and creative entrepreneurs can share what they do, show their passion and reach new audiences.
-
 Expect live music, dance, Latin food, art and plenty of opportunities to connect. Come for the atmosphere or simply to see what’s happening — there’s something for everyone.
 
 And the best part? You don’t need to know how to dance. Bring your curiosity, your friends and your good mood. Everyone is welcome.
