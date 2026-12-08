@@ -1374,3 +1374,17 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 /* v192: blok "Don't miss a thing!" zonder omlijning (besluit gebruiker 2026-12-08) */
 .k-head form.fly{border:0!important;border-radius:0!important}
 .ev-plink{display:block;color:inherit;text-decoration:none;border:0}
+
+/* v195: homepage licht en samenhangend (besluit gebruiker 2026-12-08): "Dates" (Next up + Featured event) niet meer op donker petrol maar op licht linnen; petrol alleen als accent (tekst, datum, knoppen); de posters brengen de kleur */
+.next{--navy:#173F50;--sand:var(--sandc);--sand2:#E5DAC4;--ink:var(--inkd);--text:var(--inkd);--paper:#EAE0CC;--paper-2:var(--sandc);--muted:#4A4238;--line:rgba(23,63,80,.28);--green:var(--grn);--btn-ink:var(--cream);--acc:#9A4A2D;--terra:#9A4A2D;--terra-ink:#9A4A2D;color:var(--inkd);background:#FAF6EE}
+.next h1,.next h2,.next h3,.next .d,.next .ag-label,.next .ag-date b{color:#173F50}
+.next .e,.next .label,.next em{color:#9A4A2D}
+.next p,.next li{color:var(--inkd)}
+.next .ag-date span{color:#8F4128}
+.next .poster,.next .agenda .poster:not(#x){box-shadow:none;border:0;background:none}
+.next a.explore:not(#x){background:#173F50;color:#fff;box-shadow:none}
+.next a.explore:not(#x):hover,.next a.explore:not(#x):focus-visible{background:#70A83B;color:#173F50}
+.next .cal-link,.next a.line{background:transparent;color:#173F50;border:2px solid #173F50}
+.next .cal-link:hover,.next .cal-link:focus-visible{background:#173F50;color:#fff}
+.next .agenda .poster:not(#x){aspect-ratio:auto;overflow:visible}
+.next .agenda .poster:not(#x) a,.next .agenda .poster:not(#x) img{height:auto;object-fit:contain}
