@@ -11,7 +11,19 @@
   var a = document.createElement("a"); a.href = next.url || ("event.html?e=" + encodeURIComponent(next.id));
   var i = document.createElement("img"); i.src = next.image; i.alt = "Poster: " + next.title; i.loading = "lazy";
   a.appendChild(i); host.appendChild(a);
-  var dd = document.getElementById("nextup-date"), dt = parse(next.date);
-  if (dd && dt) { var b = document.createElement("b"); b.textContent = dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); dd.appendChild(b); if (next.start) { var sp = document.createElement("span"); sp.textContent = next.start + (next.end ? " – " + next.end : ""); dd.appendChild(sp); } dd.hidden = false; }
+  /* text next to the poster: only for the Festa Retro text (event category "retro"); date and venue come from the event */
+  var info = document.getElementById("nextinfo"), dt = parse(next.date);
+  if (info && next.category === "retro" && dt) {
+    info.hidden = false;
+    var df = document.getElementById("nf-date"), loc = document.getElementById("nf-loc");
+    var CODES = ["en-GB", "pt-PT", "es-ES", "nl-NL"];
+    var drawDate = function () {
+      var code = (document.documentElement.lang || "en").slice(0, 2), k = ["en", "pt", "es", "nl"].indexOf(code);
+      df.textContent = dt.toLocaleDateString(CODES[k < 0 ? 0 : k], { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (next.start ? ", " + next.start + (next.end ? " – " + next.end : "") : "");
+    };
+    drawDate();
+    new MutationObserver(drawDate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    if (loc && next.venue) { loc.removeAttribute("data-t"); loc.textContent = next.venue + (next.city ? ", " + next.city : ""); }
+  }
   var l = document.getElementById("nextup-link"); if (l) l.href = a.href;
 })();
