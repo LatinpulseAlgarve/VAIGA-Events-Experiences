@@ -187,10 +187,10 @@
 .evp-banner img{display:block;width:100%;height:auto;}
 .evp-strip{margin:0;padding:0;background:#F3EBDD;position:relative;container-type:inline-size}
 .evp-strip img{display:block;width:100%;height:auto}
-.evp-strip2{margin:0;padding:0;font-size:0;background:#FBFAF6;line-height:0;text-align:center}
+.evp-strip2{margin:0;padding:0;font-size:0;background:#FDF8EE;line-height:0;text-align:center}
 .evp-b{display:block;width:100%;background-repeat:no-repeat;background-size:50% 100%,50% 100%;background-position:left top,right top}
-.evp-b1{background-image:url(../img/events/latinova-fill1v5-l.png),url(../img/events/latinova-fill1v5-r.png)}
-.evp-b2{background-image:url(../img/events/latinova-fill2f-l.png),url(../img/events/latinova-fill2f-r.png)}
+.evp-b1{background-image:url(../img/events/latinova-fill1v5-l.png?v=20261208c),url(../img/events/latinova-fill1v5-r.png?v=20261208c)}
+.evp-b2{background-image:url(../img/events/latinova-fill2f-l.png?v=20261208c),url(../img/events/latinova-fill2f-r.png?v=20261208c)}
 .evp-s2w{position:relative;display:block;width:100%;max-width:1600px;margin:0 auto}
 .evp-strip2 img{display:block;width:100%;height:auto}
 .evp-s2a{position:absolute;left:2%;top:32.4%;width:24%;height:66.4%;border-radius:10px;cursor:pointer}
@@ -251,8 +251,8 @@ body.evp-nobar .evp-notice{padding-right:210px}
 
 /* Latinova: één crème achtergrond voor de hele pagina (2026-12-08) */
 body.evp-nobar,body.evp-nobar main,body.evp-nobar .evp-strip,body.evp-nobar .evp-strip2,body.evp-nobar .ev-head,body.evp-nobar .ev-body{background-color:#FDF8EE}
-body.evp-nobar .evp-strip2 img{mix-blend-mode:multiply}
-body.evp-nobar .evp-b{background-color:#FDF8EE;background-blend-mode:multiply,multiply}
+body.evp-nobar .evp-strip2 img{mix-blend-mode:normal}
+body.evp-nobar .evp-b{background-color:#FDF8EE;background-blend-mode:normal}
 
 /* Latinova: smallere voet met ruimte erboven (2026-12-08) */
 body.evp-nobar .evp-strip2{padding-bottom:clamp(16px,2.4vw,32px)}
@@ -368,6 +368,9 @@ body.evp-nobar .evp-notice{border-bottom-color:rgba(23,63,80,.18)}
   .evp-has-lapimg .evp-lapimg{display:block;font-size:0;line-height:0}
   .evp-has-lapimg .evp-jg{display:none}
 }
+
+/* Latinova: geen kleurfilter over de afbeeldingen, zodat de crème overal exact gelijk is aan de pagina (2026-12-08) */
+body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp-what img,body.evp-nobar .evp-gl-img,body.evp-nobar .evp-card-img img,body.evp-nobar .evp-b img,body.evp-nobar .evp-strip img{filter:none!important}
 
 /* Latinova laptop, PT/ES/NL: vertaalde tekst als echte tekst over de tekstloze afbeeldingen (2026-12-08) */
 .evp-s2w{container-type:inline-size}
