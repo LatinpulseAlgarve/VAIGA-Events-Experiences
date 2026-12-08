@@ -27,7 +27,7 @@
    The same events are in the calendar of VDJ Mario (separate site): change a date or location in both places.
    =================================================================== */
 window.VAIGA_EVENTS = [
-  { id: "latinova-2027-04-25", offline: true, laptopOnline: true, phoneOnline: true, url: "latinova.html", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",
+  { id: "latinova-2027-04-25", url: "latinova.html", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",
     venue: "Muralhas de Faro", city: "Faro", country: "Portugal", hideRoute: true,
     banner: "assets/img/events/latinova-header-2172.jpg?v=20261208f", bannerSmall: "assets/img/events/latinova-header-1086.jpg?v=20261208f", bannerTiny: "assets/img/events/latinova-header-600.jpg?v=20261208f", bannerPhone: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261208e", whatImg: "assets/img/events/latinova-what-1162.webp?v=20261208e",
     strip: "assets/img/events/latinova-strip-v2-1918.jpg?v=20261208e", stripSmall: "assets/img/events/latinova-strip-v2-960.jpg?v=20261208e", stripText: true, stripOnly: true, ctaImg: "assets/img/events/latinova-cta-1080.jpg", stripBelow: "assets/img/events/latinova-join-v5-2048.jpg?v=20261208e", stripBelow2: "assets/img/events/latinova-join2f-2048.jpg?v=20261208e",
