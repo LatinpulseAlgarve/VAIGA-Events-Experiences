@@ -200,14 +200,14 @@
   .evp-st>*{position:absolute;margin:0}
   .evp-st-wave{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .evp-st-wave a{pointer-events:auto;cursor:pointer}
-  .w-h{font:600 66px "Fraunces",Georgia,serif;fill:#173F50}
+  .w-h{font:600 62px "Fraunces",Georgia,serif;fill:#173F50}
   .w-q{font:700 31px "Lato",sans-serif;fill:#29251F}
   .w-c{font:700 29px "Lato",sans-serif;fill:#173F50}
   .evp-st-head,.evp-st-q,.evp-st-cta{clip:rect(0 0 0 0);clip-path:inset(50%);width:1px!important;height:1px!important;overflow:hidden;white-space:nowrap}
   .evp-st-head{left:27%;width:46%;top:1.6%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center}
   .evp-st-h{font-size:2.3cqw;margin:0;line-height:1.05}
-  .evp-st-body{left:19.5%;width:62.5%;top:15%;height:56%;max-width:none;display:flex;flex-direction:column;justify-content:center}
-  .evp-st-body p{font-size:1.35cqw;line-height:1.4;margin:0 0 .7em}
+  .evp-st-body{left:19.5%;width:62.5%;top:14%;height:58%;max-width:none;display:flex;flex-direction:column;justify-content:center}
+  .evp-st-body p{font-size:1.35cqw;line-height:1.36;margin:0 0 .5em}
   .evp-st-body p:last-child{margin:0}
   .evp-st-q{left:21%;width:60%;top:73.4%;height:9.9%;display:flex;align-items:center;justify-content:center;font:700 1.55cqw/1.2 "Lato",sans-serif;color:#29251F;text-align:center}
   .evp-st-cta{left:5%;width:90%;top:84.9%;height:13.2%;display:flex;align-items:center;justify-content:center;background:none;color:#173F50;font-size:1.5cqw;font-weight:700;padding:0;border-radius:0;text-align:center}

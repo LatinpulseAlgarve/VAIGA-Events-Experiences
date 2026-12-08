@@ -304,7 +304,7 @@
             return '<path id="' + id + '" d="' + d + '" fill="none"/>' + (link ? '<a href="#evp-join-h" tabindex="-1">' + tx + "</a>" : tx);
           };
           sTxt = '<div class="evp-st-head"><h2 class="evp-st-h" id="evp-strip-h">' + esc(title) + "</h2></div>" +
-            '<div class="evp-st-body">' + sp.slice(1, -1).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+            '<div class="evp-st-body">' + sp.slice(1, -1).map(function (x, i) { var m = i === 0 ? x.match(/^(.+?[.!?])\s+(\S.*)$/) : null; return m ? "<p>" + esc(m[1]) + "</p><p>" + esc(m[2]) + "</p>" : "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
             '<p class="evp-st-q">' + esc(cta[0] || "") + "</p>" +
             (showJoin0 ? '<a class="evp-st-cta" href="#evp-join-h">' + esc(cta[1] || "") + "</a>" : '<p class="evp-st-cta">' + esc(cta[1] || "") + "</p>") +
             (P.title ? '<svg class="evp-st-wave" viewBox="0 0 1918 1080" aria-hidden="true" focusable="false">' + onPath("evp-w1", P.title, title, "w-h") + onPath("evp-w2", P.q, cta[0] || "", "w-q") + onPath("evp-w3", P.cta, cta[1] || "", "w-c", showJoin0) + "</svg>" : "");
