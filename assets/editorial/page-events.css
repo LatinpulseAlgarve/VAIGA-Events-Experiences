@@ -185,9 +185,91 @@
 /* Eventheader (2026-12-07): brede banner boven de titelband, rechte randen, volle breedte */
 .evp-banner{margin:0;padding:0;background:#F3EBDD;line-height:0}
 .evp-banner img{display:block;width:100%;height:auto;}
+.evp-strip{margin:0;padding:0;background:#F3EBDD;position:relative;container-type:inline-size}
+.evp-strip img{display:block;width:100%;height:auto}
+.evp-strip2{margin:0;padding:0;font-size:0;background:#FBFAF6;line-height:0;text-align:center}
+.evp-b{display:block;width:100%;background-repeat:no-repeat;background-size:50% 100%,50% 100%;background-position:left top,right top}
+.evp-b1{background-image:url(../img/events/latinova-fill1v5-l.png),url(../img/events/latinova-fill1v5-r.png)}
+.evp-b2{background-image:url(../img/events/latinova-fill2f-l.png),url(../img/events/latinova-fill2f-r.png)}
+.evp-s2w{position:relative;display:block;width:100%;max-width:1600px;margin:0 auto}
+.evp-strip2 img{display:block;width:100%;height:auto}
+.evp-s2a{position:absolute;left:2%;top:32.4%;width:24%;height:66.4%;border-radius:10px;cursor:pointer}
+.evp-s2dj{left:27%}
+.evp-s2food{left:51.5%;width:21.5%}
+.evp-s2mk{left:75%;width:23%}
+.evp-s2sp{left:5.5%;top:5.3%;width:28.5%;height:47.9%}
+.evp-s2vo{left:34.5%;top:5.3%;width:29%;height:47.9%}
+.evp-s2id{left:65.5%;top:5.3%;width:30%;height:47.9%}
+.evp-s2a:hover,.evp-s2a:focus-visible{outline:3px solid #173F50;outline-offset:2px}
+.evp-st{padding:clamp(22px,5vw,36px) clamp(20px,5vw,48px) clamp(26px,5vw,44px);color:#29251F;text-align:center}
+.evp-st-h{margin:0 0 6px;font:600 clamp(1.8rem,6vw,2.4rem)/1.1 "Fraunces",Georgia,serif;color:#173F50}
+.evp-st-wave{display:none}
+.evp-st-body{max-width:62ch;margin:0 auto}
+.evp-st-body p{margin:0 0 .85em;font-size:1.1rem;line-height:1.6}
+.evp-st-q{margin:22px auto 14px;font:600 1.25rem/1.35 "Fraunces",Georgia,serif;color:#173F50}
+.evp-st-cta{display:inline-block;margin:0;padding:12px 22px;background:#173F50;color:#fff;font-weight:700;font-size:1.05rem;line-height:1.4;border-radius:4px;text-decoration:none}
+@media (max-width:999px){.evp-strip img{height:clamp(120px,34vw,220px);object-fit:cover;object-position:center top}}
+@media (min-width:1000px){
+  .evp-st{position:absolute;inset:0;padding:0;font-size:1.2cqw}
+  .evp-st>*{position:absolute;margin:0}
+  .evp-st-wave{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .evp-st-wave a{pointer-events:auto;cursor:pointer}
+  .w-h{font:600 62px "Fraunces",Georgia,serif;fill:#173F50}
+  .w-q{font:700 35px "Lato",sans-serif;fill:#29251F}
+  .w-c{font:700 32px "Lato",sans-serif;fill:#173F50}
+  .evp-st-head,.evp-st-q,.evp-st-cta{clip:rect(0 0 0 0);clip-path:inset(50%);width:1px!important;height:1px!important;overflow:hidden;white-space:nowrap}
+  .evp-st-head{left:27%;width:46%;top:1.6%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .evp-st-h{font-size:2.3cqw;margin:0;line-height:1.05}
+  .evp-st-body{left:18.75%;width:62.5%;top:18%;height:50%;max-width:none;display:flex;flex-direction:column;justify-content:flex-start}
+  .evp-st-body p{font-size:1.35cqw;line-height:1.36;margin:0 0 .85em}
+  .evp-st-body p:last-child{margin:0}
+  .evp-st-body .evp-st-r{position:static}
+  .evp-st-q{left:21%;width:60%;top:73.4%;height:9.9%;display:flex;align-items:center;justify-content:center;font:700 1.55cqw/1.2 "Lato",sans-serif;color:#29251F;text-align:center}
+  .evp-st-cta{left:5%;width:90%;top:84.9%;height:13.2%;display:flex;align-items:center;justify-content:center;background:none;color:#173F50;font-size:1.5cqw;font-weight:700;padding:0;border-radius:0;text-align:center}
+}
+}
 
 .evp-top.evp-nopost{grid-template-columns:minmax(0,1fr)!important}
 
 /* Voorbehoud-melding bovenaan (2026-12-07) en eventpagina zonder poster naast de feiten */
 .evp-notice{margin:0;padding:14px clamp(20px,4vw,60px);background:#D5DFD0;color:#29251F;font-size:1.05rem;line-height:1.45;border-bottom:1px solid rgba(23,63,80,.28)}
 .evp-notice b{color:#8F4128;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;margin-right:.6em}
+
+.evp-sronly{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.ev-body[hidden]{display:none!important}
+
+/* Latinova: geen bovenbalk, alleen taal- en menuknop rechtsboven (2026-12-08) */
+body.evp-nobar .mast{position:absolute;top:0;right:0;left:auto;width:auto;padding:12px 16px;background:none;border:0;box-shadow:none;pointer-events:none}
+body.evp-nobar .mast .logo,body.evp-nobar .mast .statement{display:none}
+body.evp-nobar .mast .tools{pointer-events:auto;margin-left:0}
+body.evp-nobar .mast .lang-btn,body.evp-nobar .mast .menu-btn{background:#F3EBDD;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+body.evp-nobar .evp-notice{padding-right:210px}
+@media (max-width:700px){body.evp-nobar .evp-notice{padding-right:16px;padding-top:62px}}
+
+@media (min-width:1000px){.evp-st-body .evp-nw{display:block;white-space:nowrap;margin-inline:-26px}}
+.evp-strip2{padding-top:clamp(20px,3.6vw,56px)}
+
+/* Latinova: één crème achtergrond voor de hele pagina (2026-12-08) */
+body.evp-nobar,body.evp-nobar main,body.evp-nobar .evp-strip,body.evp-nobar .evp-strip2,body.evp-nobar .ev-head,body.evp-nobar .ev-body{background-color:#FDF8EE}
+body.evp-nobar .evp-strip2 img{mix-blend-mode:multiply}
+body.evp-nobar .evp-b{background-color:#FDF8EE;background-blend-mode:multiply,multiply}
+
+/* Latinova: smallere voet met ruimte erboven (2026-12-08) */
+body.evp-nobar .evp-strip2{padding-bottom:clamp(16px,2.4vw,32px)}
+body.evp-nobar footer.label{padding:calc(var(--roll) + 2px) var(--pad) 10px;gap:2px 32px;font-size:.9em}
+body.evp-nobar .evp-b2 img{mix-blend-mode:normal}
+body.evp-nobar .evp-b2{background-color:transparent;background-blend-mode:normal}
+body.evp-nobar .evp-b2{position:relative}
+body.evp-nobar .evp-b2::before{content:"";position:absolute;left:0;right:0;top:0;height:3.2%;z-index:1;pointer-events:none;background:linear-gradient(#FDF8EE,rgba(253,248,238,0))}
+body.evp-nobar .evp-b2{margin-top:clamp(16px,2.6vw,40px)}
+
+@media (min-width:1000px){.evp-st-body p,.evp-st-body p:last-child{margin-left:auto;margin-right:auto}}
+
+/* Latinova: kop als tekst boven de kaarten (2026-12-08) */
+.evp-lt{font-size:1rem;line-height:1.3;text-align:center;padding:clamp(34px,5vw,72px) var(--pad,20px) clamp(10px,2vw,28px);max-width:1100px;margin:0 auto;color:#173F50}
+.evp-lt-k{margin:0 0 clamp(8px,1.4vw,18px);font:700 clamp(.85rem,1.2vw,1.05rem)/1.2 "Lato",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#173F50}
+.evp-lt-h{margin:0 auto;font:800 clamp(2.5rem,6.4vw,5.6rem)/.98 "Fraunces",Georgia,serif;letter-spacing:-.005em;text-transform:uppercase;color:#123F7E;max-width:11.8em}
+.evp-lt-s{margin:clamp(14px,2.2vw,28px) 0 clamp(8px,1.2vw,14px);font:italic 700 clamp(1.1rem,1.7vw,1.45rem)/1.3 "Fraunces",Georgia,serif;color:#173F50}
+.evp-lt-p{margin:0 auto;max-width:44ch;font:400 clamp(1.05rem,1.5vw,1.25rem)/1.5 "Lato",sans-serif;color:#29251F;text-wrap:balance}
+body.evp-nobar .evp-lt{max-width:1320px}
+body.evp-nobar .evp-strip{margin-top:clamp(18px,3.4vw,52px)!important}

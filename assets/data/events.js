@@ -30,20 +30,20 @@ window.VAIGA_EVENTS = [
   { id: "latinova-2027-04-25", url: "event.latinova-2027-04-25.html", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25",
     venue: "Muralhas de Faro", city: "Faro", country: "Portugal", hideRoute: true,
     banner: "assets/img/events/latinova-header-2172.jpg", bannerSmall: "assets/img/events/latinova-header-1086.jpg", bannerTiny: "assets/img/events/latinova-header-600.jpg",
+    strip: "assets/img/events/latinova-strip-v2-1918.jpg", stripSmall: "assets/img/events/latinova-strip-v2-960.jpg", stripText: true, stripOnly: true, stripBelow: "assets/img/events/latinova-join-v5-2048.jpg", stripBelow2: "assets/img/events/latinova-join2f-2048.jpg",
+    stripPaths: {"title": "M480 111 L520 105 L560 100 L600 95 L640 91 L680 88 L720 85 L760 82 L800 80 L840 78 L880 77 L920 76 L960 76 L1000 76 L1040 77 L1080 78 L1120 80 L1160 82 L1200 85 L1240 88 L1280 91 L1320 95 L1360 100 L1400 105 L1440 111", "q": "M330 872 L393 871 L456 870 L519 869 L582 869 L645 868 L708 868 L771 867 L834 867 L897 867 L960 867 L1023 867 L1086 867 L1149 867 L1212 868 L1275 868 L1338 869 L1401 869 L1464 870 L1527 871 L1590 872", "cta": "M330 942 L393 941 L456 940 L519 939 L582 939 L645 938 L708 938 L771 937 L834 937 L897 937 L960 937 L1023 937 L1086 937 L1149 937 L1212 938 L1275 938 L1338 939 L1401 939 L1464 940 L1527 941 L1590 942"},
     image: "assets/img/events/latinova-poster-v4-1080.jpg?v=20261207d", imageSmall: "assets/img/events/latinova-poster-v4-320.jpg?v=20261207d", flyer: true, hidePoster: true,
     descTitle: "What is LATINOVA?",
     description: `A little Latin spirit. A lot of music, culture and good company.
 
-LATINOVA is a celebration of Latin culture, right in the heart of Faro. A place to enjoy great music, discover new flavours, feel the rhythm, meet interesting people and simply have a good time.
+LATINOVA is a celebration of Latin culture. Enjoy great music, discover new flavours, feel the rhythm, meet interesting people and have a good time.
 
-Expect live music, dance, authentic Latin food, art, lifestyle and plenty of opportunities to connect. Whether you come for the music, the atmosphere, the food or just to see what's happening, there's something to enjoy.
+Expect live music, dance, Latin food, art and plenty of opportunities to connect. Come for the atmosphere or simply to see what’s happening — there’s something for everyone.
 
-But LATINOVA is also about the people who make things happen. Musicians, DJs, performers, food creators, independent businesses and creative entrepreneurs all get the chance to show what they do, share their passion and meet new audiences.
-
-And the best part? You don't need to know how to dance, speak Spanish or be part of the Latin scene. Just come as you are. Bring your curiosity, your friends and your good mood. Everyone is welcome.
+And the best part? You don’t need to know how to dance. Bring your curiosity, your friends and your good mood. Everyone is welcome.
 
 Feel the rhythm? Have something to share? Want to be part of LATINOVA?
-We'd love to hear from you. Scroll down and tell us how you'd like to join!`,
+We’d love to hear from you. Scroll down to find out how you can take part.`,
     status: "provisional", join: true }
 ];
 
