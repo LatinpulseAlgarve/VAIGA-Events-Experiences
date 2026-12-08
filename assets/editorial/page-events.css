@@ -220,8 +220,8 @@
   .evp-st-head,.evp-st-q,.evp-st-cta{clip:rect(0 0 0 0);clip-path:inset(50%);width:1px!important;height:1px!important;overflow:hidden;white-space:nowrap}
   .evp-st-head{left:27%;width:46%;top:1.6%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center}
   .evp-st-h{font-size:2.3cqw;margin:0;line-height:1.05}
-  .evp-st-body{left:19.5%;width:62.5%;top:14%;height:58%;max-width:none;display:flex;flex-direction:column;justify-content:center}
-  .evp-st-body p{font-size:1.35cqw;line-height:1.36;margin:0 0 .5em}
+  .evp-st-body{left:19.5%;width:62.5%;top:18%;height:50%;max-width:none;display:flex;flex-direction:column;justify-content:flex-start}
+  .evp-st-body p{font-size:1.35cqw;line-height:1.36;margin:0 0 .85em}
   .evp-st-body p:last-child{margin:0}
   .evp-st-body .evp-st-r{position:relative;left:3cqw}
   .evp-st-q{left:21%;width:60%;top:73.4%;height:9.9%;display:flex;align-items:center;justify-content:center;font:700 1.55cqw/1.2 "Lato",sans-serif;color:#29251F;text-align:center}
