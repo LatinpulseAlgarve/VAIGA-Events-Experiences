@@ -1415,17 +1415,16 @@ body .mast:not(#x){padding-block:20px}
 @media (min-width:1000px){body .mast:not(#x){padding-block:26px}}
 
 
-/* Home "Next up" (2026-12-08): één blok; poster links, tekst en feiten ernaast (op telefoon eronder) */
-.next .agenda>article:only-child:not(#x){grid-column:1/-1;justify-self:center;width:min(100%,1080px)}
+/* Home "Next up" (2026-12-08): zelfde indeling als de eventpagina: poster links, rechts drie feiten naast elkaar (groene lijn erboven), grote kop "About this event" en de tekst; op telefoon alles onder elkaar */
+.next .agenda>article:only-child:not(#x){grid-column:1/-1;justify-self:center;width:min(100%,1320px)}
 .next .nextrow{display:grid;gap:28px;width:100%;align-items:start}
-.next .nextinfo{text-align:center}
+.next .nextinfo{text-align:left}
 .next .nextinfo[hidden]{display:none}
-.next .nfacts{margin:0 0 22px}
-.next .nfacts>div{padding:12px 0;border-top:1px solid rgba(245,235,221,.3)}
-.next .nfacts dt{font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-lt)}
-.next .nfacts dd{margin:4px 0 0;font-size:1.1rem}
-.next .nextinfo h4{margin:0 0 10px;font:700 .9rem/1.2 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-lt)}
-.next .nextinfo p{margin:0 0 14px;font-size:1.1rem;line-height:1.6;max-width:none}
-.next .nextinfo .nlead{font:800 clamp(1.4rem,2.4vw,1.9rem)/1.2 "Fraunces",Georgia,serif;color:var(--cream)}
-.next .nextinfo .nclose{font-weight:700}
-@media (min-width:760px){.next .nextrow{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(32px,4vw,64px)}.next .nextinfo{text-align:left}}
+.next .nfacts{margin:0 0 clamp(28px,3vw,44px);display:grid;gap:22px}
+.next .nfacts>div{border-top:3px solid var(--gold);padding-top:14px}
+.next .nfacts dt{font-weight:700;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-lt)}
+.next .nfacts dd{margin:8px 0 0;font-size:1.2rem;line-height:1.4}
+.next .nextinfo h4{margin:0 0 18px;font:700 clamp(2rem,3.4vw,2.9rem)/1.1 "Fraunces",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--cream)}
+.next .nextinfo p{margin:0 0 18px;font-size:1.15rem;line-height:1.7;max-width:62ch}
+@media (min-width:760px){.next .nextrow{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(32px,4.5vw,72px)}.next .nfacts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599px){.next .nextinfo{text-align:center}.next .nextinfo p{margin-left:auto;margin-right:auto}}
