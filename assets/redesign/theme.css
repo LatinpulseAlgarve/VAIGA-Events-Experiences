@@ -1428,3 +1428,11 @@ body .mast:not(#x){padding-block:20px}
 .next .nextinfo p{margin:0 0 18px;font-size:1.15rem;line-height:1.7;max-width:62ch}
 @media (min-width:760px){.next .nextrow{grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:clamp(32px,4.5vw,72px)}.next .nfacts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:599px){.next .nextinfo{text-align:center}.next .nextinfo p{margin-left:auto;margin-right:auto}}
+
+/* Latinova: in the works (2026-12-09) */
+.lv{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(40px,6vw,88px)}
+.lv-img img{display:none;width:100%;height:auto}
+html:not([lang]) .lv-en,html[lang=en] .lv-en,html[lang=pt] .lv-pt,html[lang=es] .lv-es,html[lang=nl] .lv-nl{display:block}
+.lv-txt h1{margin:0 0 .5em}
+.lv-txt p{max-width:34em;margin:0 0 1.6em}
+@media (max-width:760px){.lv{grid-template-columns:1fr}.lv-img{max-width:360px;margin:0 auto}}
