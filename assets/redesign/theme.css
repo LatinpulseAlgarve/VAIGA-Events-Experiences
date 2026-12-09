@@ -1440,3 +1440,7 @@ html:not([lang]) .lv-en,html[lang=en] .lv-en,html[lang=pt] .lv-pt,html[lang=es] 
 /* Next up en Featured event: twee posters naast elkaar (2026-12-09) */
 .next .agenda .nextrow{display:block}
 .next .agenda>article:nth-child(2):not(#x){grid-column:auto;justify-self:stretch;width:auto}
+
+/* v208: de posters "Next up" en "Featured event" op de voorpagina zijn precies even groot (besluit gebruiker 2026-12-09): beide vierkant, zelfde breedte; Festa Retro (iets hoger) wordt alleen aan de lege rand boven en onder bijgesneden */
+.next .agenda .poster:not(#x):not(#y){aspect-ratio:1/1;overflow:hidden;width:100%;max-width:none;margin:0}
+.next .agenda .poster:not(#x):not(#y) a,.next .agenda .poster:not(#x):not(#y) img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
