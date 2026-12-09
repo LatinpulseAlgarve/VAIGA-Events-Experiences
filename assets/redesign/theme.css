@@ -1360,7 +1360,7 @@ section.together:not(#x):not(#y):not(#z) .tg-iw .tg-ic{margin:0 auto}
 .next .agenda .poster.tall img,.ev-card.event img.ev-pimg:not(#x){border:0!important;background:#FCF0E0;box-sizing:border-box;border-radius:0!important;filter:none}
 
 /* Latinova poster v4 (square 1:1): the navy frame (1.67% of the width, like the other flyers) is part of the image, so no extra CSS border */
-.next .agenda .poster.tall img[src*="latinova-poster-v5"],img.ev-pimg[src*="latinova-poster-v5"]:not(#x):not(#y){border:0!important}
+.next .agenda .poster.tall img[src*="latinova-poster-"],img.ev-pimg[src*="latinova-poster-"]:not(#x):not(#y){border:0!important}
 
 /* v191: geen blauwe rand rond flyers (besluit gebruiker 2026-12-08); de Latinova-poster is zonder ingebakken rand bijgesneden (v5) */
 .rf::before{display:none!important}.rf>*,.rf>.rf-url{translate:none!important}
@@ -1436,3 +1436,7 @@ html:not([lang]) .lv-en,html[lang=en] .lv-en,html[lang=pt] .lv-pt,html[lang=es] 
 .lv-txt h1{margin:0 0 .5em}
 .lv-txt p{max-width:34em;margin:0 0 1.6em}
 @media (max-width:760px){.lv{grid-template-columns:1fr}.lv-img{max-width:360px;margin:0 auto}}
+
+/* Featured event (Latinova) onder "Next up", beide op volle breedte (2026-12-09) */
+.next .agenda>article:first-child:not(:only-child):not(#x){grid-column:1/-1}
+.next .agenda>article:nth-child(2):not(#x){grid-column:1/-1;justify-self:center;width:min(100%,620px)}
