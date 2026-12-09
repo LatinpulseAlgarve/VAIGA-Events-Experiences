@@ -180,7 +180,7 @@
 .evp-facts li:not(#x),.evp-items>li:not(#x){border-top:3px solid #70A83B;border-right:0;border-left:0;border-bottom:0}
 
 /* 2026-12-07: ondertitel (bijv. Ritmos do Mundo) onder de eventtitel */
-.evp-title-sub{display:block;margin-top:.15em;font-size:.6em;line-height:1.2}
+.evp-title-sub{display:block;white-space:nowrap;margin-top:.15em;font-size:.6em;line-height:1.2}
 
 /* Eventheader (2026-12-07): brede banner boven de titelband, rechte randen, volle breedte */
 .evp-banner{margin:0;padding:0;background:#F3EBDD;line-height:0}
