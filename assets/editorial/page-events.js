@@ -212,6 +212,7 @@
     var pm = location.pathname.match(/\/event\.([a-z0-9-]+?)(?:\.html)?$/);
     if (!eventId && pm) eventId = pm[1].replace(/-voorbeeld-[a-z0-9]+$/, "");
     if (!eventId && /\/latinova(?:\.html)?\/?$/.test(location.pathname)) eventId = "latinova-2027-04-25";
+    if (!eventId) { var seg = location.pathname.replace(/\.html$/, "").split("/").pop(); if (/^festa-retro-\d{4}-\d{2}-\d{2}$/.test(seg)) eventId = seg; } /* own short address, e.g. vaiga.eu/festa-retro-2027-01-09 */
     var privatePreview = /-voorbeeld-[a-z0-9]+(?:\.html)?$/.test(location.pathname);
     ev = all().filter(function (e) { return e.id === eventId; })[0] || null;
     if (!ev) { var rm = document.createElement("meta"); rm.name = "robots"; rm.content = "noindex"; document.head.appendChild(rm); }
