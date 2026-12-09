@@ -1444,3 +1444,8 @@ html:not([lang]) .lv-en,html[lang=en] .lv-en,html[lang=pt] .lv-pt,html[lang=es] 
 /* v208: de posters "Next up" en "Featured event" op de voorpagina zijn precies even groot (besluit gebruiker 2026-12-09): beide vierkant, zelfde breedte; Festa Retro (iets hoger) wordt alleen aan de lege rand boven en onder bijgesneden */
 .next .agenda .poster:not(#x):not(#y){aspect-ratio:1/1;overflow:hidden;width:100%;max-width:none;margin:0}
 .next .agenda .poster:not(#x):not(#y) a,.next .agenda .poster:not(#x):not(#y) img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* v209 (2026-12-09, owner request): homepage "Next up" and "Featured event" posters are shown complete and exactly the same size (same 3:4 frame, nothing cropped) */
+.next .agenda .poster:not(#x):not(#y):not(#z){aspect-ratio:3/4;overflow:hidden;width:100%;max-width:none;margin:0;background:#FCF0E0}
+.next .agenda .poster:not(#x):not(#y):not(#z) a{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.next .agenda .poster:not(#x):not(#y):not(#z) img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}

@@ -54,7 +54,7 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
   var skip = [];
   var dates = {
     /* own finished poster (date and "location to be determined" already printed on it): shown as is, no date overlay */
-    "2027-01-09": { image: "assets/img/events/festa-retro-2027-01-09-1080.jpg", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg", ownPoster: true, imageH: 1440, url: "festa-retro-2027-01-09.html" }
+    "2027-01-09": { title: "Festa Retro 80's, 90's & 00's – VDJ Mario On Tour", image: "assets/img/events/festa-retro-2027-01-09-1080.jpg", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg", ownPoster: true, imageH: 1440, url: "festa-retro-2027-01-09.html" }
   };
   var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = new Date(2027, 0, 1);
   var two = function (n) { return ("0" + n).slice(-2); };
