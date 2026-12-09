@@ -1437,6 +1437,6 @@ html:not([lang]) .lv-en,html[lang=en] .lv-en,html[lang=pt] .lv-pt,html[lang=es] 
 .lv-txt p{max-width:34em;margin:0 0 1.6em}
 @media (max-width:760px){.lv{grid-template-columns:1fr}.lv-img{max-width:360px;margin:0 auto}}
 
-/* Featured event (Latinova) onder "Next up", beide op volle breedte (2026-12-09) */
-.next .agenda>article:first-child:not(:only-child):not(#x){grid-column:1/-1}
-.next .agenda>article:nth-child(2):not(#x){grid-column:1/-1;justify-self:center;width:min(100%,620px)}
+/* Next up en Featured event: twee posters naast elkaar (2026-12-09) */
+.next .agenda .nextrow{display:block}
+.next .agenda>article:nth-child(2):not(#x){grid-column:auto;justify-self:stretch;width:auto}
