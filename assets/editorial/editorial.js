@@ -151,7 +151,7 @@
       var f = new Date(2027, i, 1), d = new Date(2027, i, 8 + (13 - f.getDay()) % 7, 23);
       if (d < now) continue; n++;
       var li = el("li"), box = el("span");
-      li.appendChild(el("span", "day", d.getDate())); box.appendChild(el("strong", "", d.toLocaleDateString(loc, { month: "long", year: "numeric" }))); box.appendChild(el("small", "", "Festa Retro 80's, 90's & 00's – Pop Up with Vinyl DJ Mario"));
+      li.appendChild(el("span", "day", d.getDate())); box.appendChild(el("strong", "", d.toLocaleDateString(loc, { month: "long", year: "numeric" }))); box.appendChild(el("small", "", "POP UP Festa Retro 80's, 90's & 00's"));
       li.appendChild(box); list.appendChild(li);
     }
   }
