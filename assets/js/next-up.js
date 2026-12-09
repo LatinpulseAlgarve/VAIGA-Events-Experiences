@@ -10,7 +10,30 @@
   if (!next) { host.parentNode.hidden = true; return; }
   var a = document.createElement("a"); a.href = next.url || ("event.html?e=" + encodeURIComponent(next.id));
   var i = document.createElement("img"); i.src = next.image; i.alt = "Poster: " + next.title; i.loading = "lazy";
-  a.appendChild(i); host.appendChild(a);
+  /* recurring Festa Retro dates use the clean Pop Up poster: print the date and venue of this event into it (same look as the events pages) */
+  var dEl = null, lEl = null;
+  if (next.category === "retro" && next.flyer && !next.ownPoster) {
+    var wrap = document.createElement("span");
+    wrap.style.cssText = "display:block;position:relative;container-type:inline-size;line-height:0";
+    i.style.cssText = "display:block;width:100%;height:auto";
+    var mk = function (css) { var n = document.createElement("span"); n.style.cssText = "position:absolute;color:#fff;font-weight:600;font-family:Manrope,'Open Sans',Arial,sans-serif;white-space:nowrap;overflow:hidden;display:flex;align-items:center;" + css; return n; };
+    dEl = mk("left:59.4%;width:37%;top:67.4%;height:5.2%;font-size:5.5cqw;line-height:1");
+    lEl = mk("left:57.6%;width:39%;top:73.9%;height:4.6%;line-height:1");
+    wrap.appendChild(i); wrap.appendChild(dEl); wrap.appendChild(lEl); a.style.display = "block"; a.appendChild(wrap);
+  } else a.appendChild(i);
+  host.appendChild(a);
+  if (dEl) {
+    var dtp = parse(next.date), CODEP = ["en-GB", "pt-PT", "es-ES", "nl-NL"];
+    var TBA = ["Location to be announced", "Local a anunciar", "Lugar por anunciar", "Locatie wordt nog bekendgemaakt"];
+    var drawPoster = function () {
+      var code = (document.documentElement.lang || "en").slice(0, 2), k = Math.max(0, ["en", "pt", "es", "nl"].indexOf(code));
+      dEl.textContent = dtp.toLocaleDateString(CODEP[k], { day: "2-digit", month: "short", year: "numeric" }).replace(/[,.]/g, "").toUpperCase();
+      var place = next.venue ? next.venue + (next.city ? " \u00b7 " + next.city : "") : TBA[k];
+      lEl.textContent = place; lEl.style.fontSize = Math.min(3.4, 66 / place.length).toFixed(2) + "cqw";
+    };
+    drawPoster();
+    new MutationObserver(drawPoster).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
   /* text next to the poster: only for the Festa Retro text (event category "retro"); date and venue come from the event */
   var info = document.getElementById("nextinfo"), dt = parse(next.date);
   if (info && next.category === "retro" && dt) {

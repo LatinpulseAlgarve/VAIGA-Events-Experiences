@@ -97,14 +97,16 @@
   function where(e) { return [e.venue, e.city].filter(Boolean).join(" · ") || t("Location to be announced"); }
   function timeOf(e) { return e.start ? e.start + (e.end ? " – " + e.end : "") : ""; }
 
-  /* Festa Retro: the fixed flyer (festa-retro-v4) with the date of this event printed over "Date to be announced" (and the venue over the location line when known) */
+  /* Festa Retro: the fixed flyer (festa-retro-v5, the Pop Up poster without date/location text) with the date of this event printed in its date row and the venue (or "Location to be announced") in its location row */
   function retroFlyer(e) {
     var d = parseDate(e.date), v = [e.venue, e.city].filter(Boolean);
-    var box = "position:absolute;left:58.4%;width:34.6%;background:#013644;color:#fff;font:700 2.5cqw/1 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;box-sizing:border-box;padding-left:.7cqw;display:flex;align-items:center;";
-    var txt = fmt(d, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).replace(/,/g, "");
+    var line = "position:absolute;left:%L%;width:%W%;color:#fff;font:600 %S%cqw/1 Manrope,'Open Sans',Arial,sans-serif;white-space:nowrap;overflow:hidden;display:flex;align-items:center;";
+    var txt = fmt(d, { day: "2-digit", month: "short", year: "numeric" }).replace(/[,.]/g, "").toUpperCase();
+    var loc = v.length ? v.join(" \u00b7 ") : t("Location to be announced");
+    var ls = Math.min(3.4, 66 / Math.max(loc.length, 1));
     return '<span class="rfx" role="img" aria-label="' + esc(e.title + ", " + longDate(d)) + '" style="display:block;position:relative;container-type:inline-size;line-height:0"><img src="' + esc(e.image) + '" alt="" decoding="async" style="display:block;width:100%;height:auto">' +
-      '<span style="' + box + 'top:69.6%;height:3.8%">' + esc(txt) + "</span>" +
-      (v.length ? '<span style="' + box.replace("left:58.4%;width:34.6%", "left:52.3%;width:40.7%") + 'top:75.5%;height:3.4%">' + esc(v.join(" \u00b7 ")) + "</span>" : "") + "</span>";
+      '<span style="' + line.replace("%L%", "59.4%").replace("%W%", "37%").replace("%S%", "5.5") + 'top:67.4%;height:5.2%">' + esc(txt) + "</span>" +
+      '<span style="' + line.replace("%L%", "57.6%").replace("%W%", "39%").replace("%S%", ls.toFixed(2)) + 'top:73.9%;height:4.6%">' + esc(loc) + "</span></span>";
   }
   /* Every other event with a photo: the same flyer design as Latinova (thin blue frame, logo, date, title, photo, green box, place) */
   function eventFlyer(e) {
