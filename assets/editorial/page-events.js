@@ -119,12 +119,12 @@
       '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
   }
   function media(e, big) {
-        if (e.image && e.category === "retro" && e.flyer && parseDate(e.date)) return retroFlyer(e);
+        if (e.image && e.category === "retro" && e.flyer && !e.ownPoster && parseDate(e.date)) return retroFlyer(e);
     if (e.image && !e.flyer && parseDate(e.date)) return eventFlyer(e);
     return mediaImg(e, big);
   }
   function mediaImg(e, big) {
-    if (e.image) return '<img' + (e.flyer && !big ? ' class="ev-pimg"' : "") + ' src="' + esc(big || e.flyer ? e.image : (e.imageSmall || e.image)) + '" alt="' + esc(e.title) + '" loading="' + (big ? "eager" : "lazy") + '" decoding="async" width="' + (e.flyer ? 1080 : 800) + '" height="' + (e.flyer ? 1182 : 600) + '">';
+    if (e.image) return '<img' + (e.flyer && !big ? ' class="ev-pimg"' : "") + ' src="' + esc(big || e.flyer ? e.image : (e.imageSmall || e.image)) + '" alt="' + esc(e.title) + '" loading="' + (big ? "eager" : "lazy") + '" decoding="async" width="' + (e.flyer ? 1080 : 800) + '" height="' + (e.flyer ? (e.imageH || 1182) : 600) + '">';
     return '<div class="ev-ph"><span class="label">' + esc(e.placeholder ? "[" + t("Event photo") + "]" : t("Photo coming soon")) + "</span></div>";
   }
 

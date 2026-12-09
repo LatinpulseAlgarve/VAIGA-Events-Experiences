@@ -52,7 +52,10 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
    "2027-03-13": { venue: "Venue name", city: "City", start: "21:00" } */
 (function () {
   var skip = [];
-  var dates = {};
+  var dates = {
+    /* own finished poster (date and "location to be determined" already printed on it): shown as is, no date overlay */
+    "2027-01-09": { image: "assets/img/events/festa-retro-2027-01-09-1080.jpg", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg", ownPoster: true, imageH: 1440 }
+  };
   var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = new Date(2027, 0, 1);
   var two = function (n) { return ("0" + n).slice(-2); };
   for (var i = 0, n = 0; n < 12 && i < 60; i++) {
