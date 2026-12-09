@@ -1440,3 +1440,6 @@ html:not([lang]) .lv-en,html[lang=en] .lv-en,html[lang=pt] .lv-pt,html[lang=es] 
 /* Next up en Featured event: twee posters naast elkaar (2026-12-09) */
 .next .agenda .nextrow{display:block}
 .next .agenda>article:nth-child(2):not(#x){grid-column:auto;justify-self:stretch;width:auto}
+
+/* v-equal posters (2026-12-09): Next up and Featured poster identical size on laptop; flyers never cropped */
+@media(min-width:760px){.next .agenda .poster.poster:not(#x):not(#y){aspect-ratio:10/11;overflow:hidden;background:#FCF0E0;display:flex;align-items:center;justify-content:center}.next .agenda .poster.poster:not(#x):not(#y) a{width:100%;height:100%;display:flex;align-items:center;justify-content:center}.next .agenda .poster.poster:not(#x):not(#y) img{width:100%;height:100%;object-fit:contain}}
