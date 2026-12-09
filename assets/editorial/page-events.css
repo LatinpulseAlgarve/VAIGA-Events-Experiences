@@ -436,3 +436,11 @@ body.evp-nobar .evp-strip2 img,body.evp-nobar .evp-close img,body.evp-nobar .evp
   .evp-st-body .evp-nw{display:inline;white-space:normal;margin-inline:0}
   .evp-st-body p{font-size:1rem;line-height:1.45}
 }
+
+/* Latinova: bovenbalk met melding links en taal- en menuknop rechts (2026-12-09) */
+body.evp-nobar .mast{position:relative;top:auto;right:auto;left:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,3vw,40px);background:#F3EBDD;border-bottom:1px solid rgba(23,63,80,.18);pointer-events:auto}
+body.evp-nobar .mast .evp-bar-note{margin:0;font-size:1rem;line-height:1.35;color:#173F50;font-weight:600}
+body.evp-nobar .mast .lang-btn,body.evp-nobar .mast .menu-btn{box-shadow:none;border:1px solid rgba(23,63,80,.35)}
+@media (max-width:700px){body.evp-nobar .mast .evp-bar-note{font-size:.9rem}}
+.evp-bar-note{display:none}
+body.evp-nobar .mast .evp-bar-note{display:block}
