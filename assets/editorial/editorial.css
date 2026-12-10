@@ -786,3 +786,4 @@ section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;a
 .portrait.plaat img{aspect-ratio:1/1;border:0}.portrait.plaat{rotate:0}
 .partner-mario{background:#EBDCC3}.partner-mario .po-logo{max-width:360px}
 .pa-intro{max-width:44em;margin-top:28px;font-size:1.15rem;line-height:1.6}.pa-intro p{margin:0 0 .7em}.pa-intro .pi-lead{font-family:var(--d);font-weight:700;font-size:1.5rem;color:var(--navy)}.po-tag{font-weight:700;font-size:1.15rem;margin:0 0 .6em}
+.po-btn{display:block;max-width:420px;margin:14px 0 0 -14px}.po-btn img{width:100%;height:auto;display:block;transition:transform .2s}.po-btn:hover img{transform:translateY(-2px)}
