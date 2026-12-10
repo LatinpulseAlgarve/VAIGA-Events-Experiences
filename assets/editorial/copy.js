@@ -299,7 +299,7 @@ Object.assign(T, {
   rbS: ["Sevilla", "Sevilha", "Sevilla", "Sevilla"],
   v6Route: ["Route to the venue","Rota até ao local","Ruta hasta el lugar","Route naar de locatie"],
   skip: ["Skip to content", "Saltar para o conteúdo", "Saltar al contenido", "Naar de inhoud"], proto: ["Design preview 14 — not the live website","Pré-visualização 14 — não é o site publicado","Vista previa 14: no es la web publicada","Ontwerpvoorbeeld 14 — niet de echte website"],
-  resi: ["VAIGA Resident", "Residente VAIGA", "Residente VAIGA", "VAIGA-resident"], visit: ["Visit VDJ Mario", "Visita VDJ Mario", "Visita VDJ Mario", "Bezoek VDJ Mario"],
+  resi: ["VAIGA Resident", "Residente VAIGA", "Residente VAIGA", "VAIGA-resident"], visit: ["Visit Vinyl DJ Mario", "Visita Vinyl DJ Mario", "Visita Vinyl DJ Mario", "Bezoek Vinyl DJ Mario"],
   disc: ["VAIGA · RESIDENT · SIDE A", "VAIGA · RESIDENTE · LADO A", "VAIGA · RESIDENTE · CARA A", "VAIGA · RESIDENT · KANT A"],
   bH1: ["Have an idea?", "Tens uma ideia?", "¿Tienes una idea?", "Heb je een idee?"], bH2: ["Let's make it real.", "Vamos torná-la real.", "Hagámosla realidad.", "Laten we het echt maken."],
   stT: ["Your stand at our event", "O teu stand no nosso evento", "Tu puesto en nuestro evento", "Jouw stand op ons event"],
@@ -357,7 +357,7 @@ Object.assign(T, {
   djP2: ["One DJ, many worlds, all on vinyl. Soul, rhythm and forgotten gems from every corner of the world, picked by hand and played for the dancefloor.", "Um DJ, muitos mundos, tudo em vinil. Soul, ritmo e pérolas esquecidas de todos os cantos do mundo, escolhidas a dedo e tocadas para a pista de dança.", "Un DJ, muchos mundos, todo en vinilo. Soul, ritmo y joyas olvidadas de todos los rincones del mundo, elegidas a mano y pinchadas para la pista de baile.", "Eén dj, vele werelden, alles op vinyl. Soul, ritme en vergeten pareltjes uit alle uithoeken van de wereld, met de hand uitgezocht en gedraaid voor de dansvloer."],
   djMore: ["Meet Vinyl DJ Mario","Conhece o Vinyl DJ Mario","Conoce a Vinyl DJ Mario","Maak kennis met Vinyl DJ Mario"],
   djSite: ["Visit vdjmario.com", "Visita vdjmario.com", "Visita vdjmario.com", "Bezoek vdjmario.com"],
-  djDates: ["Ride along with VDJ Mario","Viaja com o VDJ Mario","Acompaña a VDJ Mario","Rijd mee met VDJ Mario"],
+  djDates: ["Ride along with Vinyl DJ Mario","Viaja com o Vinyl DJ Mario","Acompaña a Vinyl DJ Mario","Rijd mee met Vinyl DJ Mario"],
   confirm: ["Preview only — original photograph to be confirmed", "Só pré-visualização — fotografia original por confirmar", "Solo vista previa: falta confirmar la fotografía original", "Alleen voorbeeld — originele foto nog te bevestigen"],
   xH: ["Music is", "A música é", "La música es", "Muziek is"], xH2: ["one of our ways in.", "uma das nossas portas de entrada.", "una de nuestras puertas de entrada.", "een van onze ingangen."],
   xBack: ["Now collide it with something else", "Agora mistura-a com outra coisa", "Ahora hazla chocar con otra cosa", "Laat het nu botsen met iets anders"]

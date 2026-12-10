@@ -780,3 +780,4 @@ section.journal:not(#x) .entry .spread.withposter .cta{display:contents}
 section.journal:not(#x) .entry .spread.withposter .latposter{grid-column:1;grid-row:1/span 2;width:100%}
 section.journal:not(#x) .entry .spread.withposter dl{grid-column:2;grid-row:1}
 section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;align-self:start;justify-self:start}}
+.sleeve .disc .hole{fill:#061C31}
