@@ -1452,3 +1452,9 @@ html:not([lang]) .lv-en,html[lang=en] .lv-en,html[lang=pt] .lv-pt,html[lang=es] 
 
 /* v210 (2026-12-09, owner request): the Latinova poster has the same 3:4 format as the Festa Retro poster and fills the frame */
 .next .agenda .poster.tall:not(#x):not(#y):not(#z) img{object-fit:cover}
+
+/* v211: wettelijke links in de footer */
+footer.label>span:nth-child(3){font-weight:700}
+footer.label .flinks{display:flex;flex-wrap:wrap;gap:6px 28px;width:100%;margin-top:8px;padding-top:16px;border-top:1px solid rgba(245,235,221,.3)}
+footer.label .flinks a{font:500 1rem/1.5 var(--b);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:599px){footer.label .flinks{flex-direction:column;align-items:center;gap:4px}}
