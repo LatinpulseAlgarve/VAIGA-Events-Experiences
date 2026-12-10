@@ -792,3 +792,5 @@ section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;a
 @media(min-width:900px){.pa-wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px}}
 .pa-sub{margin-bottom:1.1em!important}.pa-invite .pa-h{margin-bottom:.5em}.pa-invite p{margin-top:0}
 .pa-subline{font-size:1.15rem;line-height:1.55;margin:.7em 0 0;max-width:36em}.pa-invite .pa-em{margin-top:1em}
+.pa-invite{padding-bottom:0}.pa-people{padding-top:clamp(28px,4vw,48px)}.pa-invite .pa-em{margin-bottom:0}
+.pa-invite.pad{padding-bottom:0!important}.pa-people.pad{padding-top:clamp(18px,2.5vw,30px)!important}

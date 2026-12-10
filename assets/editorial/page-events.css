@@ -444,3 +444,5 @@ body.evp-nobar .mast .lang-btn,body.evp-nobar .mast .menu-btn{box-shadow:none;bo
 @media (max-width:700px){body.evp-nobar .mast .evp-bar-note{font-size:.9rem}}
 .evp-bar-note{display:none}
 body.evp-nobar .mast .evp-bar-note{display:block}
+
+body.evp-nobar .mast{position:sticky;top:0;z-index:30}
