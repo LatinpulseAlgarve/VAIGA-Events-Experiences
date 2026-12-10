@@ -785,3 +785,4 @@ section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;a
 .partner-oriba{background:var(--sand,#F3ECDD)}.po-grid{display:grid;gap:32px;align-items:center;max-width:1120px;margin:0 auto}.po-logo{display:block;max-width:360px}.po-logo img{width:100%;height:auto;display:block}.po-name{font-family:var(--d);font-size:clamp(1.8rem,3.4vw,3rem);margin:.2em 0 .5em}.po-link{display:inline-block;margin-top:14px;border-bottom:2px solid currentColor;font-weight:700}@media(min-width:900px){.po-grid{grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:64px}}
 .portrait.plaat img{aspect-ratio:1/1;border:0}.portrait.plaat{rotate:0}
 .partner-mario{background:#EBDCC3}.partner-mario .po-logo{max-width:360px}
+.pa-intro{max-width:44em;margin-top:28px;font-size:1.15rem;line-height:1.6}.pa-intro p{margin:0 0 .7em}.pa-intro .pi-lead{font-family:var(--d);font-weight:700;font-size:1.5rem;color:var(--navy)}.po-tag{font-weight:700;font-size:1.15rem;margin:0 0 .6em}
