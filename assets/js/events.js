@@ -14,7 +14,7 @@
     return all().filter(function (e) { var d = parseDate(e.date); return e.placeholder || (d && d >= today); })
       .sort(function (a, b) { return (a.date || "9999") .localeCompare(b.date || "9999") || (a.start || "").localeCompare(b.start || ""); });
   }
-  function link(e) { return "event.html?e=" + encodeURIComponent(e.id) + (V.preview ? "&preview=1" : ""); }
+  function link(e) { if (e.url) return e.url + (V.preview ? "?preview=1" : ""); return "event.html?e=" + encodeURIComponent(e.id) + (V.preview ? "&preview=1" : ""); }
   function media(e, cat) {
     if (e.image) return '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async" width="' + (e.flyer ? '640" height="640' : '800" height="600') + '">';
     return '<div class="ph" style="--ph-bg:' + (cat ? cat.bg : "var(--celebrate)") + '"><span>' + (e.placeholder ? "[Event photo]" : "Photo coming soon") + "</span></div>";
