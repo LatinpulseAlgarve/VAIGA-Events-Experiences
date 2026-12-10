@@ -51,7 +51,7 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
    Cancelled date: add it to "skip". Known location or other change for one date: add it to "dates", e.g.
    "2027-03-13": { venue: "Venue name", city: "City", start: "21:00" } */
 (function () {
-  var skip = [];
+  var skip = ["2027-02-13"]; /* 2027-02-13 removed on request 2026-12-10 */
   var dates = {
     /* own finished poster (date and "location to be announced" already printed on it): shown as is, no date overlay */
     "2027-01-09": { title: "POP UP Festa Retro \u2013 80's, 90's & 00's", image: "assets/img/events/festa-retro-2027-01-09-1080.jpg", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg", ownPoster: true, imageH: 1440, url: "festa-retro-2027-01-09.html" }
