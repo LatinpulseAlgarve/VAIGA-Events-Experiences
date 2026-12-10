@@ -17,6 +17,7 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "A cumbia and salsa session with Hermanos Caribe at Laundry Lounge in Sagres.": ["Uma sessão de cumbia e salsa com os Hermanos Caribe no Laundry Lounge, em Sagres.", "Una sesión de cumbia y salsa con Hermanos Caribe en el Laundry Lounge, en Sagres.", "Een cumbia- en salsasessie met Hermanos Caribe in Laundry Lounge in Sagres."],
     "Come as you are": ["Venha como é", "Ven como eres", "Kom zoals je bent"],
     "Join LATINOVA!": ["Junte-se ao LATINOVA!", "¡Únete a LATINOVA!", "Doe mee met LATINOVA!"],
     "Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.": ["Seja artista, músico, DJ, empreendedor, amante de comida ou simplesmente tenha uma ideia para partilhar.", "Seas artista, músico, DJ, emprendedor, amante de la comida o simplemente tengas una idea que compartir.", "Of je nu kunstenaar, muzikant, DJ, ondernemer of foodliefhebber bent, of gewoon een idee wilt delen."],

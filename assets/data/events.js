@@ -44,7 +44,11 @@ And the best part? You don’t need to know how to dance. Bring your curiosity, 
 
 Feel the rhythm? Have something to share? Want to be part of LATINOVA?
 We’d love to hear from you. Scroll down to find out how you can take part.`,
-    join: true }
+    join: true },
+  { id: "hermanos-caribe-2026-12-10", title: "Hermanos Caribe \u2013 Cumbia and Salsa Session", category: "latin", date: "2026-12-10", start: "20:30",
+    venue: "Laundry Lounge", city: "Sagres", country: "Portugal",
+    image: "assets/img/events/hermanos-caribe-2026-12-10-1080.jpg", imageSmall: "assets/img/events/hermanos-caribe-2026-12-10-320.jpg", imageH: 1920, flyer: true,
+    description: "A cumbia and salsa session with Hermanos Caribe at Laundry Lounge in Sagres." }
 ];
 
 /* Festa Retro: every second Saturday of the month, from January 2027; the next 12 dates appear by themselves.
