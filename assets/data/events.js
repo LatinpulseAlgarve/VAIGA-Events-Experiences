@@ -53,8 +53,10 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
 (function () {
   var skip = [];
   var dates = {
-    /* 9 Jan 2027: location confirmed (Toucan's Bar, Monte Gordo), start 20:00; the poster now uses the standard Pop Up poster with date and venue printed in */
-    "2027-01-09": { venue: "Toucan's Bar", address: "Av. Infante Dom Henrique 4 64 RC, 8900-413", city: "Monte Gordo", country: "Portugal", start: "20:00" }
+    /* own finished poster (date and "location to be announced" already printed on it): shown as is, no date overlay */
+    "2027-01-09": { title: "POP UP Festa Retro \u2013 80's, 90's & 00's", image: "assets/img/events/festa-retro-2027-01-09-1080.jpg", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg", ownPoster: true, imageH: 1440, url: "festa-retro-2027-01-09.html" },
+    /* 13 Feb 2027: location confirmed (Toucan's Bar, Monte Gordo), start 20:00; standard Pop Up poster with date and venue printed in */
+    "2027-02-13": { venue: "Toucan's Bar", address: "Av. Infante Dom Henrique 4 64 RC, 8900-413", city: "Monte Gordo", country: "Portugal", start: "20:00" }
   };
   var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = new Date(2027, 0, 1);
   var two = function (n) { return ("0" + n).slice(-2); };
