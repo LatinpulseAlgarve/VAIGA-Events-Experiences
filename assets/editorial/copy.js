@@ -293,6 +293,7 @@ Object.assign(T, {
   h1a: ["We look", "Olhamos", "Miramos", "Wij kijken"], h1b: ["beyond the", "para além do", "más allá de lo", "verder dan het"], h1c: ["Obvious", "Óbvio", "Obvio", "Gewone"],
   cr1: ["Don't follow the crowd.", "Não sigas a multidão.", "No sigas a la multitud.", "Volg niet de massa."], cr2: ["Have an idea? Let's make it happen.", "Tens uma ideia? Vamos fazê-la acontecer.", "¿Tienes una idea? Hagámoslo realidad.", "Heb je een idee? Laten we het waarmaken."],
   sg1: ["Dare to be different.", "Atreve-te a ser diferente.", "Atrévete a ser diferente.", "Durf anders te zijn."], sg2: ["Let's go. Let's celebrate.", "Vamos. Vamos celebrar.", "Vamos. A celebrar.", "Kom op. Tijd om te vieren."],
+  complaints: ["Complaints book", "Livro de Reclamações", "Libro de reclamaciones", "Klachtenboek"],
   foot: ["Events & Experiences", "Eventos e experiências", "Eventos y experiencias", "Events en ervaringen"],
   rb1: ["a city to read", "uma cidade para ler", "una ciudad para leer", "een stad om te lezen"], rb2: ["a rhythm across the border", "um ritmo do outro lado da fronteira", "un ritmo al otro lado de la frontera", "een ritme over de grens"], rb3: ["and wherever the story leads", "e onde a história nos levar", "y donde nos lleve la historia", "en waar het verhaal ons brengt"],
   rbS: ["Sevilla", "Sevilha", "Sevilla", "Sevilla"],
