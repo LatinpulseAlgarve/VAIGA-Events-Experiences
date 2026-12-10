@@ -353,7 +353,6 @@ window.VAIGA_TRANSLATIONS = {
 
   /* ---------- privacy ---------- */
   "Privacy policy": ["Política de privacidade", "Política de privacidad", "Privacybeleid"],
-  "Draft – to be reviewed before publication.": ["Rascunho – a rever antes da publicação.", "Borrador – por revisar antes de publicar.", "Concept – nog na te kijken vóór publicatie."],
   "Draft. Placeholders in [brackets] must be completed and the text should be reviewed by a lawyer before the website goes live.": ["Rascunho. Os espaços entre [parênteses] devem ser preenchidos e o texto deve ser revisto por um advogado antes de o site ficar online.", "Borrador. Los marcadores entre [corchetes] deben completarse y un abogado debe revisar el texto antes de que la web se publique.", "Concept. Placeholders tussen [haken] moeten worden ingevuld en de tekst moet door een jurist worden nagekeken voordat de website live gaat."],
   "1. Who is responsible": ["1. Quem é o responsável", "1. Quién es el responsable", "1. Wie is verantwoordelijk"],
   "The controller for this website is": ["O responsável pelo tratamento de dados deste site é", "El responsable del tratamiento de esta web es", "De verwerkingsverantwoordelijke voor deze website is"],
