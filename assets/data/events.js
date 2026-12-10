@@ -51,7 +51,7 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
    Cancelled date: add it to "skip". Known location or other change for one date: add it to "dates", e.g.
    "2027-03-13": { venue: "Venue name", city: "City", start: "21:00" } */
 (function () {
-  var skip = ["2027-02-13"]; /* 2027-02-13 removed on request 2026-12-10 */
+  var skip = [];
   var dates = {
     /* own finished poster (date and "location to be announced" already printed on it): shown as is, no date overlay */
     "2027-01-09": { title: "POP UP Festa Retro \u2013 80's, 90's & 00's", image: "assets/img/events/festa-retro-2027-01-09-1080.jpg", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg", ownPoster: true, imageH: 1440, url: "festa-retro-2027-01-09.html" }
@@ -67,6 +67,7 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
     var ev = { id: "festa-retro-" + key, title: "POP UP Festa Retro \u2013 80's, 90's & 00's", category: "retro", date: key,
       image: "assets/img/events/festa-retro-v5-1080.jpg", imageSmall: "assets/img/events/festa-retro-v5-320.jpg", imageH: 1440, flyer: true,
       description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 80s, 90s & 00s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's celebrate!" };
+    ev.url = "festa-retro-" + key + ".html"; /* own short address vaiga.eu/festa-retro-YYYY-MM-DD (needs a page file of that name) */
     for (var k in dates[key] || {}) ev[k] = dates[key][k];
     window.VAIGA_EVENTS.push(ev);
     n++;
