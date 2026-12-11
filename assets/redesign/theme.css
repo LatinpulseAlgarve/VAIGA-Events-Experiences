@@ -1464,3 +1464,13 @@ html,body{overflow-x:clip!important}
 html{scroll-padding-top:96px}
 body .mast{position:sticky;top:0;z-index:30}
 body .mast{background:#F3EBDD}
+
+/* v212 (2026-12-11, owner request): the two homepage posters (Next up / Featured event) sit at exactly the same height: the date line above the Featured poster no longer pushes it down. Label, date, poster and button share the same rows in both columns */
+@media(min-width:760px){
+  .next .agenda:not(#x){row-gap:0!important}
+  .next .agenda>article:not(#x){display:grid;grid-row:1/span 4;grid-template-rows:subgrid;align-items:start}
+  .next .agenda>article>.ag-label{grid-row:1}
+  .next .agenda>article>.ag-date{grid-row:2}
+  .next .agenda>article>.nextrow,.next .agenda>article>.poster{grid-row:3}
+  .next .agenda>article>a.explore{grid-row:4}
+}
