@@ -17,6 +17,8 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "A Sunday afternoon of live music and feijoada at Pizza Sabor Brasil, with Dinei Silva, Jhonath Silva, Jane Silva and Chelsea & Daisy.": ["Uma tarde de domingo com m\u00fasica ao vivo e feijoada no Pizza Sabor Brasil, com Dinei Silva, Jhonath Silva, Jane Silva e Chelsea & Daisy.", "Una tarde de domingo con m\u00fasica en vivo y feijoada en Pizza Sabor Brasil, con Dinei Silva, Jhonath Silva, Jane Silva y Chelsea & Daisy.", "Een zondagmiddag met live muziek en feijoada bij Pizza Sabor Brasil, met Dinei Silva, Jhonath Silva, Jane Silva en Chelsea & Daisy."],
+    "Traditional feijoada, feijoada varieties and much more. Reservations are made through the contact number on the poster.": ["Feijoada tradicional, variedades de feijoada e muito mais. As reservas fazem-se atrav\u00e9s do contacto indicado no cartaz.", "Feijoada tradicional, variedades de feijoada y mucho m\u00e1s. Las reservas se hacen a trav\u00e9s del contacto indicado en el cartel.", "Traditionele feijoada, variaties op feijoada en nog veel meer. Reserveren kan via het contactnummer op de poster."],
     "Come as you are": ["Venha como é", "Ven como eres", "Kom zoals je bent"],
     "Join LATINOVA!": ["Junte-se ao LATINOVA!", "¡Únete a LATINOVA!", "Doe mee met LATINOVA!"],
     "Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.": ["Seja artista, músico, DJ, empreendedor, amante de comida ou simplesmente tenha uma ideia para partilhar.", "Seas artista, músico, DJ, emprendedor, amante de la comida o simplemente tengas una idea que compartir.", "Of je nu kunstenaar, muzikant, DJ, ondernemer of foodliefhebber bent, of gewoon een idee wilt delen."],

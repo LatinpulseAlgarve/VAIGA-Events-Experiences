@@ -27,6 +27,11 @@
    The same events are in the calendar of VDJ Mario (separate site): change a date or location in both places.
    =================================================================== */
 window.VAIGA_EVENTS = [
+  { id: "musica-feijoada-2026-12-13", title: "M\u00fasica e Feijoada", category: "live", date: "2026-12-13", start: "13:00", end: "19:00",
+    venue: "Pizza Sabor Brasil", country: "Portugal",
+    image: "assets/img/events/musica-feijoada-2026-12-13-1080.jpg", imageSmall: "assets/img/events/musica-feijoada-2026-12-13-320.jpg", imageH: 1440, flyer: true,
+    lineup: ["Dinei Silva", "Jhonath Silva", "Jane Silva", "Chelsea & Daisy"],
+    description: "A Sunday afternoon of live music and feijoada at Pizza Sabor Brasil, with Dinei Silva, Jhonath Silva, Jane Silva and Chelsea & Daisy.\n\nTraditional feijoada, feijoada varieties and much more. Reservations are made through the contact number on the poster." },
   { id: "latinova-2027-04-25", url: "latinova.html", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin",
     hideRoute: true,
     banner: "assets/img/events/latinova-header-nd-2172.jpg?v=20261209d", bannerSmall: "assets/img/events/latinova-header-nd-1086.jpg?v=20261209d", bannerTiny: "assets/img/events/latinova-header-nd-600.jpg?v=20261209d", bannerPhone: "assets/img/events/latinova-poster-nd-1080.jpg?v=20261209a", whatImg: "assets/img/events/latinova-what-1162.webp?v=20261208e",
