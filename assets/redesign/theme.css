@@ -1474,3 +1474,6 @@ body .mast{background:#F3EBDD}
   .next .agenda>article>.nextrow,.next .agenda>article>.poster{grid-row:3}
   .next .agenda>article>a.explore{grid-row:4}
 }
+
+/* v215 (2026-12-11, owner request): the Latinova poster on the homepage is a full 3:4 poster (latinova-poster-v6, same format as the Festa Retro poster), so it is shown complete and exactly the same size: nothing is cropped */
+.next .agenda .poster.tall:not(#x):not(#y):not(#z) img{object-fit:contain}
