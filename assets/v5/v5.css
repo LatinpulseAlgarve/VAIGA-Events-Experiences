@@ -151,3 +151,27 @@ html,body{overflow-x:clip}
 .ev .ph{aspect-ratio:auto;background:var(--cream)}.ev .ph img{height:auto;object-fit:contain}
 .ev .dt{left:-10px;top:-14px;background:var(--orange);color:var(--ink);padding:8px 12px;z-index:2}.ev .dt b{color:var(--ink);font-size:1.7rem}
 .ev .ph{overflow:visible}.ev .ph img{border-radius:var(--r)}
+
+/* v5.1: calmer, no ornaments */
+.stick{display:none}
+.ev .ph,.ev:nth-child(2) .ph,.ev:nth-child(3) .ph{box-shadow:none}
+.strip img{filter:none;mix-blend-mode:normal}
+.strip .p{background:var(--sand)}
+.strip .p4{background:var(--sand);color:var(--cobalt-deep);border:2px dashed var(--cobalt-deep);font-weight:700}
+.about h2 mark{background:none}
+.about figure::before{display:none}
+.row .t i{display:none}
+.words{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 26px;margin:26px 0 8px;padding:22px 0;border-block:2px solid var(--ink)}
+.words div{max-width:15ch}.words b{display:block;font:800 clamp(2.2rem,5vw,3.6rem)/1 var(--head);color:var(--cobalt-deep)}
+.words span{display:block;margin-top:6px;font-size:1rem}.words i{font:800 2.4rem var(--head);color:var(--orange-ink);font-style:normal;align-self:center}
+.words p{flex-basis:100%;margin:6px 0 0;font:800 1.2rem var(--head);color:var(--orange-ink)}
+.themebtn{position:fixed;left:14px;bottom:14px;z-index:40;font:700 .8rem var(--head);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 16px;cursor:pointer;opacity:.9}
+/* Portuguese palette: flag green, flag red, gold */
+:root{--on-orange:var(--ink)}
+.btn.or,.ticker,.work,.work h2,.work .label,.work .head p,.ev .dt,.ev .dt b{color:var(--on-orange)}
+[data-theme=pt]{--cobalt:#0B6B3A;--cobalt-deep:#064A27;--orange:#D8232A;--orange-ink:#A3191F;--lime:#FFCC29;--on-orange:#FFF8EA;--cream:#FBF4E4}
+[data-theme=pt] .work .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+[data-theme=pt] .work .btn.o{background:transparent;color:var(--cream)}
+[data-theme=pt] .work .who h3,[data-theme=pt] .work .who p{color:var(--ink)}
+[data-theme=pt] .ev .dt{background:var(--lime);color:var(--ink)}[data-theme=pt] .ev .dt b{color:var(--ink)}
+.work .who h3,.work .who p{color:var(--ink)}

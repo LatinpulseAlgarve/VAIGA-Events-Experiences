@@ -11,7 +11,7 @@
     cta1:["Descobrir eventos","Descubrir eventos","Ontdek events"],cta2:["Trabalhe com a VAIGA","Trabaja con VAIGA","Werk met VAIGA"],
     lets:["Vamos! Vamos celebrar.","¡Vamos! Vamos a celebrar.","Let’s go, laten we vieren."],
     evL:["Próximos eventos","Próximos eventos","Aankomende events"],evH:["Datas para reservar.","Fechas para reservar.","Data om vrij te houden."],evAll:["Todos os eventos","Todos los eventos","Alle events"],
-    crL:["O que criamos","Lo que creamos","Wat we maken"],crH:["Formatos diferentes. Um só espírito.","Formatos distintos. Un mismo espíritu.","Verschillende vormen. Eén geest."],
+    crL:["O que criamos","Lo que creamos","Wat we maken"],crH:["O que criamos.","Lo que creamos.","Wat we maken."],
     c1:["Música e espetáculos ao vivo","Música y actuaciones en directo","Muziek & live optredens"],c1t:["Concertos, sessões de vinil e noites de dança.","Conciertos, sesiones de vinilo y noches de baile.","Concerten, vinylsessies en dansavonden."],
     c2:["Cultura e artes","Cultura y artes","Cultuur & kunst"],c2t:["Momentos em que a arte e as pessoas se encontram.","Momentos donde el arte y las personas se encuentran.","Momenten waar kunst en mensen elkaar ontmoeten."],
     c3:["Experiências gastronómicas","Experiencias gastronómicas","Eten & culinaire ervaringen"],c3t:["Mesas compridas e sabores para partilhar.","Mesas largas y sabores para compartir.","Lange tafels en smaken om te delen."],
@@ -23,11 +23,11 @@
     photo:["Foto necessária: um local surpreendente","Foto necesaria: un lugar sorprendente","Foto nodig: een verrassende locatie"],
     wkL:["Trabalhe com a VAIGA","Trabaja con VAIGA","Werk met VAIGA"],wkH:["Tem um lugar, um talento ou uma ideia?","¿Tienes un lugar, un talento o una idea?","Heb je een plek, een talent of een idee?"],
     wkP:["A VAIGA está aberta a novas ideias e colaborações. Vamos ver o que podemos criar juntos.","VAIGA está abierta a nuevas ideas y colaboraciones. Veamos qué podemos crear juntos.","VAIGA staat open voor nieuwe ideeën en samenwerkingen. Laten we ontdekken wat we samen kunnen maken."],
-    w1:["Locais e restauração","Locales y hostelería","Locaties & horeca"],w1t:["Um lugar com carácter e uma história.","Un lugar con carácter y una historia.","Een plek met karakter en een verhaal."],
-    w2:["Artistas e músicos","Artistas y músicos","Artiesten & muzikanten"],w2t:["Traga a sua música, o seu ofício, o seu espetáculo.","Trae tu música, tu oficio, tu espectáculo.","Breng je muziek, je vak, je show."],
-    w3:["Municípios e organizações culturais","Municipios y organizaciones culturales","Gemeenten & culturele organisaties"],w3t:["Eventos que pertencem à comunidade.","Eventos que pertenecen a la comunidad.","Events die bij de gemeenschap horen."],
-    w4:["Patrocinadores e parceiros comerciais","Patrocinadores y socios comerciales","Sponsors & commerciële partners"],w4t:["Faça parte de experiências que ficam na memória.","Forma parte de experiencias que se recuerdan.","Maak deel uit van ervaringen die blijven hangen."],
-    w5:["Outros organizadores","Otros organizadores","Andere organisatoren"],w5t:["Mais fortes juntos. Vamos co-criar.","Más fuertes juntos. Vamos a co-crear.","Samen sterker. Laten we samen creëren."],
+    w1:["Locais e restauração","Locales y hostelería","Locaties & horeca"],w1t:["Tem um espaço e quer receber um evento.","Tienes un lugar y quieres acoger un evento.","Je hebt een plek en wilt er een evenement organiseren."],
+    w2:["Artistas e músicos","Artistas y músicos","Artiesten & muzikanten"],w2t:["Toca, canta ou atua e quer um palco.","Tocas, cantas o actúas y quieres un escenario.","Je speelt, zingt of treedt op en zoekt een podium."],
+    w3:["Municípios e organizações culturais","Municipios y organizaciones culturales","Gemeenten & culturele organisaties"],w3t:["Quer levar um evento à sua comunidade.","Quieres llevar un evento a tu comunidad.","Je wilt een evenement naar je gemeenschap brengen."],
+    w4:["Patrocinadores e parceiros comerciais","Patrocinadores y socios comerciales","Sponsors & commerciële partners"],w4t:["Quer a sua marca ao lado de uma boa noite.","Quieres tu marca junto a una buena noche.","Je wilt je merk verbinden aan een goede avond."],
+    w5:["Outros organizadores","Otros organizadores","Andere organisatoren"],w5t:["Também organiza e quer unir forças.","También organizas y quieres unir fuerzas.","Je organiseert zelf ook en wilt de handen ineenslaan."],
     wkB1:["Trabalhe com a VAIGA","Trabaja con VAIGA","Werk met VAIGA"],wkB2:["Fale connosco","Ponte en contacto","Neem contact op"],
     abL:["Sobre a VAIGA","Sobre VAIGA","Over VAIGA"],abH:["Começou com o gosto por boas noites.","Empezó con el amor por las buenas noches.","Het begon met liefde voor goede avonden."],
     abP1:["Daquelas em que desconhecidos acabam sentados à mesma mesa. A VAIGA une pessoas através da música, da cultura e da comida, e procura lugares, pessoas e ideias que valha a pena descobrir.","De esas en las que desconocidos acaban en la misma mesa. VAIGA reúne a las personas con música, cultura y comida, y busca lugares, personas e ideas que merece la pena descubrir.","Van die avonden waarop onbekenden aan dezelfde tafel belanden. VAIGA brengt mensen samen met muziek, cultuur en eten, en zoekt plekken, mensen en ideeën die het ontdekken waard zijn."],
@@ -36,6 +36,7 @@
     fTag:["Eventos, Experiências e Descoberta.","Eventos, Experiencias y Descubrimiento.","Events, Experiences & Discovery."],fC:["Contacto","Contacto","Contact"],fForm:["Formulário de contacto","Formulario de contacto","Contactformulier"],
     fCo:["Colaborações","Colaboraciones","Samenwerkingen"],fPart:["Os nossos parceiros","Nuestros socios","Onze partners"],fPlan:["Organize a sua festa","Organiza tu fiesta","Plan je feest"],fL:["Legal","Legal","Juridisch"],
     fFine:["Olhamos para além do óbvio.","Miramos más allá de lo obvio.","Wij kijken voorbij het voor de hand liggende."],
+    abVai:["Em português: põe-te a caminho.","En portugués significa «ve».","Portugees voor ‘ga’."],abGa:["Em neerlandês quer dizer “vai”.","En neerlandés significa «ve».","Gewoon Nederlands: kom in beweging."],abGo:["Junta os dois e tens: bora lá!","Júntalos y tienes: ¡vamos!","Zet ze achter elkaar en je krijgt: kom, we gaan!"],
     tba:["Local a anunciar","Lugar por anunciar","Locatie volgt"]
   };
   var CODES = ["en","pt","es","nl"], LOC = ["en-GB","pt-PT","es-ES","nl-NL"], cur = 0;
@@ -77,5 +78,6 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .15 });
     [].forEach.call(document.querySelectorAll(".rev"), function (n) { io.observe(n); });
   } else [].forEach.call(document.querySelectorAll(".rev"), function (n) { n.classList.add("in"); });
+  document.getElementById("theme").addEventListener("click", function () { var r = document.documentElement; if (r.dataset.theme === "pt") delete r.dataset.theme; else r.dataset.theme = "pt"; });
   apply();
 })();
