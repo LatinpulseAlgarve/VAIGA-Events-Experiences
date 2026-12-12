@@ -79,6 +79,6 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: .15 });
     [].forEach.call(document.querySelectorAll(".rev"), function (n) { io.observe(n); });
   } else [].forEach.call(document.querySelectorAll(".rev"), function (n) { n.classList.add("in"); });
-  document.getElementById("theme").addEventListener("click", function () { var r = document.documentElement; if (r.dataset.theme === "pt") delete r.dataset.theme; else r.dataset.theme = "pt"; });
+  document.getElementById("theme").addEventListener("click", function () { var r = document.documentElement; if (r.dataset.theme === "cobalt") delete r.dataset.theme; else r.dataset.theme = "cobalt"; });
   apply();
 })();
