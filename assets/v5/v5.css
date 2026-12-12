@@ -175,3 +175,19 @@ html,body{overflow-x:clip}
 [data-theme=pt] .work .who h3,[data-theme=pt] .work .who p{color:var(--ink)}
 [data-theme=pt] .ev .dt{background:var(--lime);color:var(--ink)}[data-theme=pt] .ev .dt b{color:var(--ink)}
 .work .who h3,.work .who p{color:var(--ink)}
+
+/* the name: Vai + Ga = VAIGA */
+.name{background:var(--sand);padding:clamp(70px,9vw,120px) 0}
+.eq{display:grid;gap:26px;align-items:center;text-align:center}
+@media(min-width:900px){.eq{grid-template-columns:1fr auto 1fr auto 1.2fr;gap:30px}}
+.eq .w{display:flex;flex-direction:column;align-items:center;gap:8px}
+.eq .fl{width:clamp(150px,18vw,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;display:block}
+.eq .fl img{width:100%;height:100%;object-fit:cover}
+.eq b{font:800 clamp(3.4rem,9vw,7.4rem)/.9 var(--head);letter-spacing:-.03em;color:var(--cobalt-deep);text-transform:uppercase}
+.eq .w>span:not(.fl){font-size:1.05rem;max-width:20ch}
+.eq i{font:800 clamp(2.4rem,5vw,4rem) var(--head);font-style:normal;color:var(--orange-ink)}
+.eq .res{background:var(--cobalt);color:#fff;border-radius:var(--r);padding:34px 20px}
+.eq .res b{color:var(--lime);font-size:clamp(2.8rem,7vw,5.6rem)}.eq .res span{color:#fff;font-weight:700}
+.words{display:none}
+.eq>*{min-width:0}.eq .res b{font-size:clamp(2.6rem,5.2vw,4.6rem)}.eq b{font-size:clamp(3rem,7vw,6rem)}
+.eq .res b{font-size:clamp(2rem,3.7vw,3.4rem)}@media(min-width:900px){.eq{grid-template-columns:1fr auto 1fr auto 1.35fr}}@media(max-width:899px){.eq .res b{font-size:clamp(2.6rem,12vw,4.4rem)}}

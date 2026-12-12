@@ -37,6 +37,7 @@
     fCo:["Colaborações","Colaboraciones","Samenwerkingen"],fPart:["Os nossos parceiros","Nuestros socios","Onze partners"],fPlan:["Organize a sua festa","Organiza tu fiesta","Plan je feest"],fL:["Legal","Legal","Juridisch"],
     fFine:["Olhamos para além do óbvio.","Miramos más allá de lo obvio.","Wij kijken voorbij het voor de hand liggende."],
     abVai:["Em português: põe-te a caminho.","En portugués significa «ve».","Portugees voor ‘ga’."],abGa:["Em neerlandês quer dizer “vai”.","En neerlandés significa «ve».","Gewoon Nederlands: kom in beweging."],abGo:["Junta os dois e tens: bora lá!","Júntalos y tienes: ¡vamos!","Zet ze achter elkaar en je krijgt: kom, we gaan!"],
+    nmL:["O nome","El nombre","De naam"],
     tba:["Local a anunciar","Lugar por anunciar","Locatie volgt"]
   };
   var CODES = ["en","pt","es","nl"], LOC = ["en-GB","pt-PT","es-ES","nl-NL"], cur = 0;
