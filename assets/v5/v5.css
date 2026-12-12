@@ -191,3 +191,4 @@ html,body{overflow-x:clip}
 .words{display:none}
 .eq>*{min-width:0}.eq .res b{font-size:clamp(2.6rem,5.2vw,4.6rem)}.eq b{font-size:clamp(3rem,7vw,6rem)}
 .eq .res b{font-size:clamp(2rem,3.7vw,3.4rem)}@media(min-width:900px){.eq{grid-template-columns:1fr auto 1fr auto 1.35fr}}@media(max-width:899px){.eq .res b{font-size:clamp(2.6rem,12vw,4.4rem)}}
+footer .wrap>*{min-width:0}.giant{font-size:clamp(1.9rem,7.6vw,7rem);overflow-wrap:anywhere}
