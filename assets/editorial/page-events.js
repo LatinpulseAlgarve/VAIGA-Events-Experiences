@@ -20,6 +20,11 @@
     "A Sunday afternoon of live music and feijoada at Pizza Sabor Brasil, with Dinei Silva, Jhonath Silva, Jane Silva and Chelsea & Daisy.": ["Uma tarde de domingo com m\u00fasica ao vivo e feijoada no Pizza Sabor Brasil, com Dinei Silva, Jhonath Silva, Jane Silva e Chelsea & Daisy.", "Una tarde de domingo con m\u00fasica en vivo y feijoada en Pizza Sabor Brasil, con Dinei Silva, Jhonath Silva, Jane Silva y Chelsea & Daisy.", "Een zondagmiddag met live muziek en feijoada bij Pizza Sabor Brasil, met Dinei Silva, Jhonath Silva, Jane Silva en Chelsea & Daisy."],
     "Traditional feijoada, feijoada varieties and much more. Reservations are made through the contact number on the poster.": ["Feijoada tradicional, variedades de feijoada e muito mais. As reservas fazem-se atrav\u00e9s do contacto indicado no cartaz.", "Feijoada tradicional, variedades de feijoada y mucho m\u00e1s. Las reservas se hacen a trav\u00e9s del contacto indicado en el cartel.", "Traditionele feijoada, variaties op feijoada en nog veel meer. Reserveren kan via het contactnummer op de poster."],
     "Come as you are": ["Venha como é", "Ven como eres", "Kom zoals je bent"],
+    "Become a partner": ["Torne-se parceiro", "Hazte socio", "Word partner"],
+    "LATINOVA music": ["Música do LATINOVA", "Música de LATINOVA", "LATINOVA-muziek"],
+    "Play": ["Reproduzir", "Reproducir", "Afspelen"],
+    "Pause": ["Pausa", "Pausa", "Pauze"],
+    "Stop": ["Parar", "Detener", "Stop"],
     "Join LATINOVA!": ["Junte-se ao LATINOVA!", "¡Únete a LATINOVA!", "Doe mee met LATINOVA!"],
     "Whether you're an artist, musician, DJ, entrepreneur, food lover or simply have an idea to share.": ["Seja artista, músico, DJ, empreendedor, amante de comida ou simplesmente tenha uma ideia para partilhar.", "Seas artista, músico, DJ, emprendedor, amante de la comida o simplemente tengas una idea que compartir.", "Of je nu kunstenaar, muzikant, DJ, ondernemer of foodliefhebber bent, of gewoon een idee wilt delen."],
     "LATINOVA is a celebration of Latin culture. Enjoy great music, discover new flavours, feel the rhythm, meet interesting people and have a good time.": ["O LATINOVA é uma celebração da cultura latina. Desfrute de boa música, descubra novos sabores, sinta o ritmo, conheça pessoas interessantes e divirta-se.", "LATINOVA es una celebración de la cultura latina. Disfruta de buena música, descubre nuevos sabores, siente el ritmo, conoce a gente interesante y pásalo bien.", "LATINOVA is een viering van de Latijnse cultuur. Geniet van goede muziek, ontdek nieuwe smaken, voel het ritme, ontmoet interessante mensen en heb een fijne tijd."],
@@ -455,6 +460,16 @@
             var cf = document.createElement("figure"); cf.className = "evp-close";
             cf.innerHTML = '<img src="' + LI('assets/img/events/latinova-join-bar-2580.webp?v=20261208e') + '" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
             headSec.parentNode.insertBefore(cf, headSec);
+          }
+          var oldM = $(".evp-music"); if (oldM) { var oa = oldM.querySelector("audio"); if (oa) oa.pause(); oldM.remove(); }
+          {
+            var mu = document.createElement("div"); mu.className = "evp-music";
+            mu.innerHTML = '<a class="evp-btn" href="contact.html?topic=partnership' + (preview ? "&preview=1" : "") + '">' + esc(t("Become a partner")) + '</a>' +
+              '<div class="evp-mctl" role="group" aria-label="' + esc(t("LATINOVA music")) + '"><audio preload="none" src="' + LI("assets/editorial/video/latinova-spot.m4a?v=20261214a") + '"></audio>' +
+              [["play", "\u25B6", "Play"], ["pause", "\u275A\u275A", "Pause"], ["stop", "\u25A0", "Stop"]].map(function (k) { return '<button type="button" data-mc="' + k[0] + '"><i aria-hidden="true">' + k[1] + "</i><span>" + esc(t(k[2])) + "</span></button>"; }).join("") + "</div>";
+            var au = mu.querySelector("audio");
+            mu.querySelector(".evp-mctl").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; var a = b.getAttribute("data-mc"); if (a === "play") { au.play(); } else if (a === "pause") { au.pause(); } else { au.pause(); au.currentTime = 0; } };
+            var viewEl = $('.view[data-view="event"]') || headSec.parentNode; viewEl.appendChild(mu);
           }
         }
         if (ev.stripOnly) { headSec.classList.add("evp-sronly"); var bodySec = $(".ev-body"); if (bodySec) bodySec.hidden = true; }
