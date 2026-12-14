@@ -469,7 +469,7 @@
               [["play", "\u25B6", "Play"], ["pause", "\u275A\u275A", "Pause"], ["stop", "\u25A0", "Stop"]].map(function (k) { return '<button type="button" data-mc="' + k[0] + '"><i aria-hidden="true">' + k[1] + "</i><span>" + esc(t(k[2])) + "</span></button>"; }).join("") + "</div>";
             var au = mu.querySelector("audio");
             mu.querySelector(".evp-mctl").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; var a = b.getAttribute("data-mc"); if (a === "play") { au.play(); } else if (a === "pause") { au.pause(); } else { au.pause(); au.currentTime = 0; } };
-            var viewEl = $('.view[data-view="event"]') || headSec.parentNode; viewEl.appendChild(mu);
+            var mast = $(".mast"); if (mast) { mast.insertBefore(mu, mast.querySelector(".tools")); } else { var viewEl = $('.view[data-view="event"]') || headSec.parentNode; viewEl.appendChild(mu); }
           }
         }
         if (ev.stripOnly) { headSec.classList.add("evp-sronly"); var bodySec = $(".ev-body"); if (bodySec) bodySec.hidden = true; }
