@@ -446,3 +446,11 @@ body.evp-nobar .mast .lang-btn,body.evp-nobar .mast .menu-btn{box-shadow:none;bo
 body.evp-nobar .mast .evp-bar-note{display:block}
 
 body.evp-nobar .mast{position:sticky;top:0;z-index:30}
+
+/* Latinova: "Become a partner" + muziek (kleine play/pauze/stop) onderaan */
+.evp-music{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 26px;padding:34px 20px 44px;background:#F3EBDD}
+.evp-music .evp-btn{width:auto}
+.evp-mctl{display:flex;gap:5px}
+.evp-mctl button{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:4px 9px;border:1px solid #173F50;border-radius:4px;background:#F3EBDD;color:#173F50;font:700 .7rem/1 Manrope,system-ui,sans-serif;cursor:pointer}
+.evp-mctl button i{font-style:normal;font-size:.85em}
+.evp-mctl button:hover,.evp-mctl button:focus-visible{background:#173F50;color:#F3EBDD}
