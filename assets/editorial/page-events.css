@@ -447,8 +447,10 @@ body.evp-nobar .mast .evp-bar-note{display:block}
 
 body.evp-nobar .mast{position:sticky;top:0;z-index:30}
 
-/* Latinova: "Become a partner" + muziek (kleine play/pauze/stop) onderaan */
-.evp-music{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 26px;padding:34px 20px 44px;background:#F3EBDD}
+/* Latinova: "Become a partner" + muziek (kleine play/pauze/stop) in de bovenbalk (2026-12-14) */
+.evp-music{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 18px;padding:0;background:none}
+body.evp-nobar .mast .evp-music .evp-btn{min-height:40px;padding:8px 16px;font-size:.78rem}
+@media (max-width:700px){body.evp-nobar .mast{flex-wrap:wrap;row-gap:8px;padding-block:8px}body.evp-nobar .mast .tools{order:1;margin-left:auto}body.evp-nobar .mast .evp-music{order:2;width:100%;justify-content:center;gap:8px 12px}body.evp-nobar .mast .evp-music .evp-btn{min-height:36px;padding:6px 12px}}
 .evp-music .evp-btn{width:auto}
 .evp-mctl{display:flex;gap:5px}
 .evp-mctl button{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:4px 9px;border:1px solid #173F50;border-radius:4px;background:#F3EBDD;color:#173F50;font:700 .7rem/1 Manrope,system-ui,sans-serif;cursor:pointer}
