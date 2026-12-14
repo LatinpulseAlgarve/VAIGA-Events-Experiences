@@ -795,5 +795,6 @@ section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;a
 .pa-invite{padding-bottom:0}.pa-people{padding-top:clamp(28px,4vw,48px)}.pa-invite .pa-em{margin-bottom:0}
 .pa-invite.pad{padding-bottom:0!important}.pa-people.pad{padding-top:clamp(18px,2.5vw,30px)!important}
 
-.partner-aukai{background:#D5DFD0}.partner-aukai .po-logo{max-width:360px}.po-cta{display:inline-block;margin-top:18px;padding:14px 26px;background:#173F50;color:#F3EBDD;border-radius:4px;font-family:Manrope,sans-serif;font-weight:700;font-size:1.05rem;text-decoration:none;transition:transform .2s,background .2s}.po-cta:hover{background:#0F2E3C;transform:translateY(-2px)}
+.partner-aukai{background:#D3E4E8}.partner-aukai .po-logo{max-width:360px}.po-cta{display:inline-block;margin-top:18px;padding:14px 26px;background:#173F50;color:#F3EBDD;border-radius:4px;font-family:Manrope,sans-serif;font-weight:700;font-size:1.05rem;text-decoration:none;transition:transform .2s,background .2s}.po-cta:hover{background:#0F2E3C;transform:translateY(-2px)}
 .partner-caio .po-logo{max-width:520px}.partner-caio .po-logo img{border-radius:4px}@media(min-width:900px){.partner-caio .po-grid{grid-template-columns:minmax(0,520px) minmax(0,1fr)}}
+.partner-caio{background:#F0D9CB}
