@@ -17,6 +17,7 @@ const T = {
   jH2: ["Discovered, explored and imagined.", "Descoberto, explorado e imaginado.", "Descubierto, explorado e imaginado.", "Ontdekt, verkend en verbeeld."],
   fAll: ["Everything", "Tudo", "Todo", "Alles"], found: ["Discovered", "Descoberto", "Descubierto", "Ontdekt"], exploring: ["Exploring", "A explorar", "Explorando", "Verkennen"], imagined: ["Imagined", "Imaginado", "Imaginado", "Verbeeld"],
   legend: ["Discovered: something we have experienced or visited. Exploring: something we are looking into now. Imagined: an idea we would love to develop. Imagined entries are ideas, not planned events.", "Descoberto: algo que vivemos ou visitámos. A explorar: algo que estamos a estudar agora. Imaginado: uma ideia que gostaríamos de desenvolver. As entradas imaginadas são ideias, não eventos planeados.", "Descubierto: algo que hemos vivido o visitado. Explorando: algo que estamos estudiando ahora. Imaginado: una idea que nos encantaría desarrollar. Las entradas imaginadas son ideas, no eventos previstos.", "Ontdekt: iets wat we hebben meegemaakt of bezocht. Verkennen: iets wat we nu onderzoeken. Verbeeld: een idee dat we graag willen uitwerken. Verbeelde onderwerpen zijn ideeën, geen geplande evenementen."],
+  jLat: ["More about VAIGA Latinova", "Mais sobre a VAIGA Latinova", "Más sobre VAIGA Latinova", "Meer over VAIGA Latinova"],
   q1: ["Why it pulls us", "Porque nos atrai", "Por qué nos atrae", "Waarom het trekt"], q2: ["Its story", "A sua história", "Su historia", "Het verhaal"], q3: ["What could happen", "O que pode acontecer", "Qué podría pasar", "Wat er kan gebeuren"],
   unshot: ["Not yet photographed", "Ainda por fotografar", "Aún sin fotografiar", "Nog niet gefotografeerd"],
   tip: ["Know a place, a person or an idea we should look at? Tell us.", "Conheces um lugar, uma pessoa ou uma ideia que devíamos ver? Conta-nos.", "¿Conoces un lugar, una persona o una idea que deberíamos mirar? Cuéntanos.", "Ken je een plek, een persoon of een idee waar we naar moeten kijken? Laat het ons weten."],
@@ -63,6 +64,10 @@ const SAY = [
 
 /* Discovery journal. Only owner-confirmed facts; everything else is clearly an idea or an open question. */
 const JOURNAL = [
+  { s: "found", n: ["Muralhas de Faro"], a: [
+    ["A historic setting where different cultures and centuries meet, surrounded by the atmosphere of old Faro.", "Um cenário histórico onde culturas e séculos diferentes se encontram, rodeado pela atmosfera da velha Faro.", "Un escenario histórico donde se encuentran culturas y siglos distintos, rodeado del ambiente de la vieja Faro.", "Een historische plek waar verschillende culturen en eeuwen samenkomen, omringd door de sfeer van het oude Faro."],
+    ["Ancient city walls shaped by Roman, Moorish and Portuguese history, guarding the entrance to Faro's old town.", "Antigas muralhas moldadas pela história romana, mourisca e portuguesa, a guardar a entrada da cidade velha de Faro.", "Antiguas murallas marcadas por la historia romana, musulmana y portuguesa, que custodian la entrada al casco antiguo de Faro.", "Eeuwenoude stadsmuren, gevormd door Romeinse, Moorse en Portugese geschiedenis, die de ingang van de oude binnenstad van Faro bewaken."],
+    ["A cultural gathering where music, people and Mediterranean heritage come together in a unique historic setting.", "Um encontro cultural onde música, pessoas e património mediterrânico se juntam num cenário histórico único.", "Un encuentro cultural donde la música, las personas y el patrimonio mediterráneo se unen en un escenario histórico único.", "Een culturele bijeenkomst waar muziek, mensen en Mediterraan erfgoed samenkomen in een unieke historische omgeving."]]},
   { s: "exploring", n: ["Porto"], a: [
     ["A city we would like to get to know better.", "Uma cidade que gostaríamos de conhecer melhor.", "Una ciudad que nos gustaría conocer mejor.", "Een stad die we beter willen leren kennen."],
     ["We are looking for the right venue and the right people there.", "Procuramos o lugar certo e as pessoas certas.", "Buscamos el lugar adecuado y a las personas adecuadas.", "We zoeken de juiste locatie en de juiste mensen."],
@@ -83,9 +88,9 @@ const JOURNAL = [
     ["Two artists from different scenes on one stage, for example a DJ and a band.", "Dois artistas de cenas diferentes no mesmo palco, por exemplo um DJ e uma banda.", "Dos artistas de escenas distintas en un mismo escenario, por ejemplo un DJ y una banda.", "Twee artiesten uit verschillende werelden op één podium, bijvoorbeeld een dj en een band."],
     ["We are looking for artists who would like to try it.", "Procuramos artistas que queiram experimentar.", "Buscamos artistas que quieran probarlo.", "We zoeken artiesten die het willen proberen."],
     ["An event that neither of them could do alone.", "Um evento que nenhum faria sozinho.", "Un evento que ninguno podría hacer solo.", "Een evenement dat geen van beiden alleen kan maken."]]},
-  { s: "imagined", n: ["The old factory", "A velha fábrica", "La vieja fábrica", "De oude fabriek"], a: [
-    ["An old industrial building with a large open floor.", "Um velho edifício industrial com um grande espaço aberto.", "Un viejo edificio industrial con un gran espacio abierto.", "Een oud industrieel gebouw met een grote open vloer."],
-    ["We would like to hear from people who worked there.", "Gostaríamos de ouvir quem lá trabalhou.", "Nos gustaría hablar con quienes trabajaron allí.", "We horen graag van mensen die er gewerkt hebben."],
+  { s: "exploring", n: ["Fábrica do Inglês, Silves", "Fábrica do Inglês, Silves", "Fábrica do Inglês, Silves", "Fábrica do Inglês, Silves"], a: [
+    ["An old factory in Silves that we are getting to know.", "Uma antiga fábrica em Silves que estamos a conhecer.", "Una antigua fábrica en Silves que estamos conociendo.", "Een oude fabriek in Silves die we aan het leren kennen zijn."],
+    ["We have an appointment at the Fábrica do Inglês to see it.", "Temos uma reunião marcada na Fábrica do Inglês para a conhecer.", "Tenemos una cita en la Fábrica do Inglês para verla.", "We hebben een afspraak bij de Fábrica do Inglês om hem te bekijken."],
     ["An event that uses the building as it is.", "Um evento que usa o edifício tal como está.", "Un evento que usa el edificio tal como está.", "Een evenement dat het gebouw gebruikt zoals het is."]]},
     ];
 
