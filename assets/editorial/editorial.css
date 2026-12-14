@@ -806,3 +806,6 @@ section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;a
 .entry .vctl button{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:4px 9px;border:1px solid #173F50;border-radius:4px;background:#F3EBDD;color:#173F50;font-family:inherit;font-weight:700;font-size:.7rem;line-height:1;cursor:pointer}
 .entry .vctl button i{font-style:normal;font-size:.85em}
 .entry .vctl button:hover,.entry .vctl button:focus-visible{background:#173F50;color:#F3EBDD}
+
+/* Aukai-logo: afgesneden hoeken = achthoek (acht randen) */
+.partner-aukai .po-logo img{clip-path:polygon(14% 0,86% 0,100% 14%,100% 86%,86% 100%,14% 100%,0 86%,0 14%)}
