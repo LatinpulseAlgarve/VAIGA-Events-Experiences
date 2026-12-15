@@ -1485,3 +1485,7 @@ body .mast{background:#F3EBDD}
 .pa-jump a:hover,.pa-jump a:focus-visible{background:#124A78;color:#fff}
 .pband{scroll-margin-top:104px}
 @media (max-width:600px){.pa-jump ul{flex-direction:column;align-items:stretch}.pa-jump a{display:block}}
+
+/* v219 (2026-12-15): partnerships sub-pages (locations, DJs, other experiences) */
+.pa-jump a.on{background:#124A78;color:#fff}
+.pband-grid:has(>.pband:only-child){grid-template-columns:minmax(0,1fr)!important;max-width:760px}
