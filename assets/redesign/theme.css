@@ -1477,3 +1477,11 @@ body .mast{background:#F3EBDD}
 
 /* v215 (2026-12-11, owner request): the Latinova poster on the homepage is a full 3:4 poster (latinova-poster-v6, same format as the Festa Retro poster), so it is shown complete and exactly the same size: nothing is cropped */
 .next .agenda .poster.tall:not(#x):not(#y):not(#z) img{object-fit:contain}
+
+/* v218 (2026-12-15, owner request): quick-jump menu on the partnerships page, between the intro and the partner blocks */
+.pa-jump{padding-top:8px;padding-bottom:28px;text-align:center}
+.pa-jump ul{list-style:none;margin:12px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1120px}
+.pa-jump a{display:inline-block;min-height:48px;padding:12px 22px;border:2px solid #124A78;border-radius:999px;color:#124A78;font-weight:700;font-size:1.1rem;line-height:1.2;text-decoration:none;background:transparent}
+.pa-jump a:hover,.pa-jump a:focus-visible{background:#124A78;color:#fff}
+.pband{scroll-margin-top:104px}
+@media (max-width:600px){.pa-jump ul{flex-direction:column;align-items:stretch}.pa-jump a{display:block}}
