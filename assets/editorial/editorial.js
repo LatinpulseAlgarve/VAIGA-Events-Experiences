@@ -218,6 +218,12 @@
   }
   mb.onclick = function () { menuOpen(true); };
   $(".close").onclick = function () { menuOpen(false); };
+  $$(".menu .sub-btn").forEach(function (b) {
+    var sub = b.nextElementSibling;
+    function set(o) { sub.hidden = !o; b.setAttribute("aria-expanded", o); b.textContent = o ? "\u2212" : "+"; }
+    b.addEventListener("click", function () { set(sub.hidden); });
+    if (/^\/partnerships/.test(location.pathname)) set(true);
+  });
   $$(".menu li a").forEach(function (a) {
     a.addEventListener("click", function () { menuOpen(false); });
   });
