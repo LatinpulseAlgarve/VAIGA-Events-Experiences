@@ -809,3 +809,20 @@ section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;a
 
 /* Aukai-logo: afgesneden hoeken = achthoek (acht randen) */
 .partner-aukai .po-logo img{clip-path:polygon(14% 0,86% 0,100% 14%,100% 86%,86% 100%,14% 100%,0 86%,0 14%)}
+
+/* Partnerships: kaartenraster (v2026-12-15) */
+.pa-cards{background:#F3ECDD;padding-top:clamp(18px,3vw,36px)}
+.pc-grid{display:grid;gap:20px;max-width:1120px;margin:0 auto}
+@media(min-width:760px){.pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:18px;background:#EAD3C4}
+.pcard.partner-oriba{background:#EBE1CC}.pcard.partner-mario{background:#EBDCC3}.pcard.partner-aukai{background:#D3E4E8}.pcard.partner-caio{background:#EAD3C4}
+.pcard .po-logo{max-width:none;width:100%;height:190px;display:flex;align-items:center;justify-content:center}
+.pcard .po-logo img{width:auto;max-width:100%;height:100%;object-fit:contain;border-radius:8px}
+.pcard .po-name{font-size:clamp(1.4rem,2.2vw,1.8rem);margin:.15em 0 .4em}
+.pc-body{display:flex;flex-direction:column;flex:1}
+.pc-tease{margin:0 0 .6em;font-size:1.05rem;line-height:1.5}
+.pc-more{margin:0 0 .6em}.pc-more summary{cursor:pointer;font-weight:700;border-bottom:2px solid currentColor;display:inline-block;list-style:none}
+.pc-more summary::-webkit-details-marker{display:none}
+.pc-more p{margin:.7em 0 0;font-size:1rem;line-height:1.55}
+.pcard .po-btn{max-width:220px;margin:auto 0 0 -8px;padding-top:6px}
