@@ -826,3 +826,14 @@ section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;a
 .pc-more summary::-webkit-details-marker{display:none}
 .pc-more p{margin:.7em 0 0;font-size:1rem;line-height:1.55}
 .pcard .po-btn{max-width:220px;margin:auto 0 0 -8px;padding-top:6px}
+
+/* Partnerships: kleurvlakken per partner, geen kaarten (v2026-12-15b) */
+.pband{padding-block:clamp(28px,4vw,52px)!important}
+.pband.partner-oriba{background:#EBE1CC}.pband.partner-mario{background:#E6CFA6}.pband.partner-aukai{background:#CFE2E6}.pband.partner-caio{background:#EFC9B5}
+.pb-in{display:grid;gap:20px;align-items:center;max-width:1120px;margin:0 auto}
+@media(min-width:800px){.pb-in{grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:48px}}
+.pband .po-logo{max-width:240px;width:100%;height:auto;display:block;margin:0 auto}
+.pband .po-logo img{width:100%;height:auto;display:block;border-radius:0}
+.pband .po-name{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:.15em 0 .4em}
+.pband .pb-text p{font-size:1.05rem;line-height:1.55;margin:0 0 .6em}
+.pband .po-btn{max-width:240px;margin:10px 0 0 -10px}
