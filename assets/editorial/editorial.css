@@ -837,3 +837,12 @@ section.journal:not(#x) .entry .spread.withposter .go{grid-column:2;grid-row:2;a
 .pband .po-name{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:.15em 0 .4em}
 .pband .pb-text p{font-size:1.05rem;line-height:1.55;margin:0 0 .6em}
 .pband .po-btn{max-width:240px;margin:10px 0 0 -10px}
+
+/* Partnerships: één kleur, 2 kolommen op laptop (v2026-12-15c) */
+.pband-wrap{background:#EBE1CC;padding-block:clamp(28px,4vw,52px)!important}
+.pband-grid{display:grid;gap:40px;max-width:1120px;margin:0 auto}
+@media(min-width:900px){.pband-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px}}
+.pband-wrap .pband,.pband-wrap .pband.partner-oriba,.pband-wrap .pband.partner-mario,.pband-wrap .pband.partner-aukai,.pband-wrap .pband.partner-caio{background:none;padding:0!important}
+.pband-wrap .pb-in{grid-template-columns:1fr;gap:16px;align-items:start;max-width:none}
+.pband-wrap .po-logo{max-width:180px;margin:0}
+.pband-wrap .po-btn{margin-left:-10px}
