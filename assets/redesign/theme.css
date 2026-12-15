@@ -752,7 +752,7 @@ main .quiet p{white-space:pre-line!important;left:clamp(12px,2.5vw,36px)!importa
 .rf{display:block;position:relative;width:100%;aspect-ratio:1;container-type:inline-size;background:#FCF0E0;border:1.7cqw solid #0A2A47;box-sizing:border-box;overflow:hidden;font-family:Manrope,sans-serif;color:#0A2A47;line-height:1.1}
 .rf,.rf *{text-shadow:none!important}.rf-date,.rf-date *{color:#0A2A47!important}.rf-place,.rf-place b{color:#FCF0E0!important}.rf-place i{color:#cfe0e6!important}.rf-day{color:#FCF0E0!important}.rf-green{color:#0A2A47!important}.rf-tag{color:#B75C3B!important}
 .rf>*{position:absolute;display:block;box-sizing:border-box}
-.rf-logo{left:5.8cqw;top:4.8cqw;width:25cqw;height:6.6cqw;background:url(../img/logo-brand.svg) left center/contain no-repeat}
+.rf-logo{left:5.8cqw;top:4.8cqw;width:25cqw;height:6.6cqw;background:url(../img/logo-vaiga.webp) left center/contain no-repeat}
 .rf-date{left:72.6cqw;top:4.3cqw;width:20.8cqw;height:14.4cqw;background:#F4BE2C;border:.6cqw solid #0A2A47;text-align:center;padding-top:.6cqw}
 .rf-date b{display:block;font-size:8.6cqw;font-weight:800;line-height:1}
 .rf-date em{display:block;font-style:normal;font-size:1.75cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:.5cqw}
