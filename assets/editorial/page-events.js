@@ -458,7 +458,7 @@
           var oldClose = $(".evp-close"); if (oldClose) oldClose.remove();
           {
             var cf = document.createElement("figure"); cf.className = "evp-close";
-            cf.innerHTML = '<img src="' + LI('assets/img/events/latinova-join-bar-2580.webp?v=20261208e') + '" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
+            cf.innerHTML = '<img src="' + LI('assets/img/events/latinova-join-bar-2580.webp?v=20261215') + '" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
             headSec.parentNode.insertBefore(cf, headSec);
           }
           var oldM = $(".evp-music"); if (oldM) { var oa = oldM.querySelector("audio"); if (oa) oa.pause(); oldM.remove(); }

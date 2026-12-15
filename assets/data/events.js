@@ -29,10 +29,10 @@
 window.VAIGA_EVENTS = [
   { id: "latinova-2027-04-25", url: "latinova.html", title: "VAIGA Latinova – Ritmos do Mundo", category: "latin", date: "2027-04-25", start: "14:00", end: "22:00",
     venue: "Muralhas de Faro", city: "Faro", country: "Portugal", hideRoute: true,
-    banner: "assets/img/events/latinova-header-v3-1920.jpg?v=20261213b", bannerSmall: "assets/img/events/latinova-header-v3-960.jpg?v=20261213b", bannerTiny: "assets/img/events/latinova-header-v3-600.jpg?v=20261213b", bannerPhone: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261208e", whatImg: "assets/img/events/latinova-what-1162.webp?v=20261208e",
+    banner: "assets/img/events/latinova-header-v3-1920.jpg?v=20261215", bannerSmall: "assets/img/events/latinova-header-v3-960.jpg?v=20261215", bannerTiny: "assets/img/events/latinova-header-v3-600.jpg?v=20261215", bannerPhone: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261215", whatImg: "assets/img/events/latinova-what-1162.webp?v=20261208e",
     strip: "assets/img/events/latinova-strip-v2-1918.jpg?v=20261208e", stripSmall: "assets/img/events/latinova-strip-v2-960.jpg?v=20261208e", stripText: true, stripOnly: true, ctaImg: "assets/img/events/latinova-cta-1080.jpg", stripBelow: "assets/img/events/latinova-join-v5-2048.jpg?v=20261208e", stripBelow2: "assets/img/events/latinova-join2f-2048.jpg?v=20261208e",
     stripPaths: {"title": "M480 111 L520 105 L560 100 L600 95 L640 91 L680 88 L720 85 L760 82 L800 80 L840 78 L880 77 L920 76 L960 76 L1000 76 L1040 77 L1080 78 L1120 80 L1160 82 L1200 85 L1240 88 L1280 91 L1320 95 L1360 100 L1400 105 L1440 111", "q": "M330 872 L393 871 L456 870 L519 869 L582 869 L645 868 L708 868 L771 867 L834 867 L897 867 L960 867 L1023 867 L1086 867 L1149 867 L1212 868 L1275 868 L1338 869 L1401 869 L1464 870 L1527 871 L1590 872", "cta": "M330 942 L393 941 L456 940 L519 939 L582 939 L645 938 L708 938 L771 937 L834 937 L897 937 L960 937 L1023 937 L1086 937 L1149 937 L1212 938 L1275 938 L1338 939 L1401 939 L1464 940 L1527 941 L1590 942"},
-    image: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261208e", imageSmall: "assets/img/events/latinova-poster-v5-320.jpg?v=20261208e", flyer: true, hidePoster: true,
+    image: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261215", imageSmall: "assets/img/events/latinova-poster-v5-320.jpg?v=20261215", flyer: true, hidePoster: true,
     descTitle: "What is LATINOVA?",
     description: `A little Latin spirit. A lot of music, culture and good company.
 
@@ -54,7 +54,7 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
   var skip = [];
   var dates = {
     /* own finished poster (date and "location to be announced" already printed on it): shown as is, no date overlay */
-    "2027-01-09": { title: "POP UP Festa Retro \u2013 80's, 90's & 00's", image: "assets/img/events/festa-retro-2027-01-09-1080.jpg", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg", ownPoster: true, imageH: 1440, url: "festa-retro-2027-01-09.html" },
+    "2027-01-09": { title: "POP UP Festa Retro \u2013 80's, 90's & 00's", image: "assets/img/events/festa-retro-2027-01-09-1080.jpg?v=20261215", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg?v=20261215", ownPoster: true, imageH: 1440, url: "festa-retro-2027-01-09.html" },
     /* 13 Feb 2027: location confirmed (Toucan's Bar, Monte Gordo), start 20:00; the standard Pop Up poster gets date and venue printed in */
     "2027-02-13": { venue: "Toucan's Bar", address: "Av. Infante Dom Henrique 4 64 RC, 8900-413", city: "Monte Gordo", country: "Portugal", start: "20:00" }
   };
@@ -67,7 +67,7 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
     var key = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
     if (skip.indexOf(key) >= 0) continue;
     var ev = { id: "festa-retro-" + key, title: "POP UP Festa Retro \u2013 80's, 90's & 00's", category: "retro", date: key,
-      image: "assets/img/events/festa-retro-v5-1080.jpg", imageSmall: "assets/img/events/festa-retro-v5-320.jpg", imageH: 1440, flyer: true,
+      image: "assets/img/events/festa-retro-v5-1080.jpg?v=20261215", imageSmall: "assets/img/events/festa-retro-v5-320.jpg?v=20261215", imageH: 1440, flyer: true,
       description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 80s, 90s & 00s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's celebrate!" };
     ev.url = "festa-retro-" + key + ".html"; /* own short address vaiga.eu/festa-retro-YYYY-MM-DD (needs a page file of that name) */
     for (var k in dates[key] || {}) ev[k] = dates[key][k];
