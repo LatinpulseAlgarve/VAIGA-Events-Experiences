@@ -1511,3 +1511,12 @@ body .mast{background:#F3EBDD}
 .menu .sub li{border-bottom:0}
 .menu .sub li a{padding-block:clamp(4px,.8vh,9px)}
 .menu .sub li a span{font-size:clamp(1.1rem,min(3.6vw,4vh),2rem);text-transform:none;font-weight:700}
+
+/* v223 (2026-12-19, owner request): phone header, logo bigger and buttons smaller so the logo stands out */
+@media(max-width:899px){
+  body .mast .logo img{width:min(50vw,230px);height:auto}
+  body .mast .tools{gap:6px}
+  body .mast .lang-btn,body .mast .menu-btn{font-size:.8rem;min-height:34px;padding:5px 11px;border-width:1.5px;border-radius:5px}
+  body .mast .lang-btn{padding:5px 9px}
+  body .mast .lang-btn i{width:7px;height:7px}
+}
