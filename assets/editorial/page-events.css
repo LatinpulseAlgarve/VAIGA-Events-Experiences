@@ -476,3 +476,5 @@ body.evp-nobar .mast .evp-music .evp-btn{min-height:40px;padding:8px 16px;font-s
 @media (min-width:600px){.ev-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:34px;align-items:start}}
 @media (min-width:900px){.ev-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ev-list .ev-card.event{max-width:none!important}
+/* posters / jingle videos never taller than the screen, so the whole poster and its buttons are visible */
+.ev-card.event .ev-pimg,.ev-card.event .evp-vid video{width:auto!important;max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100svh - 170px)}
