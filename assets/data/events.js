@@ -52,10 +52,12 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
    "2027-03-13": { venue: "Venue name", city: "City", start: "21:00" }, and add a page file festa-retro-2027-03-13.html
    (copy of festa-retro-2027-02-13.html) plus a sitemap.xml line. Cancelled date: add it to "skip". */
 (function () {
-  var skip = [];
+  var skip = ["2027-02-13"]; /* 13 Feb: removed from the site on request 2026-12-21 (venue data below is kept) */
   var dates = {
     /* own finished poster (date and "location to be announced" already printed on it): shown as is, no date overlay */
-    "2027-01-09": { title: "POP UP Festa Retro \u2013 80's, 90's & 00's", image: "assets/img/events/festa-retro-2027-01-09-1080.jpg?v=20261218", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg?v=20261218", ownPoster: true, imageH: 1920, url: "festa-retro-2027-01-09.html", venue: "Oribá Café Cultural", address: "Cineteatro Jaime Pinto", city: "São Brás de Alportel", country: "Portugal", start: "19:00", end: "00:00" },
+    "2027-01-09": { title: "POP UP Festa Retro \u2013 80's, 90's & 00's", image: "assets/img/events/festa-retro-2027-01-09-1080.jpg?v=20261218", imageSmall: "assets/img/events/festa-retro-2027-01-09-320.jpg?v=20261218", ownPoster: true, imageH: 1920, url: "festa-retro-2027-01-09.html", venue: "Oribá Café Cultural", address: "Cineteatro Jaime Pinto", city: "São Brás de Alportel", country: "Portugal", start: "19:00", end: "00:00",
+      video: "assets/editorial/video/festa-retro-2027-01-09-jingle.mp4?v=20261221a", videoPoster: "assets/editorial/video/festa-retro-2027-01-09-poster.jpg?v=20261221a", hidePractical: true,
+      description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 70s, 80s, 90s & 00s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's celebrate!" },
     /* 13 Feb 2027: location confirmed (Toucan's Bar, Monte Gordo), start 20:00; the standard Pop Up poster gets date and venue printed in */
     "2027-02-13": { venue: "Toucan's Bar", address: "Av. Infante Dom Henrique 4 64 RC, 8900-413", city: "Monte Gordo", country: "Portugal", start: "20:00" }
   };

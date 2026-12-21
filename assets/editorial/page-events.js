@@ -17,6 +17,10 @@
 
   /* texts that translations.js does not have yet: "English": [pt, es, nl] */
   var X = {
+    "The music travels. The memories come alive.": ["A música viaja. As memórias ganham vida.","La música viaja. Los recuerdos cobran vida.","De muziek reist mee. De herinneringen komen tot leven."],
+    "VAIGA brings the spirit of the 70s, 80s, 90s & 00s to life with Vinyl DJ Mario.": ["A VAIGA traz o espírito dos anos 70, 80, 90 e 00 à vida com o DJ de vinil Mario.","VAIGA hace revivir el espíritu de los 70, los 80, los 90 y los 00 con el DJ de vinilo Mario.","VAIGA brengt de sfeer van de jaren 70, 80, 90 en 00 tot leven met vinyl-dj Mario."],
+    "Expect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.": ["Prepare-se para clássicos inesquecíveis, discos de vinil originais, ritmos contagiantes e um ambiente que aproxima as pessoas. Da primeira melodia familiar à última dança, tudo gira em torno de partilhar memórias, descobrir boa música e aproveitar o momento.","Prepárate para clásicos inolvidables, discos de vinilo originales, ritmos contagiosos y un ambiente que une a la gente. Desde la primera melodía familiar hasta el último baile, se trata de compartir recuerdos, descubrir buena música y disfrutar del momento.","Verwacht onvergetelijke klassiekers, originele vinylplaten, aanstekelijke ritmes en een sfeer die mensen samenbrengt. Van de eerste herkenbare tune tot de laatste dans draait het om herinneringen delen, geweldige muziek ontdekken en genieten van het moment."],
+    "Every location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.": ["Cada local torna-se um lugar de celebração. Cenários diferentes, sons familiares e um amor partilhado pela música.","Cada lugar se convierte en un sitio para celebrar. Escenarios distintos, sonidos familiares y un mismo amor por la música.","Elke locatie wordt een plek om te vieren. Andere omgevingen, vertrouwde klanken en één gedeelde liefde voor muziek."],
     "A Sunday afternoon of live music and feijoada at Pizza Sabor Brasil, with Dinei Silva, Jhonath Silva, Jane Silva and Chelsea & Daisy.": ["Uma tarde de domingo com m\u00fasica ao vivo e feijoada no Pizza Sabor Brasil, com Dinei Silva, Jhonath Silva, Jane Silva e Chelsea & Daisy.", "Una tarde de domingo con m\u00fasica en vivo y feijoada en Pizza Sabor Brasil, con Dinei Silva, Jhonath Silva, Jane Silva y Chelsea & Daisy.", "Een zondagmiddag met live muziek en feijoada bij Pizza Sabor Brasil, met Dinei Silva, Jhonath Silva, Jane Silva en Chelsea & Daisy."],
     "Traditional feijoada, feijoada varieties and much more. Reservations are made through the contact number on the poster.": ["Feijoada tradicional, variedades de feijoada e muito mais. As reservas fazem-se atrav\u00e9s do contacto indicado no cartaz.", "Feijoada tradicional, variedades de feijoada y mucho m\u00e1s. Las reservas se hacen a trav\u00e9s del contacto indicado en el cartel.", "Traditionele feijoada, variaties op feijoada en nog veel meer. Reserveren kan via het contactnummer op de poster."],
     "Come as you are": ["Venha como é", "Ven como eres", "Kom zoals je bent"],
@@ -128,6 +132,7 @@
       '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
   }
   function media(e, big) {
+    if (e.video && big) return '<video class="evp-video" controls playsinline preload="metadata" poster="' + esc(e.videoPoster || "") + '" aria-label="' + esc(e.title) + '" style="display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000"><source src="' + esc(e.video) + '" type="video/mp4"></video>';
         if (e.image && e.category === "retro" && e.flyer && !e.ownPoster && parseDate(e.date)) return retroFlyer(e);
     if (e.image && !e.flyer && parseDate(e.date)) return eventFlyer(e);
     return mediaImg(e, big);
@@ -497,7 +502,7 @@
     var loc = [ev.venue, [ev.city, ev.country].filter(Boolean).join(", ")].filter(Boolean);
     facts.push(fact("Location", loc.length ? "<b>" + esc(loc[0]) + "</b>" + (loc[1] ? '<small class="evp-sub">' + esc(loc[1]) + "</small>" : "") : esc(t("Location to be announced"))));
     if (ev.price) facts.push(fact("Price", esc(ev.price)));
-    if (!(ev.practical && ev.practical.length)) facts.push(fact("Practical information", esc(t("To be announced"))));
+    if (!(ev.practical && ev.practical.length) && !ev.hidePractical) facts.push(fact("Practical information", esc(t("To be announced"))));
     var paras = ev.description ? ev.description.split(/\n\s*\n/) : [];
     var aboutHtml = paras.length && !(ev.strip && ev.stripText) ? '<div class="evp-about">' + h(ev.descTitle || "About this event") + '<div class="ev-desc">' +
       paras.map(function (x, i) { return i === 0 && showJoin ? '<p class="evp-lead">' + esc(t(x)) + "</p>" : "<p>" + esc(t(x)) + "</p>"; }).join("") + "</div></div>" : "";
