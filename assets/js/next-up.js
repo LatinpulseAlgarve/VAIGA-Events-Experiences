@@ -26,7 +26,8 @@
     var w = document.createElement("div"), v = document.createElement("video"), so = document.createElement("source"), bar = document.createElement("div");
     v.setAttribute("playsinline", ""); v.preload = "none"; v.poster = n.videoPoster || ""; v.setAttribute("aria-label", n.title);
     v.style.cssText = "display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;object-fit:contain";
-    so.src = n.video; so.type = "video/mp4"; v.appendChild(so); w.appendChild(v);
+    so.src = n.video; so.type = "video/mp4"; v.appendChild(so);
+    var lk = document.createElement("a"); lk.href = a.href; lk.style.display = "block"; lk.setAttribute("aria-label", "Poster: " + n.title); lk.appendChild(v); w.appendChild(lk);   /* click on the picture = go to the event page */
     bar.setAttribute("role", "group"); bar.setAttribute("aria-label", n.title); bar.style.cssText = "display:flex;gap:5px;margin-top:8px";
     var LB = { en: ["Play", "Pause", "Stop"], pt: ["Reproduzir", "Pausa", "Parar"], es: ["Reproducir", "Pausa", "Detener"], nl: ["Afspelen", "Pauze", "Stop"] }, SY = ["\u25B6", "\u275A\u275A", "\u25A0"], btns = [];
     ["play", "pause", "stop"].forEach(function (k, ix) {
