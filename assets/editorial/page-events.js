@@ -131,8 +131,18 @@
       '<span class="rf-place"><b>' + esc(v[0] || t("Location to be announced")) + "</b>" + (v[1] ? "<i>" + esc(v.slice(1).join(" \u00b7 ")) + "</i>" : "") + "</span>" +
       '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
   }
+  /* event with a jingle video: poster image, never starts by itself, own small Play / Pause / Stop buttons */
+  function videoPlayer(e) {
+    return '<div class="evp-vid"><video class="evp-video" playsinline preload="none" poster="' + esc(e.videoPoster || "") + '" aria-label="' + esc(e.title) + '"><source src="' + esc(e.video) + '" type="video/mp4"></video>' +
+      '<div class="evp-mctl" role="group" aria-label="' + esc(e.title) + '">' + [["play", "\u25B6", "Play"], ["pause", "\u275A\u275A", "Pause"], ["stop", "\u25A0", "Stop"]].map(function (k) { return '<button type="button" data-vc="' + k[0] + '"><i aria-hidden="true">' + k[1] + "</i><span>" + esc(t(k[2])) + "</span></button>"; }).join("") + "</div></div>";
+  }
+  document.addEventListener("click", function (ev2) {
+    var b = ev2.target.closest && ev2.target.closest("[data-vc]"); if (!b) return;
+    var v = b.closest(".evp-vid").querySelector("video"), a = b.getAttribute("data-vc");
+    if (a === "play") { $$("video.evp-video").forEach(function (o) { if (o !== v) o.pause(); }); var pr = v.play(); if (pr && pr.catch) pr.catch(function (er) { console.log("video", er && er.name); }); } else if (a === "pause") v.pause(); else { v.pause(); v.load(); } /* load() = back to the poster picture */
+  });
   function media(e, big) {
-    if (e.video && big) return '<video class="evp-video" controls playsinline preload="metadata" poster="' + esc(e.videoPoster || "") + '" aria-label="' + esc(e.title) + '" style="display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000"><source src="' + esc(e.video) + '" type="video/mp4"></video>';
+    if (e.video) return videoPlayer(e);
         if (e.image && e.category === "retro" && e.flyer && !e.ownPoster && parseDate(e.date)) return retroFlyer(e);
     if (e.image && !e.flyer && parseDate(e.date)) return eventFlyer(e);
     return mediaImg(e, big);
@@ -193,7 +203,7 @@
     return u ? '<a class="ev-chip ev-route" rel="noopener" href="' + u + '">' + esc(t("Navigate")) + "</a>" : "";
   }
   function row(e) {
-    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '"><a class="ev-plink" href="' + link(e) + '" aria-label="' + esc(t("Explore event") + ": " + e.title) + '">' + media(e, false) + "</a></div></div>" +
+    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + (e.video ? media(e, false) : '<a class="ev-plink" href="' + link(e) + '" aria-label="' + esc(t("Explore event") + ": " + e.title) + '">' + media(e, false) + "</a>") + "</div></div>" +
       '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + "</a>" + "</div></li>";
   }
   function drawList() {
@@ -500,7 +510,7 @@
     if (d) facts.push(fact("Date", esc(longDate(d)) + (ev.status === "provisional" ? '<small class="evp-sub">' + esc(t("(date provisional)")) + "</small>" : "")));
     if (time) facts.push(fact("Time", esc(time)));
     var loc = [ev.venue, [ev.city, ev.country].filter(Boolean).join(", ")].filter(Boolean);
-    facts.push(fact("Location", loc.length ? "<b>" + esc(loc[0]) + "</b>" + (loc[1] ? '<small class="evp-sub">' + esc(loc[1]) + "</small>" : "") : esc(t("Location to be announced"))));
+    facts.push(fact("Location", loc.length ? "<b>" + esc(loc[0]) + "</b>" + (ev.address ? '<small class="evp-sub">' + esc(ev.address) + "</small>" : "") + (loc[1] ? '<small class="evp-sub">' + esc(loc[1]) + "</small>" : "") : esc(t("Location to be announced"))));
     if (ev.price) facts.push(fact("Price", esc(ev.price)));
     if (!(ev.practical && ev.practical.length) && !ev.hidePractical) facts.push(fact("Practical information", esc(t("To be announced"))));
     var paras = ev.description ? ev.description.split(/\n\s*\n/) : [];
