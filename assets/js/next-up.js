@@ -9,7 +9,7 @@
   /* small Play / Pause / Stop buttons; act(k) is called with "play", "pause" or "stop" */
   function buttonBar(label, act) {
     var bar = document.createElement("div"), btns = [];
-    bar.setAttribute("role", "group"); bar.setAttribute("aria-label", label); bar.style.cssText = "display:flex;gap:5px;margin-top:8px";
+    bar.setAttribute("role", "group"); bar.setAttribute("aria-label", label); bar.style.cssText = "display:flex;gap:5px;margin-top:8px;justify-content:center";
     ["play", "pause", "stop"].forEach(function (k) {
       var b = document.createElement("button"); b.type = "button";
       b.style.cssText = "display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:4px 9px;border:1px solid #173F50;border-radius:4px;background:#F3EBDD;color:#173F50;font:700 .7rem/1 Manrope,system-ui,sans-serif;cursor:pointer";
@@ -50,7 +50,7 @@
   function videoBox(n) {
     var w = document.createElement("div"), v = document.createElement("video"), so = document.createElement("source");
     v.setAttribute("playsinline", ""); v.preload = "none"; v.poster = n.videoPoster || ""; v.setAttribute("aria-label", n.title);
-    v.style.cssText = "display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;object-fit:contain;border-radius:3px";
+    v.style.cssText = "display:block;width:auto;max-width:100%;height:auto;max-height:calc(100vh - 190px);max-height:calc(100svh - 190px);aspect-ratio:9/16;background:#000;object-fit:contain;border-radius:3px;margin:0 auto";
     so.src = n.video; so.type = "video/mp4"; v.appendChild(so);
     var lk = document.createElement("a"); lk.href = a.href; lk.style.display = "block"; lk.setAttribute("aria-label", "Poster: " + n.title); lk.appendChild(v); w.appendChild(lk);   /* click on the picture = go to the event page */
     MEDIA.push(v);
