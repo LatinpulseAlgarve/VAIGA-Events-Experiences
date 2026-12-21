@@ -21,7 +21,27 @@
     lEl = mk("left:57.6%;width:39%;top:73.9%;height:4.6%;line-height:1");
     wrap.appendChild(i); wrap.appendChild(dEl); wrap.appendChild(lEl); a.style.display = "block"; a.appendChild(wrap);
   } else a.appendChild(i);
-  host.appendChild(a);
+  /* event with a jingle video: poster picture, never starts by itself, small Play / Pause / Stop buttons */
+  function videoBox(n) {
+    var w = document.createElement("div"), v = document.createElement("video"), so = document.createElement("source"), bar = document.createElement("div");
+    v.setAttribute("playsinline", ""); v.preload = "none"; v.poster = n.videoPoster || ""; v.setAttribute("aria-label", n.title);
+    v.style.cssText = "display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;object-fit:contain";
+    so.src = n.video; so.type = "video/mp4"; v.appendChild(so); w.appendChild(v);
+    bar.setAttribute("role", "group"); bar.setAttribute("aria-label", n.title); bar.style.cssText = "display:flex;gap:5px;margin-top:8px";
+    var LB = { en: ["Play", "Pause", "Stop"], pt: ["Reproduzir", "Pausa", "Parar"], es: ["Reproducir", "Pausa", "Detener"], nl: ["Afspelen", "Pauze", "Stop"] }, SY = ["\u25B6", "\u275A\u275A", "\u25A0"], btns = [];
+    ["play", "pause", "stop"].forEach(function (k, ix) {
+      var b = document.createElement("button"); b.type = "button";
+      b.style.cssText = "display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:4px 9px;border:1px solid #173F50;border-radius:4px;background:#F3EBDD;color:#173F50;font:700 .7rem/1 Manrope,system-ui,sans-serif;cursor:pointer";
+      b.addEventListener("click", function () {
+        if (k === "play") { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (k === "pause") v.pause(); else { v.pause(); v.load(); }
+      });
+      btns.push(b); bar.appendChild(b);
+    });
+    var lab = function () { var c = (document.documentElement.lang || "en").slice(0, 2); btns.forEach(function (b, ix) { b.textContent = SY[ix] + " " + (LB[c] || LB.en)[ix]; }); };
+    lab(); new MutationObserver(lab).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    w.appendChild(bar); return w;
+  }
+  if (next.video) host.appendChild(videoBox(next)); else host.appendChild(a);
   if (dEl) {
     var dtp = parse(next.date), CODEP = ["en-GB", "pt-PT", "es-ES", "nl-NL"];
     var TBA = ["Location to be announced", "Local a anunciar", "Lugar por anunciar", "Locatie wordt nog bekendgemaakt"];

@@ -136,10 +136,32 @@
     return '<div class="evp-vid"><video class="evp-video" playsinline preload="none" poster="' + esc(e.videoPoster || "") + '" aria-label="' + esc(e.title) + '"><source src="' + esc(e.video) + '" type="video/mp4"></video>' +
       '<div class="evp-mctl" role="group" aria-label="' + esc(e.title) + '">' + [["play", "\u25B6", "Play"], ["pause", "\u275A\u275A", "Pause"], ["stop", "\u25A0", "Stop"]].map(function (k) { return '<button type="button" data-vc="' + k[0] + '"><i aria-hidden="true">' + k[1] + "</i><span>" + esc(t(k[2])) + "</span></button>"; }).join("") + "</div></div>";
   }
+  /* jingle buttons (Play / Pause / Stop): never autoplay; one sound at a time */
+  var AUD = {};
+  function jingleAudio(src) {
+    var base = String(src).split("?")[0].split("/").pop();
+    var a = $$("audio").filter(function (x) { return (x.getAttribute("src") || "").indexOf(base) >= 0; })[0];
+    if (!a) { a = AUD[base] || (AUD[base] = new Audio()); if (!a.getAttribute("src")) { a.preload = "none"; a.src = src; } }
+    return a;
+  }
+  function pauseAll(except) {
+    $$("video.evp-video").forEach(function (o) { if (o !== except) o.pause(); });
+    $$("audio").forEach(function (o) { if (o !== except) o.pause(); });
+    Object.keys(AUD).forEach(function (k) { if (AUD[k] !== except) AUD[k].pause(); });
+  }
+  function audioButtons(src, label) {
+    return '<div class="evp-mctl evp-jingle" role="group" aria-label="' + esc(label) + '" data-src="' + esc(src) + '">' + [["play", "\u25B6", "Play"], ["pause", "\u275A\u275A", "Pause"], ["stop", "\u25A0", "Stop"]].map(function (k) { return '<button type="button" data-ac="' + k[0] + '"><i aria-hidden="true">' + k[1] + "</i><span>" + esc(t(k[2])) + "</span></button>"; }).join("") + "</div>";
+  }
   document.addEventListener("click", function (ev2) {
-    var b = ev2.target.closest && ev2.target.closest("[data-vc]"); if (!b) return;
+    var tg = ev2.target.closest ? ev2.target : ev2.target.parentNode, b = tg.closest("[data-vc]"), c = tg.closest("[data-ac]");
+    if (c) {
+      var au = jingleAudio(c.parentNode.getAttribute("data-src")), ac = c.getAttribute("data-ac");
+      if (ac === "play") { pauseAll(au); var pa = au.play(); if (pa && pa.catch) pa.catch(function () {}); } else if (ac === "pause") au.pause(); else { au.pause(); au.currentTime = 0; }
+      return;
+    }
+    if (!b) return;
     var v = b.closest(".evp-vid").querySelector("video"), a = b.getAttribute("data-vc");
-    if (a === "play") { $$("video.evp-video").forEach(function (o) { if (o !== v) o.pause(); }); var pr = v.play(); if (pr && pr.catch) pr.catch(function (er) { console.log("video", er && er.name); }); } else if (a === "pause") v.pause(); else { v.pause(); v.load(); } /* load() = back to the poster picture */
+    if (a === "play") { pauseAll(v); var pr = v.play(); if (pr && pr.catch) pr.catch(function (er) { console.log("video", er && er.name); }); } else if (a === "pause") v.pause(); else { v.pause(); v.load(); } /* load() = back to the poster picture */
   });
   function media(e, big) {
     if (e.video) return videoPlayer(e);
@@ -202,8 +224,9 @@
     var u = wayUrl(e);
     return u ? '<a class="ev-chip ev-route" rel="noopener" href="' + u + '">' + esc(t("Navigate")) + "</a>" : "";
   }
-  function row(e) {
-    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + (e.video ? media(e, false) : '<a class="ev-plink" href="' + link(e) + '" aria-label="' + esc(t("Explore event") + ": " + e.title) + '">' + media(e, false) + "</a>") + "</div></div>" +
+  function row(e0) {
+    var e = e0.listImage ? Object.assign({}, e0, { image: e0.listImage, imageSmall: e0.listImageSmall || e0.listImage }) : e0;
+    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + (e.video ? media(e, false) : '<a class="ev-plink" href="' + link(e) + '" aria-label="' + esc(t("Explore event") + ": " + e.title) + '">' + media(e, false) + "</a>" + (e.jingle ? audioButtons(e.jingle, e.title) : "")) + "</div></div>" +
       '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + "</a>" + "</div></li>";
   }
   function drawList() {
@@ -476,6 +499,8 @@
             cf.innerHTML = '<img src="' + LI('assets/img/events/latinova-join-bar-2580.webp?v=20261215') + '" width="2580" height="692" alt="' + esc(t("Join LATINOVA! VAIGA Events & Experiences, info@vaiga.eu")) + '" loading="lazy" decoding="async">';
             headSec.parentNode.insertBefore(cf, headSec);
           }
+          var oldJb = $(".evp-jbar"); if (oldJb) oldJb.remove();
+          if (ev.jingle) { var jb = document.createElement("div"); jb.className = "evp-jbar"; jb.innerHTML = audioButtons(ev.jingle, t("LATINOVA music")); headSec.parentNode.insertBefore(jb, headSec); }
           var oldM = $(".evp-music"); if (oldM) { var oa = oldM.querySelector("audio"); if (oa) oa.pause(); oldM.remove(); }
           {
             var mu = document.createElement("div"); mu.className = "evp-music";
