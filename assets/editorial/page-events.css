@@ -460,3 +460,11 @@ body.evp-nobar .mast .evp-music .evp-btn{min-height:40px;padding:8px 16px;font-s
 @media (max-width:1024px){body.evp-nobar .mast{box-sizing:border-box;max-width:100%;gap:8px;padding-inline:10px}body.evp-nobar .mast .evp-music{min-width:0;flex:1 1 0}body.evp-nobar .mast .evp-music .evp-btn{max-width:100%;white-space:normal;text-align:left;line-height:1.2}body.evp-nobar .mast .evp-mctl{flex-wrap:wrap}body.evp-nobar .mast .tools{flex:0 0 auto;gap:6px}body.evp-nobar .mast .lang-btn,body.evp-nobar .mast .menu-btn{padding-inline:12px}}
 /* 2026-12-15: Play/Pause/Stop kleiner en precies zo breed als Become a partner (telefoon/tablet) */
 @media (max-width:1024px){body.evp-nobar .mast .evp-music{flex:0 1 auto;width:fit-content;align-items:stretch;gap:6px}body.evp-nobar .mast .evp-music .evp-btn{width:auto;text-align:center}body.evp-nobar .mast .evp-mctl{width:100%;flex-wrap:nowrap;gap:4px}body.evp-nobar .mast .evp-mctl button{flex:1 1 0;justify-content:center;min-height:20px;padding:3px 4px;font-size:.62rem;gap:3px}}
+
+/* jingle video with own Play / Pause / Stop buttons (Festa Retro 9 Jan) */
+.evp-vid{display:block}
+.evp-vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:0;object-fit:contain}
+.evp-vid .evp-mctl{margin-top:8px}
+.ev-card.event:has(.evp-vid){display:block!important;border:0!important;background:none!important;padding:0!important;box-shadow:none!important;translate:none!important;max-width:560px}
+.ev-card.event:has(.evp-vid) .ev-info{display:none}
+.ev-card.event:has(.evp-vid) .ev-thumb{max-width:none;background:none!important;border:0!important;padding:0!important;width:100%}
