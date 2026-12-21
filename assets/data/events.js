@@ -47,9 +47,10 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
     join: true }
 ];
 
-/* Festa Retro: every second Saturday of the month, from January 2027; the next 12 dates appear by themselves.
-   Cancelled date: add it to "skip". Known location or other change for one date: add it to "dates", e.g.
-   "2027-03-13": { venue: "Venue name", city: "City", start: "21:00" } */
+/* Festa Retro: every second Saturday of the month, from January 2027, but a date is only shown on the site once its
+   location is known (decision 2026-12-21). New date with a location: add it to "dates" WITH a venue, e.g.
+   "2027-03-13": { venue: "Venue name", city: "City", start: "21:00" }, and add a page file festa-retro-2027-03-13.html
+   (copy of festa-retro-2027-02-13.html) plus a sitemap.xml line. Cancelled date: add it to "skip". */
 (function () {
   var skip = [];
   var dates = {
@@ -66,6 +67,7 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
     if (d < today || d < from) continue;
     var key = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
     if (skip.indexOf(key) >= 0) continue;
+    if (!(dates[key] && dates[key].venue)) continue; /* location not known yet: no poster, no page, not in the agenda */
     var ev = { id: "festa-retro-" + key, title: "POP UP Festa Retro \u2013 80's, 90's & 00's", category: "retro", date: key,
       image: "assets/img/events/festa-retro-v5-1080.jpg?v=20261215", imageSmall: "assets/img/events/festa-retro-v5-320.jpg?v=20261215", imageH: 1440, flyer: true,
       description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 80s, 90s & 00s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's celebrate!" };
