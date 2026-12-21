@@ -132,8 +132,10 @@
       '<span class="rf-foot">LET\u2019S GO. LET\u2019S CELEBRATE.</span><span class="rf-url">VAIGA.EU</span></span>';
   }
   /* event with a jingle video: poster image, never starts by itself, own small Play / Pause / Stop buttons */
-  function videoPlayer(e) {
-    return '<div class="evp-vid"><video class="evp-video" playsinline preload="none" poster="' + esc(e.videoPoster || "") + '" aria-label="' + esc(e.title) + '"><source src="' + esc(e.video) + '" type="video/mp4"></video>' +
+  function videoPlayer(e, href) {
+    var vd = '<video class="evp-video" playsinline preload="none" poster="' + esc(e.videoPoster || "") + '" aria-label="' + esc(e.title) + '"><source src="' + esc(e.video) + '" type="video/mp4"></video>';
+    if (href) vd = '<a class="ev-plink" href="' + esc(href) + '" aria-label="' + esc(t("Explore event") + ": " + e.title) + '" style="display:block">' + vd + "</a>";   /* click on the picture = go to the event page */
+    return '<div class="evp-vid">' + vd +
       '<div class="evp-mctl" role="group" aria-label="' + esc(e.title) + '">' + [["play", "\u25B6", "Play"], ["pause", "\u275A\u275A", "Pause"], ["stop", "\u25A0", "Stop"]].map(function (k) { return '<button type="button" data-vc="' + k[0] + '"><i aria-hidden="true">' + k[1] + "</i><span>" + esc(t(k[2])) + "</span></button>"; }).join("") + "</div></div>";
   }
   /* jingle buttons (Play / Pause / Stop): never autoplay; one sound at a time */
@@ -226,7 +228,7 @@
   }
   function row(e0) {
     var e = e0.listImage ? Object.assign({}, e0, { image: e0.listImage, imageSmall: e0.listImageSmall || e0.listImage }) : e0;
-    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + (e.video ? media(e, false) : '<a class="ev-plink" href="' + link(e) + '" aria-label="' + esc(t("Explore event") + ": " + e.title) + '">' + media(e, false) + "</a>" + (e.jingle ? audioButtons(e.jingle, e.title) : "")) + "</div></div>" +
+    return '<li><div class="ev-card event" aria-label="' + esc(e.title) + '"><div class="ev-info"></div><div class="ev-thumb' + (e.flyer ? " flyer" : "") + '">' + (e.video ? videoPlayer(e, link(e)) : '<a class="ev-plink" href="' + link(e) + '" aria-label="' + esc(t("Explore event") + ": " + e.title) + '">' + media(e, false) + "</a>" + (e.jingle ? audioButtons(e.jingle, e.title) : "")) + "</div></div>" +
       '<div class="ev-btns"><a class="ev-explore" href="' + link(e) + '">' + esc(t("Explore event")) + "</a>" + "</div></li>";
   }
   function drawList() {
