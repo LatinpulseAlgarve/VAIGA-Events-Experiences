@@ -1520,3 +1520,7 @@ body .mast{background:#F3EBDD}
   body .mast .lang-btn{padding:5px 9px}
   body .mast .lang-btn i{width:7px;height:7px}
 }
+
+/* v200 Explore-knoppen half zo groot (gebruiker 2026-12-21) */
+main .next a.explore:not(#x){width:auto;max-width:210px;padding:9px 16px;font-size:.8rem;border-radius:5px;align-self:center}
+a.ev-explore:not(#x),a.ev-way:not(#x){padding:6px 12px;font-size:.75rem;border-width:2px}
