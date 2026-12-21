@@ -500,7 +500,11 @@
             headSec.parentNode.insertBefore(cf, headSec);
           }
           var oldJb = $(".evp-jbar"); if (oldJb) oldJb.remove();
-          if (ev.jingle) { var jb = document.createElement("div"); jb.className = "evp-jbar"; jb.innerHTML = audioButtons(ev.jingle, t("LATINOVA music")); headSec.parentNode.insertBefore(jb, headSec); }
+          if (ev.jingle) {
+            var jb = document.createElement("div"); jb.className = "evp-jbar"; jb.innerHTML = audioButtons(ev.jingle, t("LATINOVA music")); headSec.parentNode.insertBefore(jb, cf.nextSibling);   /* phone and tablet: below the blue wave */
+            var lapEl = jf.querySelector(".evp-lapimg");
+            if (lapEl) { var jo = document.createElement("div"); jo.className = "evp-jover"; jo.innerHTML = audioButtons(ev.jingle, t("LATINOVA music")); lapEl.appendChild(jo); }   /* laptop: on the image, between "Join LATINOVA!" and the blue wave */
+          } /* between "Join LATINOVA!" and the blue wave */
           var oldM = $(".evp-music"); if (oldM) { var oa = oldM.querySelector("audio"); if (oa) oa.pause(); oldM.remove(); }
           {
             var mu = document.createElement("div"); mu.className = "evp-music";

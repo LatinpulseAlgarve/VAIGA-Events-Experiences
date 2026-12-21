@@ -470,3 +470,9 @@ body.evp-nobar .mast .evp-music .evp-btn{min-height:40px;padding:8px 16px;font-s
 .ev-card.event:has(.evp-vid) .ev-thumb{max-width:none;background:none!important;border:0!important;padding:0!important;width:100%}
 .ev-thumb>.evp-jingle{margin-top:8px}
 .evp-jbar{display:flex;justify-content:center;padding:16px 0 4px}
+.evp-jover{display:none}
+@media (min-width:1000px){.evp-has-lapimg .evp-lapimg{position:relative}.evp-jover{display:flex;position:absolute;left:0;right:0;bottom:4.8%;justify-content:center;z-index:3;line-height:1;font-size:1rem}.evp-jbar{display:none}}
+/* events list: 3 posters side by side where the screen allows it (2 on tablets, 1 on phones) */
+@media (min-width:600px){.ev-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:34px;align-items:start}}
+@media (min-width:900px){.ev-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ev-list .ev-card.event{max-width:none!important}
