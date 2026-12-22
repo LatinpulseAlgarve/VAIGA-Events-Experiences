@@ -39,7 +39,7 @@
     "The information page for this event is being worked on and will be back soon.": ["A página de informação deste evento está a ser trabalhada e voltará em breve.", "La página de información de este evento está en preparación y volverá pronto.", "Er wordt gewerkt aan de informatiepagina van dit evenement; hij komt snel terug."],
     "Date provisional": ["Data provisória", "Fecha provisional", "Datum onder voorbehoud"],
     "The date of this event is provisional and may still change. We will confirm it as soon as possible.": ["A data deste evento é provisória e ainda pode mudar. Confirmaremos assim que possível.", "La fecha de este evento es provisional y todavía puede cambiar. La confirmaremos lo antes posible.", "De datum van dit evenement is onder voorbehoud en kan nog wijzigen. We bevestigen hem zo snel mogelijk."],
-    "LATINOVA – Festa da Latinidade. Live music, Latin flavours, culture market and experiences.": ["LATINOVA – Festa da Latinidade. Música ao vivo, sabores latinos, mercado de cultura e experiências.", "LATINOVA – Festa da Latinidade. Música en vivo, sabores latinos, mercado de cultura y experiencias.", "LATINOVA – Festa da Latinidade. Live muziek, Latijnse smaken, cultuurmarkt en belevenissen."],
+    "LATINOVA – Dia da Latinidade. Live music, Latin flavours, culture market and experiences.": ["LATINOVA – Dia da Latinidade. Música ao vivo, sabores latinos, mercado de cultura e experiências.", "LATINOVA – Dia da Latinidade. Música en vivo, sabores latinos, mercado de cultura y experiencias.", "LATINOVA – Dia da Latinidade. Live muziek, Latijnse smaken, cultuurmarkt en belevenissen."],
     "What is LATINOVA?": ["O que é o LATINOVA?", "¿Qué es LATINOVA?", "Wat is LATINOVA?"],
     "Many cultures. One Latin heart.": ["Muitas culturas. Um coração latino.", "Muchas culturas. Un corazón latino.", "Veel culturen. Eén Latijns hart."],
     "15 May is the International Day of Latinity, a celebration of Latin languages and cultures. LATINOVA brings that celebration to the Muralhas de Faro.": ["15 de maio é o Dia Internacional da Latinidade, uma festa das línguas e culturas latinas. O LATINOVA leva essa festa às Muralhas de Faro.", "El 15 de mayo es el Día Internacional de la Latinidad, una fiesta de las lenguas y culturas latinas. LATINOVA lleva esa fiesta a las Muralhas de Faro.", "15 mei is de Internationale Dag van de Latiniteit, een viering van de Latijnse talen en culturen. LATINOVA brengt dat feest naar de Muralhas de Faro."],
@@ -424,7 +424,7 @@
     var showJoin0 = !!(ev.join && !past && ev.status !== "cancelled");
     if (ev.banner) {
       var bf = document.createElement("figure"); bf.className = "evp-banner";
-      var bAlt = esc(t("LATINOVA – Festa da Latinidade. Live music, Latin flavours, culture market and experiences."));
+      var bAlt = esc(t("LATINOVA – Dia da Latinidade. Live music, Latin flavours, culture market and experiences."));
       bf.innerHTML = (ev.bannerPhone ? '<picture><source media="(max-width:700px)" srcset="' + esc(ev.bannerPhone) + '">' : "") + '<img src="' + esc(ev.banner) + '" srcset="' + esc(ev.bannerTiny || ev.banner) + ' 600w, ' + esc(ev.bannerSmall || ev.banner) + ' 960w, ' + esc(ev.banner) + ' 1920w" sizes="100vw" width="1920" height="600" alt="' + bAlt + '" fetchpriority="high" decoding="async">' + (ev.bannerPhone ? "</picture>" : "");
       var headSec = titleEl.closest("section"); headSec.parentNode.insertBefore(bf, headSec);
       var oldStrip = $(".evp-strip"); if (oldStrip) oldStrip.remove();
