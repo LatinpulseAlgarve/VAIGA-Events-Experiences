@@ -258,10 +258,12 @@
   /* ---------- event.html ---------- */
   var detail = $("[data-event-detail]"), ev = null, url = "";
   if (detail) {
-    var eventId = params.get("e") === "vaiga-latinova-2027-04-25" ? "latinova-2027-04-25" : params.get("e");
+    var eventId = params.get("e");
+    // Keep previously shared links to the first edition working.
+    if (/^(?:vaiga-)?latinova-2027-\d{2}-\d{2}$/.test(eventId)) eventId = "latinova-2027-05-15";
     var pm = location.pathname.match(/\/event\.([a-z0-9-]+?)(?:\.html)?$/);
     if (!eventId && pm) eventId = pm[1].replace(/-voorbeeld-[a-z0-9]+$/, "");
-    if (!eventId && /\/latinova(?:\.html)?\/?$/.test(location.pathname)) eventId = "latinova-2027-04-25";
+    if (!eventId && /\/latinova(?:\.html)?\/?$/.test(location.pathname)) eventId = "latinova-2027-05-15";
     if (!eventId) { var seg = location.pathname.replace(/\.html$/, "").split("/").pop(); if (/^festa-retro-\d{4}-\d{2}-\d{2}$/.test(seg)) eventId = seg; } /* own short address, e.g. vaiga.eu/festa-retro-2027-01-09 */
     var privatePreview = /-voorbeeld-[a-z0-9]+(?:\.html)?$/.test(location.pathname);
     ev = all().filter(function (e) { return e.id === eventId; })[0] || null;
@@ -601,3 +603,4 @@
   /* Latinova: laptop online, telefoon/tablet nog niet (wacht op goedkeuring): opnieuw tekenen als de breedte de 1000 px-grens over gaat */
   if (window.matchMedia) { var lrd = function () { if (ev && (ev.laptopOnline || ev.phoneOnline)) render(); }; ["(min-width:1000px)", "(max-width:700px)"].forEach(function (q) { var m = window.matchMedia(q); if (m.addEventListener) m.addEventListener("change", lrd); }); }
 })();
+
