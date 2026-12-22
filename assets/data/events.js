@@ -27,21 +27,21 @@
    The same events are in the calendar of VDJ Mario (separate site): change a date or location in both places.
    =================================================================== */
 window.VAIGA_EVENTS = [
-  { id: "latinova-2027-04-25", url: "latinova.html", title: "VAIGA Latinova – Um Mundo, Uma Família", category: "latin", date: "2027-05-15", start: "14:00", end: "22:00",
+  { id: "latinova-2027-04-25", url: "latinova.html", title: "VAIGA Latinova – Festa da Latinidade", category: "latin", date: "2027-05-15", start: "14:00", end: "22:00",
     venue: "Muralhas de Faro", city: "Faro", country: "Portugal", hideRoute: true,
-    banner: "assets/img/events/latinova-header-v3-1920.jpg?v=20261222a", bannerSmall: "assets/img/events/latinova-header-v3-960.jpg?v=20261222a", bannerTiny: "assets/img/events/latinova-header-v3-600.jpg?v=20261222a", bannerPhone: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261222a", whatImg: "assets/img/events/latinova-what-1162.webp?v=20261222a",
+    banner: "assets/img/events/latinova-header-v3-1920.jpg?v=20261222b", bannerSmall: "assets/img/events/latinova-header-v3-960.jpg?v=20261222b", bannerTiny: "assets/img/events/latinova-header-v3-600.jpg?v=20261222b", bannerPhone: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261222b", whatImg: "assets/img/events/latinova-what-1162.webp?v=20261222b",
     strip: "assets/img/events/latinova-strip-v2-1918.jpg?v=20261208e", stripSmall: "assets/img/events/latinova-strip-v2-960.jpg?v=20261208e", stripText: true, stripOnly: true, ctaImg: "assets/img/events/latinova-cta-1080.jpg", stripBelow: "assets/img/events/latinova-join-v5-2048.jpg?v=20261208e", stripBelow2: "assets/img/events/latinova-join2f-2048.jpg?v=20261208e",
     stripPaths: {"title": "M480 111 L520 105 L560 100 L600 95 L640 91 L680 88 L720 85 L760 82 L800 80 L840 78 L880 77 L920 76 L960 76 L1000 76 L1040 77 L1080 78 L1120 80 L1160 82 L1200 85 L1240 88 L1280 91 L1320 95 L1360 100 L1400 105 L1440 111", "q": "M330 872 L393 871 L456 870 L519 869 L582 869 L645 868 L708 868 L771 867 L834 867 L897 867 L960 867 L1023 867 L1086 867 L1149 867 L1212 868 L1275 868 L1338 869 L1401 869 L1464 870 L1527 871 L1590 872", "cta": "M330 942 L393 941 L456 940 L519 939 L582 939 L645 938 L708 938 L771 937 L834 937 L897 937 L960 937 L1023 937 L1086 937 L1149 937 L1212 938 L1275 938 L1338 939 L1401 939 L1464 940 L1527 941 L1590 942"},
-    image: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261222a", imageSmall: "assets/img/events/latinova-poster-v5-320.jpg?v=20261222a", flyer: true, hidePoster: true,
-    listImage: "assets/img/events/latinova-poster-partner-941.jpg?v=20261222a", listImageSmall: "assets/img/events/latinova-poster-partner-320.jpg?v=20261222a",
+    image: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261222b", imageSmall: "assets/img/events/latinova-poster-v5-320.jpg?v=20261222b", flyer: true, hidePoster: true,
+    listImage: "assets/img/events/latinova-poster-partner-941.jpg?v=20261222b", listImageSmall: "assets/img/events/latinova-poster-partner-320.jpg?v=20261222b",
     descTitle: "What is LATINOVA?",
-    description: `Many cultures. One big family.
+    description: `Many cultures. One Latin heart.
 
-LATINOVA celebrates the International Day of Families with Latin culture. Bring your family, your friends or just yourself, and discover the music, the flavours and the people.
+15 May is the International Day of Latinity, a celebration of Latin languages and cultures. LATINOVA brings that celebration to the Muralhas de Faro.
 
-Expect live music, dance, Latin food, art and a market. Dance, taste, listen or simply watch: every generation is welcome.
+Expect live music, dance, Latin food, art and a market. Dance, taste, listen or simply watch: there is something for everyone.
 
-Family is more than the one you are born into. It can also be a neighbour, a friend or the person dancing next to you. Everyone is welcome.
+Portuguese, Spanish, Italian, French or Romanian: you don’t need to speak any of them to join in. Bring your friends and your family. Everyone is welcome.
 
 Feel the rhythm? Have something to share? Want to be part of LATINOVA?
 We’d love to hear from you. Scroll down to find out how you can take part.`,
