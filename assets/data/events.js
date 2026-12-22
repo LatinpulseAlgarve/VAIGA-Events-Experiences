@@ -41,7 +41,7 @@ window.VAIGA_EVENTS = [
 
 Expect live music, dance, Latin food, art and a market. Dance, taste, listen or simply watch: there is something for everyone.
 
-Portuguese, Spanish, Italian, French or Romanian: you don’t need to speak any of them to join in. Bring your friends and your family. Everyone is welcome.
+Whatever language you speak, you are welcome to join in. LATINOVA is meant to become a sustainable event, and its first edition will celebrate Portugal, Venezuela and Brazil. Bring your friends and your family. Everyone is welcome.
 
 Feel the rhythm? Have something to share? Want to be part of LATINOVA?
 We’d love to hear from you. Scroll down to find out how you can take part.`,
