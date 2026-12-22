@@ -27,7 +27,7 @@
    The same events are in the calendar of VDJ Mario (separate site): change a date or location in both places.
    =================================================================== */
 window.VAIGA_EVENTS = [
-  { id: "latinova-2027-04-25", url: "latinova.html", title: "VAIGA Latinova – Dia da Latinidade", category: "latin", date: "2027-05-15", start: "14:00", end: "22:00",
+  { id: "latinova-2027-05-15", url: "latinova.html", title: "VAIGA Latinova – Dia da Latinidade", category: "latin", date: "2027-05-15", start: "14:00", end: "22:00",
     venue: "Muralhas de Faro", city: "Faro", country: "Portugal", hideRoute: true,
     banner: "assets/img/events/latinova-header-v3-1920.jpg?v=20261222c", bannerSmall: "assets/img/events/latinova-header-v3-960.jpg?v=20261222c", bannerTiny: "assets/img/events/latinova-header-v3-600.jpg?v=20261222c", bannerPhone: "assets/img/events/latinova-poster-v5-1080.jpg?v=20261222c", whatImg: "assets/img/events/latinova-what-1162.webp?v=20261222c",
     strip: "assets/img/events/latinova-strip-v2-1918.jpg?v=20261208e", stripSmall: "assets/img/events/latinova-strip-v2-960.jpg?v=20261208e", stripText: true, stripOnly: true, ctaImg: "assets/img/events/latinova-cta-1080.jpg", stripBelow: "assets/img/events/latinova-join-v5-2048.jpg?v=20261208e", stripBelow2: "assets/img/events/latinova-join2f-2048.jpg?v=20261208e",
@@ -97,3 +97,4 @@ window.VAIGA_PREVIEW_EVENTS = [
   { id: "preview-2", title: "[Event name]", category: "retro", date: "", venue: "[Venue]", city: "[City]", country: "[Country]", price: "[Price]", ticketUrl: "", image: "", description: "[Event description – placeholder text.]", status: "coming-soon", placeholder: true },
   { id: "preview-3", title: "[Event name]", category: "music-arena", date: "", venue: "[Venue]", city: "[City]", country: "[Country]", price: "[Price]", ticketUrl: "", image: "", description: "[Event description – placeholder text.]", status: "coming-soon", placeholder: true }
 ];
+
