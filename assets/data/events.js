@@ -51,45 +51,7 @@ We’d love to hear from you. Scroll down to find out how you can take part.`,
     join: true }
 ];
 
-/* Festa Retro: every second Saturday of the month, from January 2027, but a date is only shown on the site once its
-   location is known (decision 2026-12-21). New date with a location: add it to "dates" WITH a venue, e.g.
-   "2027-03-13": { venue: "Venue name", city: "City", start: "21:00" }, and add a page file festa-retro-2027-03-13.html
-   (copy of festa-retro-2027-02-13.html) plus a sitemap.xml line. Cancelled date: add it to "skip". */
-(function () {
-  var skip = ["2027-02-13"]; /* 13 Feb: removed from the site on request 2026-12-21 (venue data below is kept) */
-  var dates = {
-    /* own finished poster (date and "location to be announced" already printed on it): shown as is, no date overlay */
-    "2027-01-09": { title: "POP UP Festa Retro \u2013 70's, 80's, 90's & 00's", image: "assets/img/events/festa-retro-2027-01-09-v2-1080.jpg?v=20261227", imageSmall: "assets/img/events/festa-retro-2027-01-09-v2-320.jpg?v=20261227", ownPoster: true, imageH: 1920, url: "festa-retro-2027-01-09.html", venue: "Oribá Café Cultural", address: "Cineteatro Jaime Pinto, Av. da Liberdade 22 A, 8150-101", city: "São Brás de Alportel", country: "Portugal", start: "19:00", end: "00:00",
-      video: "assets/editorial/video/festa-retro-2027-01-09-v2-jingle.mp4?v=20261227", videoPoster: "assets/editorial/video/festa-retro-2027-01-09-v2-poster.jpg?v=20261227", hidePractical: true,
-      description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 70s, 80s, 90s & 00s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's celebrate!" },
-    /* 13 Feb 2027: location confirmed (Toucan's Bar, Monte Gordo), start 20:00; the standard Pop Up poster gets date and venue printed in */
-    "2027-02-13": { venue: "Toucan's Bar", address: "Av. Infante Dom Henrique 4 64 RC, 8900-413", city: "Monte Gordo", country: "Portugal", start: "20:00" }
-  };
-  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), from = new Date(2027, 0, 1);
-  var two = function (n) { return ("0" + n).slice(-2); };
-  for (var i = 0, n = 0; n < 12 && i < 60; i++) {
-    var f = new Date(now.getFullYear(), now.getMonth() + i, 1);
-    var d = new Date(f.getFullYear(), f.getMonth(), 8 + (13 - f.getDay()) % 7);
-    if (d < today || d < from) continue;
-    var key = d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
-    if (skip.indexOf(key) >= 0) continue;
-    if (!(dates[key] && dates[key].venue)) continue; /* location not known yet: no poster, no page, not in the agenda */
-    var ev = { id: "festa-retro-" + key, title: "POP UP Festa Retro \u2013 80's, 90's & 00's", category: "retro", date: key,
-      image: "assets/img/events/festa-retro-v5-1080.jpg?v=20261215", imageSmall: "assets/img/events/festa-retro-v5-320.jpg?v=20261215", imageH: 1440, flyer: true,
-      description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 80s, 90s & 00s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's celebrate!" };
-    ev.url = "festa-retro-" + key + ".html"; /* own short address vaiga.eu/festa-retro-YYYY-MM-DD (needs a page file of that name) */
-    for (var k in dates[key] || {}) ev[k] = dates[key][k];
-    window.VAIGA_EVENTS.push(ev);
-    n++;
-  }
-  /* 30 Jan 2027 is the fifth Saturday, so it is added by hand: Factory Fusion Hub, Lagos (own jingle video, text as on the poster) */
-  window.VAIGA_EVENTS.push({ id: "festa-retro-2027-01-30", url: "festa-retro-2027-01-30.html", title: "POP UP Festa Retro \u2013 70's, 80's, 90's & 00's", category: "retro", date: "2027-01-30",
-    image: "assets/img/events/festa-retro-2027-01-30-v2-1080.jpg?v=20261227", imageSmall: "assets/img/events/festa-retro-2027-01-30-v2-320.jpg?v=20261227", ownPoster: true, imageH: 1920,
-    video: "assets/editorial/video/festa-retro-2027-01-30-v2-jingle.mp4?v=20261227", videoPoster: "assets/editorial/video/festa-retro-2027-01-30-v2-poster.jpg?v=20261227", hidePractical: true,
-    venue: "Factory Fusion Hub", address: "Rua Combatentes da Grande Guerra, 7", city: "Lagos", country: "Portugal", start: "19:00", end: "23:00",
-    program: [{ time: "19:00 \u2013 21:00", title: "Ambient music" }, { time: "21:00 \u2013 23:00", title: "Festa Retro \u2013 music from the 70s, 80s, 90s & 00s" }],
-    description: "The music travels. The memories come alive.\n\nVAIGA brings the spirit of the 70s, 80s, 90s & 00s to life with Vinyl DJ Mario.\n\nExpect unforgettable classics, original vinyl records, infectious rhythms and an atmosphere that brings people together. From the first familiar tune to the last dance, it's all about sharing memories, discovering great music and enjoying the moment.\n\nEvery location becomes a place to celebrate. Different settings, familiar sounds and one shared love for music.\n\nVAIGA! Let's go, let's celebrate!" });
-})();
+/* Festa Retro (POP UP with Vinyl DJ Mario): all dates removed on the owner's request 2026-12-28. Do not add them again unless asked. */
 
 /* Preview only (open any page with ?preview=1): clearly marked placeholder events that show the layout.
    They are NEVER shown in the normal site. */

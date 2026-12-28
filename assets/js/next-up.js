@@ -30,9 +30,9 @@
   }
   function parse(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
   var today = new Date(); today.setHours(0, 0, 0, 0);
-  var next = (window.VAIGA_EVENTS || []).filter(function (e) { var d = parse(e.date); return d && d >= today && e.status !== "cancelled" && e.image && e.id.indexOf("vaiga-latinova") !== 0; })
+  var next = (window.VAIGA_EVENTS || []).filter(function (e) { var d = parse(e.date); return d && d >= today && e.status !== "cancelled" && e.image && e.id.indexOf("latinova") < 0; })
     .sort(function (a, b) { return a.date.localeCompare(b.date) || (a.start || "").localeCompare(b.start || ""); })[0];
-  if (!next) { host.parentNode.hidden = true; return; }
+  if (!next) { host.closest("article").hidden = true; return; }
   var a = document.createElement("a"); a.href = next.url || ("event.html?e=" + encodeURIComponent(next.id));
   var i = document.createElement("img"); i.src = next.image; i.alt = "Poster: " + next.title; i.loading = "lazy";
   /* recurring Festa Retro dates use the clean Pop Up poster: print the date and venue of this event into it (same look as the events pages) */
