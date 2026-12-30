@@ -119,3 +119,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:18px 0;font-weight:7
 @media(max-width:520px){header .btn{display:none}}
 .names li{flex-wrap:wrap;column-gap:16px;row-gap:0}
 @media(max-width:420px){.names{font-size:1.9rem}.names small{font-size:14px}}
+.names li{cursor:pointer}
+.names li:hover,.names li[aria-pressed="true"]{background:#0d2c630f}
+.names li:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
