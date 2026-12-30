@@ -24,7 +24,8 @@ const keys=[[14,'#59bdee','#e4f6ff','#ffd23f','#ffe27a88'],[18,'#4fb6ee','#ffefc
 const mix=(a,b,t)=>'#'+[1,3,5,7].filter(i=>i<a.length).map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
 const span=(list,v)=>{let i=0;while(i<list.length-2&&v>list[i+1][0])i++;const a=list[i],b=list[i+1];return[a,b,Math.min(1,Math.max(0,(v-a[0])/(b[0]-a[0])))]};
 const lerp=(a,b,t)=>a+(b-a)*t,unit=v=>Math.min(1,Math.max(0,v));
-function paint(){const r=day.getBoundingClientRect(),p=unit(-r.top/(r.height-innerHeight));
+let p=0;
+function paint(){
 const [ta,tb,tt]=span(time,p),h=lerp(ta[1],tb[1],tt);
 const [a,b,t]=span(keys,h),[c,d,u]=span(orbit,h),st=sky.style;
 st.setProperty('--s1',mix(a[1],b[1],t));st.setProperty('--s2',mix(a[2],b[2],t));st.setProperty('--orb',mix(a[3],b[3],t));st.setProperty('--halo',mix(a[4],b[4],t));
@@ -38,7 +39,11 @@ st.setProperty('--stars',unit((h-21)/.6));
 st.setProperty('--lamps',unit((h-20.2)/.8));
 const m=Math.round(h*60);clock.textContent=String(m/60|0)+':'+String(m%60).padStart(2,'0');
 const n=p<.18?0:p<.48?1:p<.68?2:p<.88?3:4;ms.forEach((e,k)=>e.classList.toggle('on',k===n));sky.classList.toggle('night',h>20.7)}
-addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+addEventListener('resize',paint);paint();
+// the day plays by itself while the sky is in view, so scrolling is never held back
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let seen=false,t0=0;
+function play(now){if(!seen)return;const q=unit((now-t0)/18000);p=calm?[0,.22,.56,.76,1][Math.min(4,q*5|0)]:q;paint();if(q<1)requestAnimationFrame(play)}
+new IntersectionObserver(([e])=>{if(!seen&&e.intersectionRatio>=.5){seen=true;t0=performance.now();requestAnimationFrame(play)}else if(seen&&!e.isIntersecting){seen=false;p=0;paint()}},{threshold:[0,.5]}).observe(day);
 
 const pl=document.querySelector('.place'),pi=pl.firstElementChild;
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const r=pl.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)pi.style.setProperty('--p',(r.top*-.08)+'px')},{passive:true});
