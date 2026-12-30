@@ -18,3 +18,5 @@ if(k&&window.T(key)!==k)n.nodeValue=n.nodeValue.replace(k,window.T(key))}
 obs.observe(f,opt)}
 obs.observe(f,opt);
 })();
+// schoon adres: haal .html uit de adresbalk (GitHub Pages serveert de pagina ook zonder)
+if(location.protocol!=='file:'&&/\.html$/.test(location.pathname))history.replaceState(history.state,'',location.pathname.slice(0,-5)+location.search+location.hash);

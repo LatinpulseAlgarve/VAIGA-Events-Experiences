@@ -47,3 +47,5 @@ new IntersectionObserver(([e])=>{if(!seen&&e.intersectionRatio>=.5){seen=true;t0
 
 const pl=document.querySelector('.place'),pi=pl.firstElementChild;
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const r=pl.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)pi.style.setProperty('--p',(r.top*-.08)+'px')},{passive:true});
+// schoon adres: haal .html uit de adresbalk (GitHub Pages serveert de pagina ook zonder)
+if(location.protocol!=='file:'&&/\.html$/.test(location.pathname))history.replaceState(history.state,'',location.pathname.slice(0,-5)+location.search+location.hash);
