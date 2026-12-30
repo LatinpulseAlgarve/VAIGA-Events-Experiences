@@ -17,6 +17,15 @@ nodes.forEach(function(x){x[0].nodeValue=x[1].replace(x[2],window.T(x[2]))});
 attrs.forEach(function(x){x[0].setAttribute(x[1],window.T(x[2]))});
 }
 var s=document.getElementById("lang");s.value=lang;
-s.addEventListener("change",function(){lang=s.value;set("latinova-lang",lang);if(SITE.indexOf(lang)>-1)set("vaiga-lang",lang);apply()});
+var names=[].slice.call(document.querySelectorAll(".names [data-lang]"));
+function mark(){names.forEach(function(e){e.setAttribute("aria-pressed",e.getAttribute("data-lang")===lang)})}
+function choose(l){lang=l;s.value=l;set("latinova-lang",l);apply();mark()}
+s.addEventListener("change",function(){choose(s.value)});
+names.forEach(function(e){
+function go(){var top=e.getBoundingClientRect().top;choose(e.getAttribute("data-lang"));window.scrollBy({top:e.getBoundingClientRect().top-top,behavior:"instant"})} /* stay at the same spot */
+e.addEventListener("click",go);
+e.addEventListener("keydown",function(k){if(k.key==="Enter"||k.key===" "){k.preventDefault();go()}});
+});
+mark();
 apply();
 })();
