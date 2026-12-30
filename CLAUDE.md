@@ -3,6 +3,9 @@
 ## GEEN FESTA RETRO (besluit gebruiker 2026-12-28, gaat voor alle oudere Festa Retro-regels)
 - Alle POP UP Festa Retro-data met Vinyl DJ Mario zijn van vaiga.eu en vdjmario.com verwijderd. Niet terugzetten zonder uitdrukkelijke vraag.
 
+## LATINOVA-PAGINA (besluit gebruiker 2026-12-30, gaat voor alle oudere regels over `latinova.html`)
+- `latinova.html` is een eigen pagina (niet meer via events.js/page-events.js) met bestanden in `assets/latinova/`. Acht talen: EN (standaard), PT, NL, ES, FR, IT, RO, CA. Elke nieuwe of gewijzigde tekst op deze pagina in alle acht vertalen (`assets/latinova/i18n.js`, sleutel = Engelse tekst). Cache `?v=` ophogen.
+
 ## LATINOVA 15 MEI 2027 (besluit gebruiker 2026-12-22, gaat voor alle oudere Latinova-datum-, ondertitel- en jingleregels)
 - Datum: zaterdag 15 mei 2027, Muralhas de Faro. Ondertitel: "Dia da Latinidade" (was "Ritmos do Mundo"). Invalshoek: Internationale Dag van de Latiniteit (15 mei, Latijnse talen en culturen), niet de Dag van het Gezin.
 - Geen jingle meer bij Latinova (home en eventpagina); de audiobestanden staan nog in de repo.
