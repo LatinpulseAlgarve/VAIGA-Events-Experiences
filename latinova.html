@@ -3,84 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Event – VAIGA Events &amp; Experiences</title>
-<meta name="description" content="Event details, date, location and tickets – VAIGA Events &amp; Experiences.">
+<title>VAIGA Latinova – Day of Latinity, 15 May 2027, Faro</title>
+<meta name="description" content="Music, dance, food and a market within the walls of Faro on Saturday 15 May 2027. Take part or become a partner.">
 <link rel="canonical" href="https://vaiga.eu/latinova">
-<meta name="theme-color" content="#F3EBDD">
+<meta name="theme-color" content="#0d2c63">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VAIGA – Events &amp; Experiences">
-<meta property="og:title" content="Event – VAIGA Events &amp; Experiences">
-<meta property="og:description" content="Event details, date, location and tickets – VAIGA Events &amp; Experiences.">
+<meta property="og:title" content="VAIGA Latinova – Day of Latinity, 15 May 2027, Faro">
+<meta property="og:description" content="Music, dance, food and a market within the walls of Faro on Saturday 15 May 2027. Take part or become a partner.">
 <meta property="og:url" content="https://vaiga.eu/latinova">
-<meta property="og:image" content="https://vaiga.eu/assets/img/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://vaiga.eu/assets/latinova/img/muralha.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon-brand.svg?v=20261215" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png?v=20261215">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/editorial/editorial.css?v=20261215c">
-<link rel="stylesheet" href="assets/editorial/page-events.css?v=20261222fb">
-<link rel="stylesheet" href="assets/redesign/theme.css?v=201">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/redesign/fonts/fraunces-roman.woff2">
+<link rel="stylesheet" href="assets/latinova/page.css?v=20261230">
 </head>
-<body data-view="event" class="evp-nobar">
-<a class="skip" href="#main" data-t="skip">Skip to content</a>
-<header class="mast">
-  <a class="logo" href="index.html" aria-label="VAIGA home"><img src="assets/img/logo-vaiga.webp" alt="VAIGA"></a>
-  <p class="statement label" data-t="statement">Places change. The idea travels.</p>
-  <div class="tools">
-    <div class="lang">
-      <button class="lang-btn" aria-expanded="false" aria-controls="langlist" aria-label="Choose language"><span id="langcur">EN</span><i aria-hidden="true"></i></button>
-      <ul id="langlist" hidden>
-        <li><button data-lang="0" lang="en"><b>EN</b>English</button></li><li><button data-lang="1" lang="pt"><b>PT</b>Português</button></li><li><button data-lang="2" lang="es"><b>ES</b>Español</button></li><li><button data-lang="3" lang="nl"><b>NL</b>Nederlands</button></li>
-      </ul>
-    </div>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-t="menu">Menu</button>
-  </div>
-</header>
+<body>
+<header><div class="w"><a href="index.html"><img src="assets/img/logo-vaiga.webp" alt="VAIGA"></a><div class="tools"><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="pt" lang="pt">Português</option><option value="nl" lang="nl">Nederlands</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="ro" lang="ro">Română</option><option value="ca" lang="ca">Català</option></select><a class="btn alt" href="#parceiros">Become a partner</a></div></div></header>
+<main>
+<section class="hero">
+<div class="stage"><div class="scene" role="img" aria-label="Illustration of the Faro walls at sunset"></div>
+<div class="lead"><h1><img src="assets/latinova/img/wordmark.png" alt="LATINOVA, Day of Latinity"></h1>
+<p class="when">Saturday 15 May 2027</p><p class="where">Muralhas de Faro, Algarve, 14:00 to 22:00</p></div></div>
+<div class="bar"><div class="w"><div class="count" id="count" aria-label="Time until opening"></div><a class="btn" href="#participar">I want to take part</a></div></div>
+</section>
+<section class="w intro"><h2>A whole Saturday within the walls</h2>
+<p>Live music, dance, food and a market. Whether you live in Faro or are visiting, hear the story of a recipe from the person who makes it and try your first dance steps.</p></section>
 
-<nav class="menu" id="menu" aria-label="Main">
-  <div class="menu-top"><img src="assets/img/logo-vaiga-reversed.webp" alt="VAIGA"><button class="close" data-t="close">Close</button></div>
-  <div class="menu-body">
-    <ol>
-      <li><a href="index.html"><span data-t="nHome">Home</span></a></li>
-      <li><a href="events.html"><span data-t="nEvents">Events</span></a></li>
-      <li><a href="latinova.html"><span>VAIGA Latinova</span></a></li>
-      <li><a href="music-arena.html"><span data-t="nArena">Music Arena</span></a></li>
-      <li><a href="index.html#places"><span data-t="nJournal">Discovery Journal</span></a></li>
-      <li><a href="about.html"><span data-t="nAbout">About</span></a></li>
-      <li><a href="partners.html"><span data-t="nWork">Work with us</span></a></li>
-      <li class="has-sub"><a href="partnerships.html"><span data-t="nPart">Partnerships</span></a><button type="button" class="sub-btn" aria-expanded="false" aria-label="Show topics">+</button><ul class="sub" hidden><li><a href="partnerships-locations.html"><span data-t="jmpLoc">Locations</span></a></li><li><a href="partnerships-djs.html"><span data-t="jmpDj">DJs &amp; music</span></a></li><li><a href="partnerships-experiences.html"><span data-t="jmpMore">Other experiences</span></a></li></ul></li>
-      <li><a href="contact.html"><span data-t="nContact">Contact</span></a></li>
-    </ol>
-  </div>
-  <div class="menu-foot"><a href="concepts.html" data-t="concepts">Event concepts</a><a href="plan.html" data-t="plan">Plan your party</a><a href="privacy.html" data-t="privacy">Privacy</a><a href="legal.html" data-t="legal">Legal</a></div>
-</nav>
+<section class="place"><img src="assets/latinova/img/muralha.jpg" alt="The Faro wall in the evening, with palm trees and the Ria Formosa behind"><div class="w"><h2>Walls overlooking the Ria</h2><p>A place of many centuries of encounters, in the old town of Faro, the Vila-Adentro.</p></div></section>
+<section class="w walls"><ol class="ages">
+<li><h3>Ossónoba</h3><p>In Roman times Faro was called Ossonoba and was a port city. Latin was part of life here.</p></li>
+<li><h3>9th century</h3><p>Turismo de Portugal credits Ben Bekr, a Muslim prince, with the idea of protecting the settlement with walls. The work spans several eras.</p></li>
+<li><h3>Arco da Vila</h3><p>Inside the arch you can still see the Arab Gate, the entrance for those who arrived by sea.</p></li></ol>
+<div class="gal">
+<figure><img src="assets/latinova/img/praca.jpg" alt="Tree-lined square with a water basin by the wall" loading="lazy"><figcaption>Shade, water and cobblestones</figcaption></figure>
+<figure><img src="assets/latinova/img/rua.jpg" alt="Cobbled street with bougainvillea" loading="lazy"><figcaption>Streets with bougainvillea</figcaption></figure>
+<figure><img src="assets/latinova/img/telhados.jpg" alt="Sunset over the rooftops of the old town" loading="lazy"><figcaption>Evening over the rooftops</figcaption></figure>
+</div></section>
+<section class="day" id="dia" aria-label="Provisional programme">
+<div class="sky" id="sky"><div class="glow"></div><div class="orb"></div>
+<p class="note">Provisional programme</p>
+<article class="moment on"><time>14:00</time><h3>The market opens</h3><p>Welcome. The first specialities to taste and the stallholders to meet.</p></article>
+<article class="moment"><time>15:00</time><h3>The music takes over</h3><p>Live performances and dance. In between, the market stalls stay open.</p></article>
+<article class="moment"><time>21:30</time><h3>Everyone on one stage</h3><p>Musicians and dancers perform together to celebrate the meeting of cultures.</p></article>
+<article class="moment"><time>22:00</time><h3>Until next 15 May</h3><p>VAIGA intends for LATINOVA to return every year.</p></article>
+<svg class="wall" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</div></section>
 
-<main id="main">
-<div class="view" data-view="event">
-  <section class="k-head pad evp-head"><h1><span class="d" data-event-title>Event</span></h1><p class="e" data-event-meta></p></section>
-  <section class="ev-body pad">
-    <div class="evp" data-event-detail>
-      <noscript><p class="ev-flag">Please enable JavaScript to see the event details, or <a href="contact.html">contact us</a>.</p></noscript>
-    </div>
-  </section>
+<section class="lands"><div class="w"><h2>Portugal, Brazil and Venezuela in the spotlight</h2></div>
+<div class="w cols">
+<div class="land pt"><h3>Portugal</h3><p>The host. It officially recognised the Day of Latinity in 2001.</p></div>
+<div class="land br"><h3>Brazil</h3><p>The samba de roda of the Recôncavo of Bahia brings together music, dance and poetry.</p></div>
+<div class="land ve"><h3>Venezuela</h3><p>The joropo combines song, poetry and dance, to the sound of the harp, the cuatro and maracas.</p></div>
+</div></section>
+
+<section class="join" id="participar"><div class="w"><h2>Let’s make LATINOVA happen together</h2>
+<p>Many talents, many cultures, one meeting point. Choose how you want to take part and write to info@vaiga.eu.</p>
+<div class="roles"><a style="--c:#e3195f" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20Musicians"><h3>Musicians</h3><b>Bring your music</b><p>Do you sing, play or have a band? We want to discover your sound.</p><u>Write to us</u></a><a style="--c:#5cb531" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20DJ"><h3>DJ</h3><b>Bring your rhythm</b><p>A DJ with a passion for Latin and international music? Get in touch.</p><u>Write to us</u></a><a style="--c:#f27a12" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20Food%20and%20drinks"><h3>Food and drinks</h3><b>Share your flavours</b><p>Restaurants, food trucks, caterers and creative concepts are welcome.</p><u>Write to us</u></a><a style="--c:#b3124a" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20Market%20and%20products"><h3>Market and products</h3><b>Show what you make</b><p>Crafts, handmade products, local brands and original creations.</p><u>Write to us</u></a><a style="--c:#0d2c63" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20Sponsors"><h3>Sponsors</h3><b>Let’s create something together</b><p>Support LATINOVA and be part of an international cultural initiative.</p><u>Write to us</u></a><a style="--c:#0e9fd8" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20Volunteers"><h3>Volunteers</h3><b>Join the team</b><p>Meet people, live the experience and help bring LATINOVA to life.</p><u>Write to us</u></a><a style="--c:#ffc21c" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20Press%20and%20publicity"><h3>Press and publicity</h3><b>Help spread the word</b><p>Newspapers, radio, pages and creators who would like to promote the event.</p><u>Write to us</u></a><a style="--c:#8a4fd0" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20Other%20ideas"><h3>Other ideas</h3><b>Have another proposal?</b><p>We are open to creative ideas, cultural projects and unexpected collaborations.</p><u>Write to us</u></a></div></div></section>
+
+<section class="w latin"><div><h2>One word, several languages</h2>
+<p>Latinity begins with Latin, the language of Latium in Italy. From it came Portuguese, Spanish, French, Italian, Romanian and Catalan.</p>
+<p>The Latin Union used the name in these six languages and grew to 36 states, from Europe to the Americas, from Africa to Asia.</p></div>
+<ul class="names">
+<li lang="pt" style="color:var(--pink)">Latinidade<small lang="pt">Portuguese</small></li>
+<li lang="es" style="color:#c2410c">Latinidad<small lang="pt">Spanish</small></li>
+<li lang="fr" style="color:#0a6f99">Latinité<small lang="pt">French</small></li>
+<li lang="it" style="color:#2f7d1a">Latinità<small lang="pt">Italian</small></li>
+<li lang="ro" style="color:#7a3bbf">Latinitate<small lang="pt">Romanian</small></li>
+<li lang="ca" style="color:var(--navy)">Llatinitat<small lang="pt">Catalan</small></li></ul></section>
+<section class="w story"><h2>Why 15 May?</h2>
+<ol class="years">
+<li><strong>1954</strong><p>On 15 May, the Madrid Convention creates the Latin Union.</p></li>
+<li><strong>2000</strong><p>The 19th Congress of the Latin Union chooses 15 May as the Day of Latinity.</p></li>
+<li><strong>2001</strong><p>Portugal officially recognises the date (Council of Ministers Resolution 60/2001).</p></li>
+<li><strong>2012</strong><p>The Latin Union dissolves the General Secretariat that coordinated its programmes.</p></li>
+<li><strong>2027</strong><p><b>Faro celebrates again, with the first edition of LATINOVA.</b></p></li>
+</ol></section>
+
+<section class="partner" id="parceiros"><div class="w">
+<div class="top"><h2>Be here from the first edition</h2>
+<p>We are looking for financial support, goods and services for the cultural programme, technical production, logistics and promotion.</p></div>
+<div class="get">
+<div><h3>In the publicity</h3><p>Name or logo on the event page, with a link to your website, and a thank-you on VAIGA’s social media.</p></div>
+<div><h3>On site</h3><p>Logo on the partner board and a thank-you from the stage. A stand depends on space and the permits available.</p></div>
+<div><h3>Alongside an activity</h3><p>Your brand in the programme next to what you support, for example a dance workshop or a concert. Public bodies can choose an institutional mention.</p></div>
+<div><h3>After the event</h3><p>A report of what was done, links to the publications and approved records of your brand’s presence.</p></div>
 </div>
+<p class="trust">Benefits, brand visibility and deadlines are agreed in writing. Each contribution is recorded separately, with budgets, contracts, invoices and proof of payment.</p>
+<div class="ask"><a class="btn" href="mailto:info@vaiga.eu?subject=LATINOVA%202027%20%E2%80%93%20Partnership">Talk to us about a partnership</a><a href="mailto:info@vaiga.eu">info@vaiga.eu</a></div>
+</div></section>
 </main>
-<dialog class="zoom" id="zoom" aria-label="Photograph"><button type="button" data-t="close">Close</button><img alt=""><p></p></dialog>
-<div class="fab"><a href="mailto:info@vaiga.eu" aria-label="E-mail VAIGA" title="info@vaiga.eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6.5L21 7"/></svg></a><button type="button" id="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5 M5 12l7-7 7 7"/></svg></button></div>
-<footer class="label"><span>VAIGA</span><span data-t="foot">Events &amp; Experiences</span><span>info@vaiga.eu</span><nav class="flinks" aria-label="Legal"><a href="privacy.html" data-t="privacy">Privacy</a><a href="legal.html" data-t="legal">Legal</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener" data-t="complaints">Complaints book</a></nav></footer>
-<script src="assets/i18n/translations.js?v=20261225c"></script>
-<script src="assets/js/config.js?v=20261205e"></script>
-<script src="assets/data/categories.js?v=20261225c"></script>
-<script src="assets/data/events.js?v=20261228"></script>
-<script src="assets/editorial/helpers.js?v=20261205e"></script>
-<script src="assets/editorial/copy.js?v=20261225c"></script>
-<script src="assets/editorial/editorial.js?v=20261217a"></script>
-<script src="assets/editorial/page-events.js?v=20261227b"></script>
+<footer class="w"><img src="assets/img/logo-vaiga.webp" alt="VAIGA"><p>The organisers are still deciding whether entry will be free or paid. Programme, times and access conditions may change.</p><nav aria-label="VAIGA"><a href="index.html">Home</a><a href="events.html">Events</a><a href="about.html">About</a><a href="partners.html">Work with us</a><a href="contact.html">Contact</a><a href="https://www.facebook.com/events/1478760893636211" target="_blank" rel="noopener">Facebook event</a><a href="privacy.html">Privacy</a><a href="legal.html">Legal</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Complaints book</a></nav></footer>
+<script src="assets/latinova/lenis.min.js?v=20261230"></script>
+<script src="assets/latinova/i18n.js?v=20261230"></script>
+<script src="assets/latinova/page.js?v=20261230"></script>
 </body>
 </html>
-
