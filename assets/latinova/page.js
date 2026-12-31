@@ -49,3 +49,18 @@ const pl=document.querySelector('.place'),pi=pl.firstElementChild;
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const r=pl.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)pi.style.setProperty('--p',(r.top*-.08)+'px')},{passive:true});
 // schoon adres: haal .html uit de adresbalk (GitHub Pages serveert de pagina ook zonder)
 if(location.protocol!=='file:'&&/\.html$/.test(location.pathname))history.replaceState(history.state,'',location.pathname.slice(0,-5)+location.search+location.hash);
+// door de Arco da Vila: elke scène opent als een boog en vult het scherm
+(()=>{const w=document.querySelector('.walk'),st=w&&w.firstElementChild;if(!w)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){w.classList.add('still');return}
+const sc=[...w.querySelectorAll('.scene-a')],c=v=>Math.min(1,Math.max(0,v)),ease=v=>v*v*(3-2*v);
+function draw(){const W=st.clientWidth,H=st.clientHeight,narrow=W<=780;
+const q=c(-w.getBoundingClientRect().top/(w.offsetHeight-H))*(sc.length+.25);
+sc.forEach((s,i)=>{const r=ease(c((q-i)/.65));
+// startmaat van de boog: de eerste staat al open naast de titel
+let aw,ah,cx;if(i===0){const free=H-w.querySelector('.walk-intro').offsetHeight-60;aw=narrow?W*.7:W*.36;ah=narrow?Math.max(120,free):H*.82;cx=narrow?W/2:W*.73}else{aw=0;ah=0;cx=W/2}
+const width=aw+(W-aw)*r,height=ah+(H-ah)*r,mid=cx+(W/2-cx)*r,l=Math.max(0,mid-width/2),rt=Math.max(0,W-mid-width/2);
+const rad=(width/2)*(1-c((r-.7)/.3));
+s.style.clipPath=`inset(${H-height}px ${rt}px 0 ${l}px round ${rad}px ${rad}px 0 0)`;
+s.style.setProperty('--z',1.18-.18*r);
+s.style.setProperty('--o',c((r-.75)/.25)*(1-c((q-i-1.05)/.25)*(i<sc.length-1?1:0)))})}
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);document.fonts.ready.then(draw);draw()})();
